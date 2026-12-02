@@ -1,0 +1,151 @@
+{
+  "receipt_version": 1,
+  "work_package_id": "PAPER-19.01",
+  "observed_on": "2026-12-02",
+  "status": "pending",
+  "deliverable": "research/engineering/repository-foundation.md",
+  "repository": {
+    "source": "https://api.github.com/repos/Pick-Your-AI/pick-your-ai-papers",
+    "id": 1430404173,
+    "visibility": "public",
+    "default_branch": "main",
+    "default_branch_protected": true,
+    "observed_head": "12a9948799ed73e6efe468418e9d339dc5a1ff14",
+    "signature_verified": true,
+    "signature_reason": "valid",
+    "verified_at": "2026-11-07T19:21:29Z",
+    "tree_source": "https://api.github.com/repos/Pick-Your-AI/pick-your-ai-papers/git/trees/12a9948799ed73e6efe468418e9d339dc5a1ff14?recursive=1",
+    "governance_blobs": {
+      "README.md": "bea2321bf7bf55320ff32e895eec8f022a974fc7",
+      "AGENTS.md": "d46b63d5d6af99766058f7e0a77b28a5e11046ca",
+      "CONTRIBUTING.md": "381d95ab52a25480ec803c00a2cca2610c765ef3",
+      "SECURITY.md": "edfe4914706ba7f42f3506726d7557a04722f11c",
+      "LICENSE": "950b02e293a0f1409b89a804e5c1ffd0cecb9969"
+    },
+    "work_package_deliverables_present_on_observed_head": false,
+    "historical_foundation_merge": "e2a603c45f2b19eaaa90ac220b8ebbae873dbd62",
+    "historical_foundation_pull_request": "https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/166",
+    "repository_team_grants": {
+      "method": "Authenticated read-only repository teams endpoint",
+      "baseline_source": "https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/12a9948799ed73e6efe468418e9d339dc5a1ff14/docs/VALIDATION.md#L26-L31",
+      "baseline_grants_matched": 4
+    },
+    "branch_rules": {
+      "source": "https://api.github.com/repos/Pick-Your-AI/pick-your-ai-papers/rules/branches/main",
+      "required_approvals": 1,
+      "latest_push_approval_required": true,
+      "required_check": "validate"
+    },
+    "hosted_check_at_observed_head": {
+      "source": "https://github.com/Pick-Your-AI/pick-your-ai-papers/actions/runs/42405819285/job/128503159290",
+      "conclusion": "success"
+    }
+  },
+  "issue": {
+    "url": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/151",
+    "state": "open",
+    "signed_planning_scope_sha256": "d50538840d5a643d3ea1b85b9236daa8a383c6f754e86a16a14a3a18dabc1cdc",
+    "sole_assignee": "CompleteDotTech",
+    "assignment_event_id": 38022207807,
+    "assignment_event_at": "2026-12-02T23:25:36Z",
+    "assignment_source": "https://api.github.com/repos/Pick-Your-AI/pick-your-ai-papers/issues/151/events",
+    "native_parent": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/150",
+    "parent_stable_id": "PAPER-19",
+    "native_children": [],
+    "incoming_blockers": []
+  },
+  "project": {
+    "url": "https://github.com/orgs/Pick-Your-AI/projects/9",
+    "number": 9,
+    "node_id": "PVT_kwDOFHg4Xc4BoUHz",
+    "dated_signed_readback": {
+      "source": "https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/12a9948799ed73e6efe468418e9d339dc5a1ff14/planning/project-ui-readback.json",
+      "git_blob": "f4169b3e8a9c1b85aee8e6eea43caefcba851ca5",
+      "sha256": "0a1fec7fc27aeb17ef323d19fbfad54b990a597f2bfb27a07a051610b802c322",
+      "title": "Pick Your AI — AI Papers & Research Index",
+      "fields_checked_at": "2026-10-23T04:45:30.723007Z",
+      "expected_fields": 17,
+      "verified_expected_fields": 17,
+      "native_fields": 27,
+      "views_checked_at": "2026-10-23T05:50:41Z",
+      "saved_views": 11,
+      "complete_public_planning_configuration_verified": true,
+      "configuration_accepted": false
+    },
+    "live_readback": {
+      "metadata_source": "https://api.github.com/orgs/Pick-Your-AI/projectsV2/9",
+      "title": "Pick Your AI — Research — AI Papers & Index",
+      "public": true,
+      "field_source": "https://api.github.com/orgs/Pick-Your-AI/projectsV2/9/fields?per_page=100",
+      "native_fields": 30,
+      "expected_fields_matching_name_type_and_ordered_option_names": 17,
+      "added_field_names": ["Team Workstream", "Contributor credit", "Contribution evidence"],
+      "saved_view_source": "Public Project HTML, script#memex-views",
+      "saved_view_entries": 20,
+      "historical_view_numbers_and_names_present": 11,
+      "historical_view_layouts_filters_grouping_and_sorts_matching": 11,
+      "historical_visible_field_lists_differing_in_public_descriptors": 11,
+      "issue_item_source": "https://api.github.com/orgs/Pick-Your-AI/projectsV2/9/items/280623448",
+      "issue_item_id": 280623448,
+      "issue_item_active": true,
+      "issue_item_controlled_options_matching": 17,
+      "issue_item_status": "Backlog",
+      "issue_item_readiness": "Needs Input",
+      "issue_item_acceptance_status": "Not Accepted",
+      "view_configuration_rest_status": 404,
+      "project_graphql_result": "INSUFFICIENT_SCOPES (read:project)",
+      "full_current_view_configuration_verified": null,
+      "current_project_collaborator_roles_verified": null,
+      "all_current_item_values_verified": null
+    }
+  },
+  "boundary_case": {
+    "checked_at": "2026-12-02T23:35:21Z",
+    "method": "Exact signed-base archive and synthetic transport passed to verify_github.audit_live on Python 3.12",
+    "fixture": "Local planning/repository-readback.json and planning/project-ui-readback.json present in both cases",
+    "missing_repository_read": "offline repository read unavailable",
+    "missing_project_read": "Requested Project is missing or inaccessible; no verification claimed",
+    "local_files_establish_remote_publication": false,
+    "result": "passed"
+  },
+  "validation": {
+    "signed_base_local_checks": {
+      "python3 scripts/validate_plan.py": "passed",
+      "python3 scripts/validate_research.py": "passed",
+      "python3 scripts/render_docs.py --check": "passed",
+      "python3 scripts/build_project_spec.py --check": "passed",
+      "python3 -m unittest discover -s tests -q": "139 passed"
+    },
+    "isolated_receipt_registration_check": {
+      "command": "python3 scripts/validate_research.py --root <fixture>",
+      "fixture_value": "{}",
+      "exit_code": 1,
+      "error": "evidence/work-packages/PAPER-19.01.json: unregistered JSON artifact; define its validation contract",
+      "source": "https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/12a9948799ed73e6efe468418e9d339dc5a1ff14/scripts/validate_research.py#L395-L401"
+    },
+    "candidate_local_checks": {
+      "python3 scripts/validate_plan.py": "passed",
+      "python3 scripts/validate_research.py": "failed: receipt path unregistered",
+      "python3 scripts/render_docs.py --check": "passed",
+      "python3 scripts/build_project_spec.py --check": "passed",
+      "python3 -m unittest discover -s tests -v": "139 run, 21 failures with the receipt registration error"
+    }
+  },
+  "criteria": [
+    {"criterion": "Canonical scope, access, and publication evidence", "disposition": "partial", "evidence": "The signed base tree and live repository, issue, team, rules and Project surfaces are recorded above. Candidate integration remains pending."},
+    {"criterion": "Local files alone cannot establish remote repository or Project publication", "disposition": "passed", "evidence": "Both isolated negative cases stopped without establishing remote state."},
+    {"criterion": "Verify remote resources records observed results and remaining failures", "disposition": "partial", "evidence": "Scoped live reads verified repository, branch, issue and public Project observations. Full current Project views, roles and item values remain unverified."},
+    {"criterion": "Independent review of the exact revision, scope and disposition", "disposition": "pending", "evidence": "Eligible different-account GitHub review is pending."}
+  ],
+  "independent_review": {
+    "reviewer": null,
+    "reviewed_revision": null,
+    "scope": "Evidence provenance, scoped remote verification, offline boundary, validation and acceptance limits",
+    "disposition": "pending"
+  },
+  "remaining_gates": [
+    "Separately authorize the validation contract needed by the required evidence JSON path and pass the hosted validate check for the candidate.",
+    "Record eligible different-account approval and its exact reviewed revision.",
+    "Obtain the remaining permitted Project configuration readback for any broader claim and verify eventual default-branch publication through the normal integration gate."
+  ]
+}
