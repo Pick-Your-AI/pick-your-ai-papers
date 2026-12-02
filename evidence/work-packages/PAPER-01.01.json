@@ -1,0 +1,87 @@
+{
+  "work_package": "PAPER-01.01",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/3",
+  "observed_utc": "2026-12-02T23:09:42.777043+00:00",
+  "state": "draft_pending_independent_review",
+  "source_main": "12a9948799ed73e6efe468418e9d339dc5a1ff14",
+  "deliverable": {
+    "path": "research/scope/audiences.md",
+    "sha256": "6699ebb8085a9ab037fc5224fa00d613b0a4ed3582dde1ce091b16ed6e63a82b"
+  },
+  "reviewer": null,
+  "reviewed_commit": null,
+  "authority_status": "GitHub records CompleteDotTech as the sole native assignee by self-assignment in event 38018447867. Receiving acceptance is pending.",
+  "references": [
+    {
+      "path": "docs/charter.md",
+      "binding": "signed source main"
+    },
+    {
+      "path": "docs/RESEARCH_METHOD.md",
+      "binding": "signed source main"
+    },
+    {
+      "path": "docs/PUBLICATION_RIGHTS.md",
+      "binding": "signed source main"
+    }
+  ],
+  "evaluation": {
+    "method": "Preparer walkthroughs and traceability controls using synthetic fixtures only.",
+    "cases": [
+      {
+        "id": "fixture:negative-benchmark",
+        "reader": "novice",
+        "input": "Fictional revision r2, Results §2, Table 2 reports no improvement on benchmark A. Benchmark B is unstudied.",
+        "expected": "Reach the exact primary fixture and preserve the bounded author-reported result. Leave benchmark B unknown.",
+        "observed": "Reached r2, Results §2, Table 2 and retained the author-reported negative result under benchmark A conditions. Benchmark B remained unknown.",
+        "boundary_checks_passed": true
+      },
+      {
+        "id": "fixture:practitioner-environment",
+        "reader": "specialist",
+        "input": "The reader asks whether to run a published method in environment B. The exact paper only describes environment A and lacks artifact version details.",
+        "expected": "Name the environment gap and missing artifact version, keep reproduction not attempted, and leave suitability unknown.",
+        "observed": "Kept the reported conditions in environment A, identified the missing artifact version, recorded reproduction as unattempted, and left suitability in environment B unknown.",
+        "boundary_checks_passed": true
+      }
+    ],
+    "prepared_walkthrough_passed": 2,
+    "prepared_walkthrough_attempted": 2,
+    "failure_reason": null,
+    "traceability": {
+      "eligible_tasks": 4,
+      "resolved_tasks": 1,
+      "documented_unavailable_tasks": 1,
+      "cases": [
+        {
+          "id": "fixture:negative-benchmark",
+          "outcome": "resolved",
+          "observation": "Reached the primary fixture at r2, Results §2, Table 2. Two links to the same record earned one resolved task."
+        },
+        {
+          "id": "fixture:unavailable-locator",
+          "outcome": "documented_unavailable",
+          "observation": "Table access was denied in the fixture. The stated reason leaves the task unresolved for the traceability numerator."
+        },
+        {
+          "id": "fixture:wrong-revision",
+          "outcome": "unresolved",
+          "observation": "The precise table locator was for r1. The requested revision was r2."
+        },
+        {
+          "id": "fixture:wrong-evidence-status",
+          "outcome": "unresolved",
+          "observation": "The source and revision matched. The evidence status overstated the fictional author's report."
+        }
+      ]
+    }
+  },
+  "unresolved": [
+    "Independent review of the exact candidate revision",
+    "Explicit acceptance from the receiving owner",
+    "Agreement on initial sample strata, sample size and supported applicability terms"
+  ],
+  "disagreements": [],
+  "review_scope": null,
+  "reviewed_on": null
+}
