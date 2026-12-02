@@ -1,0 +1,246 @@
+{
+  "work_package": "PAPER-01.02",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/4",
+  "recorded_at": "2026-12-02T23:37:57+00:00",
+  "disposition": "proposal_pending_validation_contract_and_independent_review",
+  "base": {
+    "repository": "Pick-Your-AI/pick-your-ai-papers",
+    "commit": "12a9948799ed73e6efe468418e9d339dc5a1ff14",
+    "signature_verification": "valid"
+  },
+  "crosswalk": {
+    "path": "research/scope/ownership-crosswalk.md",
+    "sha256": "ba67e091b5b6a0d9dead61bbc99cafa8a01acc508fad8ce3bd0f66a989d39549"
+  },
+  "synthetic_test": {
+    "procedure": "Resolve each explicitly associated alias to one work and its exact revision and manifestation. Compare local-ID-only and path-free deduplication with full repository, commit, path and source ID tuples. Check decision and directory ownership independently. Apply each named negative control in isolation to the recorded input.",
+    "input": {
+      "synthetic": true,
+      "papers_work_ids": [
+        "synthetic:work:shared-paper"
+      ],
+      "aliases": {
+        "synthetic:archive:shared-paper-v1": {
+          "work": "synthetic:work:shared-paper",
+          "revision": "shared-paper-v1",
+          "manifestation": "shared-paper-preprint-v1",
+          "identity_evidence": "explicit-fixture-association"
+        },
+        "synthetic:proceedings:shared-paper-v2": {
+          "work": "synthetic:work:shared-paper",
+          "revision": "shared-paper-v2",
+          "manifestation": "shared-paper-proceedings-v2",
+          "identity_evidence": "explicit-fixture-association"
+        }
+      },
+      "decisions": [
+        {
+          "decision": "model-suitability",
+          "owner": "Research T1",
+          "alias": "synthetic:archive:shared-paper-v1",
+          "cited_revision": "shared-paper-v1",
+          "cited_manifestation": "shared-paper-preprint-v1",
+          "artifact": "synthetic:model:demo@1",
+          "source_pointer": {
+            "repository": "synthetic/research",
+            "commit": "1111111111111111111111111111111111111111",
+            "path": "research/T1/model.md",
+            "source_id": "synthetic:decision:local-01"
+          }
+        },
+        {
+          "decision": "benchmark-protocol",
+          "owner": "Research T6",
+          "alias": "synthetic:proceedings:shared-paper-v2",
+          "cited_revision": "shared-paper-v2",
+          "cited_manifestation": "shared-paper-proceedings-v2",
+          "artifact": "synthetic:benchmark:demo@2",
+          "source_pointer": {
+            "repository": "synthetic/research",
+            "commit": "1111111111111111111111111111111111111111",
+            "path": "research/T6/evaluation.md",
+            "source_id": "synthetic:decision:local-01"
+          }
+        },
+        {
+          "decision": "training-dataset-suitability",
+          "owner": "Research T5",
+          "alias": "synthetic:archive:shared-paper-v1",
+          "cited_revision": "shared-paper-v1",
+          "cited_manifestation": "shared-paper-preprint-v1",
+          "artifact": "synthetic:dataset:demo@1",
+          "source_pointer": {
+            "repository": "synthetic/research",
+            "commit": "1111111111111111111111111111111111111111",
+            "path": "research/T5/training.md",
+            "source_id": "synthetic:decision:local-01"
+          }
+        }
+      ],
+      "directory_records": {
+        "synthetic:dataset:demo@1": "Datasets",
+        "synthetic:benchmark:demo@2": "Datasets"
+      },
+      "papers_technical_decisions": [],
+      "citation_disposition": "reference_only",
+      "receiving_disposition": "pending"
+    },
+    "input_sha256": "e486035d8ef701c03edfac690812084bbf0c5d3777b3f20a587d87d09f741d33",
+    "hash_format": "UTF-8 JSON with keys sorted, compact separators and no terminal newline",
+    "observed_baseline": {
+      "work_count": 1,
+      "revision_count": 2,
+      "manifestation_count": 2,
+      "full_pointer_count": 3,
+      "local_id_only_count": 1,
+      "without_path_count": 1,
+      "decision_count": 3,
+      "decision_owners": {
+        "model-suitability": "Research T1",
+        "benchmark-protocol": "Research T6",
+        "training-dataset-suitability": "Research T5"
+      }
+    },
+    "observed_negative_controls": [
+      {
+        "case": "duplicate work",
+        "observed": "rejected",
+        "invariant": "work_identity"
+      },
+      {
+        "case": "title-only work match",
+        "observed": "rejected",
+        "invariant": "identity_evidence"
+      },
+      {
+        "case": "raw local ID",
+        "observed": "rejected",
+        "invariant": "pointer_namespace"
+      },
+      {
+        "case": "missing pointer path",
+        "observed": "rejected",
+        "invariant": "pointer_namespace"
+      },
+      {
+        "case": "duplicate full pointer",
+        "observed": "rejected",
+        "invariant": "duplicate_pointer"
+      },
+      {
+        "case": "borrowed paper revision",
+        "observed": "rejected",
+        "invariant": "exact_revision"
+      },
+      {
+        "case": "wrong manifestation",
+        "observed": "rejected",
+        "invariant": "exact_manifestation"
+      },
+      {
+        "case": "Papers takes evaluation decision",
+        "observed": "rejected",
+        "invariant": "decision_owner"
+      },
+      {
+        "case": "training takes directory record",
+        "observed": "rejected",
+        "invariant": "directory_owner"
+      },
+      {
+        "case": "Papers duplicates technical decision",
+        "observed": "rejected",
+        "invariant": "duplicate_decision"
+      },
+      {
+        "case": "citation treated as support",
+        "observed": "rejected",
+        "invariant": "citation_semantics"
+      },
+      {
+        "case": "invented receiving acceptance",
+        "observed": "rejected",
+        "invariant": "receiving_evidence"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "command": "python3 scripts/validate_plan.py",
+      "exit_code": 0,
+      "summary": [
+        "144 work packages; plan integrity passed"
+      ]
+    },
+    {
+      "command": "python3 scripts/validate_research.py",
+      "exit_code": 1,
+      "errors": [
+        "evidence/work-packages/PAPER-01.02.json: unregistered JSON artifact; define its validation contract"
+      ]
+    },
+    {
+      "command": "python3 scripts/render_docs.py --check",
+      "exit_code": 0,
+      "summary": [
+        "Generated documentation matches canonical planning"
+      ]
+    },
+    {
+      "command": "python3 scripts/build_project_spec.py --check",
+      "exit_code": 0,
+      "summary": [
+        "Project specification is current"
+      ]
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -v",
+      "exit_code": 1,
+      "ran": 139,
+      "failures": 21,
+      "summary": [
+        "All 21 failures include the receipt registration diagnostic"
+      ]
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 0,
+      "summary": [
+        "Exactly two added paths passed whitespace checks"
+      ]
+    }
+  ],
+  "review": {
+    "disposition": "pending",
+    "reviewer": null,
+    "reviewed_commit": null,
+    "reviewed_at": null,
+    "review_reference": null,
+    "criteria": [
+      {
+        "criterion": "source-to-owner crosswalk",
+        "observed": "source-linked proposal",
+        "evidence": "research/scope/ownership-crosswalk.md"
+      },
+      {
+        "criterion": "one work and independently owned decisions",
+        "observed": "synthetic baseline passed",
+        "evidence": "#/synthetic_test/observed_baseline"
+      },
+      {
+        "criterion": "reconcile overlaps",
+        "observed": "synthetic baseline and negative controls observed",
+        "evidence": "#/synthetic_test/observed_negative_controls"
+      },
+      {
+        "criterion": "independent exact-revision disposition",
+        "observed": "pending"
+      }
+    ]
+  },
+  "limitations": [
+    "The receipt binds the proposed crosswalk bytes. Independent acceptance still requires an eligible reviewer and the exact immutable revision.",
+    "Fixture assertions cover the fictional identities and decision references only. They do not establish scientific support, reproduction, rights, publication eligibility or receiving-owner acceptance.",
+    "The existing research validator rejects the mandated receipt path as unregistered. This diagnostic is unresolved within the approved two-file scope."
+  ]
+}
