@@ -13,3 +13,35 @@ A check supports a `metadata_checked` graph edge only when it observed that exac
 Each accepted review records `target_sha256`, computed by `review_scope_sha256(kind, target_id, documents)`. A record review binds the full record and related source observations, rights decisions, citation/integrity checks, experiments, integrity events and owned graph nodes/edges. A rights review binds its decision, terms-source observations and every affected record snapshot. An integrity review binds its event, authoritative source, scoped checks and affected record snapshot. A reviewed scientific edge binds that exact edge, endpoints and their evidence and record snapshots. Claim content is included in its record snapshot. Review objects are excluded to avoid digest cycles; their IDs remain in target content. Changing a substantive value, term observation, right, status or projection requires a newly scoped independent review. A published record additionally needs an exact-byte publication receipt.
 
 These are consistency controls, not cryptographic signatures or proof of a human review. Actual reviewer identity, independence, source meaning and execution evidence require the contribution and governance process. No actual approvals or experiments are present in this scaffold.
+
+## Pending work-package observation receipts
+
+Two optional paths have narrowly scoped contracts:
+
+| Receipt | Schema | Bound deliverable |
+| --- | --- | --- |
+| `work-packages/PAPER-01.02.json` | `schemas/work-package-01.02.schema.json` | `research/scope/ownership-crosswalk.md` |
+| `work-packages/PAPER-19.02.json` | `schemas/work-package-19.02.schema.json` | `research/engineering/planning-validation.md` |
+
+These contracts describe the historical pending formats proposed in PRs #173 and
+#172. They are not a general receipt format or an exemption for the directory.
+Every other JSON path still needs its own registered contract. Both receipts are
+optional; when present, the normal `validate_research.py` entry point validates
+them, including with `--root`. Unknown fields and missing structure fail closed.
+Named fixture maps and check-result variants are bounded to these formats; changing
+their shape or adding a work package requires a reviewed contract change.
+
+Package, issue and deliverable identity are fixed per contract. Review state stays
+pending and reviewer/acceptance fields remain null. SHA256 binds the exact local
+Markdown bytes; PAPER-01.02 also binds its synthetic input using sorted-key compact
+UTF-8 JSON, without a terminal newline. Dates must be valid calendar dates;
+timestamps use whole seconds with `T` and an explicit `Z` or numeric offset.
+
+Recorded commands, results, counts, signature observations and assignee observations
+are historical assertions. Structural validation does not rerun those commands,
+authenticate a commit signature, verify an assignee or validate the observations'
+substantive truth. A historical failure must not be rewritten as a current success.
+These receipts do not enter the scholarly checks, reviews, experiments or publication
+receipt registries, cannot satisfy publication gates, and do not establish independent
+acceptance. Future acceptance receipts need a separately reviewed contract and actual
+review evidence. Synthetic regression fixtures live only under `tests/fixtures/`.
