@@ -13,7 +13,7 @@
       "type": "object",
       "properties": {
         "repository": {"type": "string", "minLength": 1},
-        "commit": {"type": "string", "minLength": 1, "pattern": "^[0-9a-f]{40}$"},
+        "commit": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
         "signature_verification": {"type": "string", "minLength": 1}
       },
       "required": ["repository", "commit", "signature_verification"],
@@ -86,7 +86,7 @@
                     "type": "object",
                     "properties": {
                       "repository": {"type": "string", "minLength": 1},
-                      "commit": {"type": "string", "minLength": 1, "pattern": "^[0-9a-f]{40}$"},
+                      "commit": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
                       "path": {"type": "string", "minLength": 1},
                       "source_id": {"type": "string", "minLength": 1}
                     },

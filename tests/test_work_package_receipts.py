@@ -69,6 +69,40 @@ class WorkPackageReceiptTests(unittest.TestCase):
         self.write(self.paths[0], data)
         self.rejected('work_package: wrong constant')
 
+    def test_historical_git_identifiers_reject_terminal_newlines(self):
+        fields = [
+            (self.paths[0], ['base', 'commit']),
+            (self.paths[0], ['synthetic_test', 'input', 'decisions', 0, 'source_pointer', 'commit']),
+            (self.paths[1], ['source', 'commit']),
+            (self.paths[1], ['source', 'tree']),
+        ]
+        fields.extend((self.paths[1], ['source', 'git_blob_ids', name])
+                      for name in self.read(self.paths[1])['source']['git_blob_ids'])
+        for path, parts in fields:
+            with self.subTest(receipt=path, field=parts):
+                original = self.read(path)
+                changed = self.read(path)
+                target = changed
+                for part in parts[:-1]:
+                    target = target[part]
+                target[parts[-1]] += '\n'
+                self.write(path, changed)
+                try:
+                    errors, _ = validator.validate(self.root)
+                    location = path + '/' + '/'.join(map(str, parts))
+                    self.assertTrue(any(error.startswith(location + ': invalid string length')
+                                        for error in errors), errors)
+                finally:
+                    self.write(path, original)
+
+    def test_public_cli_rejects_commit_with_terminal_newline(self):
+        receipt = self.read(self.paths[0])
+        receipt['base']['commit'] += '\n'
+        self.write(self.paths[0], receipt)
+        result = subprocess.run([sys.executable, str(ROOT / 'scripts/validate_research.py'), '--root', str(self.root)], text=True, capture_output=True)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertEqual(json.loads(result.stdout)['status'], 'failed')
+
     def test_extra_nested_receipt_field_is_rejected(self):
         data = self.read(self.paths[1])
         data['source']['unregistered'] = 'SYNTHETIC'

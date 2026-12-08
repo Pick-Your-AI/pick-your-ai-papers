@@ -14,9 +14,9 @@
     "source": {
       "type": "object",
       "properties": {
-        "commit": {"type": "string", "minLength": 1, "pattern": "^[0-9a-f]{40}$"},
+        "commit": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
         "commit_url": {"type": "string", "minLength": 1, "format": "uri"},
-        "tree": {"type": "string", "minLength": 1, "pattern": "^[0-9a-f]{40}$"},
+        "tree": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
         "github_signature": {
           "type": "object",
           "properties": {
@@ -29,17 +29,17 @@
         "git_blob_ids": {
           "type": "object",
           "properties": {
-            ".github/workflows/ci.yml": {"type": "string", "minLength": 1, "pattern": "^[0-9a-f]{40}$"},
-            "scripts/validate_plan.py": {"type": "string", "minLength": 1, "pattern": "^[0-9a-f]{40}$"},
-            "scripts/validate_research.py": {"type": "string", "minLength": 1, "pattern": "^[0-9a-f]{40}$"},
-            "scripts/render_docs.py": {"type": "string", "minLength": 1, "pattern": "^[0-9a-f]{40}$"},
-            "scripts/build_project_spec.py": {"type": "string", "minLength": 1, "pattern": "^[0-9a-f]{40}$"},
-            "tests/test_plan.py": {"type": "string", "minLength": 1, "pattern": "^[0-9a-f]{40}$"},
-            "planning/project-backlog.json": {"type": "string", "minLength": 1, "pattern": "^[0-9a-f]{40}$"},
-            "planning/coverage-matrix.json": {"type": "string", "minLength": 1, "pattern": "^[0-9a-f]{40}$"},
-            "planning/decision-register.json": {"type": "string", "minLength": 1, "pattern": "^[0-9a-f]{40}$"},
-            "planning/release-manifest.json": {"type": "string", "minLength": 1, "pattern": "^[0-9a-f]{40}$"},
-            "planning/github-receipt.json": {"type": "string", "minLength": 1, "pattern": "^[0-9a-f]{40}$"}
+            ".github/workflows/ci.yml": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
+            "scripts/validate_plan.py": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
+            "scripts/validate_research.py": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
+            "scripts/render_docs.py": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
+            "scripts/build_project_spec.py": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
+            "tests/test_plan.py": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
+            "planning/project-backlog.json": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
+            "planning/coverage-matrix.json": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
+            "planning/decision-register.json": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
+            "planning/release-manifest.json": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
+            "planning/github-receipt.json": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"}
           },
           "required": [".github/workflows/ci.yml", "scripts/validate_plan.py", "scripts/validate_research.py", "scripts/render_docs.py", "scripts/build_project_spec.py", "tests/test_plan.py", "planning/project-backlog.json", "planning/coverage-matrix.json", "planning/decision-register.json", "planning/release-manifest.json", "planning/github-receipt.json"],
           "additionalProperties": false
