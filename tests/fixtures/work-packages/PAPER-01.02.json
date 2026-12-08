@@ -1,0 +1,110 @@
+{
+  "work_package": "PAPER-01.02",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/4",
+  "recorded_at": "2000-01-01T00:00:00Z",
+  "disposition": "proposal_pending_validation_contract_and_independent_review",
+  "base": {
+    "repository": "SYNTHETIC TEST ONLY",
+    "commit": "1111111111111111111111111111111111111111",
+    "signature_verification": "SYNTHETIC TEST ONLY"
+  },
+  "crosswalk": {
+    "path": "research/scope/ownership-crosswalk.md",
+    "sha256": "cef79b587d9d1840883d4ff17499ee3198f091d41f953f6565105c6c151918fd"
+  },
+  "synthetic_test": {
+    "procedure": "SYNTHETIC TEST ONLY",
+    "input": {
+      "synthetic": true,
+      "papers_work_ids": [
+        "SYNTHETIC TEST ONLY"
+      ],
+      "aliases": {
+        "synthetic:archive:shared-paper-v1": {
+          "work": "SYNTHETIC TEST ONLY",
+          "revision": "SYNTHETIC TEST ONLY",
+          "manifestation": "SYNTHETIC TEST ONLY",
+          "identity_evidence": "SYNTHETIC TEST ONLY"
+        },
+        "synthetic:proceedings:shared-paper-v2": {
+          "work": "SYNTHETIC TEST ONLY",
+          "revision": "SYNTHETIC TEST ONLY",
+          "manifestation": "SYNTHETIC TEST ONLY",
+          "identity_evidence": "SYNTHETIC TEST ONLY"
+        }
+      },
+      "decisions": [
+        {
+          "decision": "SYNTHETIC TEST ONLY",
+          "owner": "SYNTHETIC TEST ONLY",
+          "alias": "SYNTHETIC TEST ONLY",
+          "cited_revision": "SYNTHETIC TEST ONLY",
+          "cited_manifestation": "SYNTHETIC TEST ONLY",
+          "artifact": "SYNTHETIC TEST ONLY",
+          "source_pointer": {
+            "repository": "SYNTHETIC TEST ONLY",
+            "commit": "1111111111111111111111111111111111111111",
+            "path": "SYNTHETIC TEST ONLY",
+            "source_id": "SYNTHETIC TEST ONLY"
+          }
+        }
+      ],
+      "directory_records": {
+        "synthetic:dataset:demo@1": "SYNTHETIC TEST ONLY",
+        "synthetic:benchmark:demo@2": "SYNTHETIC TEST ONLY"
+      },
+      "papers_technical_decisions": [],
+      "citation_disposition": "reference_only",
+      "receiving_disposition": "pending"
+    },
+    "input_sha256": "eb9160165b696a660fda3d2cc4f87c927826071a2957c6bc9423b7a8da8f5c0c",
+    "hash_format": "UTF-8 JSON with keys sorted, compact separators and no terminal newline",
+    "observed_baseline": {
+      "work_count": 0,
+      "revision_count": 0,
+      "manifestation_count": 0,
+      "full_pointer_count": 0,
+      "local_id_only_count": 0,
+      "without_path_count": 0,
+      "decision_count": 0,
+      "decision_owners": {
+        "model-suitability": "SYNTHETIC TEST ONLY",
+        "benchmark-protocol": "SYNTHETIC TEST ONLY",
+        "training-dataset-suitability": "SYNTHETIC TEST ONLY"
+      }
+    },
+    "observed_negative_controls": [
+      {
+        "case": "SYNTHETIC TEST ONLY",
+        "observed": "SYNTHETIC TEST ONLY",
+        "invariant": "SYNTHETIC TEST ONLY"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "command": "SYNTHETIC TEST ONLY",
+      "exit_code": 0,
+      "summary": [
+        "SYNTHETIC TEST ONLY"
+      ]
+    }
+  ],
+  "review": {
+    "disposition": "pending",
+    "reviewer": null,
+    "reviewed_commit": null,
+    "reviewed_at": null,
+    "review_reference": null,
+    "criteria": [
+      {
+        "criterion": "SYNTHETIC TEST ONLY",
+        "observed": "SYNTHETIC TEST ONLY",
+        "evidence": "SYNTHETIC TEST ONLY"
+      }
+    ]
+  },
+  "limitations": [
+    "SYNTHETIC TEST ONLY"
+  ]
+}
