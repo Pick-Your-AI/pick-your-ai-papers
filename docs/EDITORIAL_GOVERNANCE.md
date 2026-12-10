@@ -1,5 +1,7 @@
 # Editorial governance
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/charters-and-governance/papers-editorial-governance)
+
 The literature index needs accountable review without turning popularity, institutional affiliation or contribution volume into scientific authority. Editorial acceptance is scoped to the submitted record and its evidence. It is not a universal endorsement of the work.
 
 ## Roles and access

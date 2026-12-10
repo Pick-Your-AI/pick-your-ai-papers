@@ -1,5 +1,7 @@
 # Research record templates
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/templates/papers)
+
 These templates guide original research notes and review packets. They are not complete catalog records, evidence receipts, consent, or permission grants. Replace instructions with actual observations; retain unknowns explicitly. Never fabricate a required value to finish a template.
 
 | Template | Use |
