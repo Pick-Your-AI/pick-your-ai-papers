@@ -161,18 +161,21 @@ class PlanningIntegrityTests(unittest.TestCase):
         self.assertIn('144 independently reviewable work packages',first['docs/DELIVERY_PLAN.md'])
         self.assertIn('PAPER-20.07.T3.S2',first['docs/BACKLOG.md'])
 
-    def test_unverified_receipt_cannot_create_published_link(self):
-        receipt={'live_readback':{'verified':False},'issues':{'PAPER':{'url':'https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/1'}}}
-        self.assertIsNone(render_docs.published_url('PAPER',receipt))
 
-    def test_verified_receipt_still_restricts_issue_destination(self):
-        receipt={'live_readback':{'verified':True},'issues':{'PAPER':{'url':'https://example.org/not-a-github-issue'}}}
-        self.assertIsNone(render_docs.published_url('PAPER',receipt))
-
-    def test_verified_exact_issue_link_is_used(self):
-        url='https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/17'
-        receipt={'live_readback':{'verified':True},'issues':{'PAPER':{'url':url}}}
-        self.assertEqual(url,render_docs.published_url('PAPER',receipt))
+class PlanningRenderTests(unittest.TestCase):
+    def test_issue_labels_use_only_verified_links_for_this_repository(self):
+        issue_url = 'https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/17'
+        for verified, destination, expected in (
+            (True, issue_url, f'[PAPER]({issue_url})'),
+            (False, issue_url, '`PAPER`'),
+            (True, 'https://example.org/not-a-github-issue', '`PAPER`'),
+        ):
+            with self.subTest(verified=verified, destination=destination):
+                receipt = {
+                    'live_readback': {'verified': verified},
+                    'issues': {'PAPER': {'url': destination}},
+                }
+                self.assertEqual(expected, render_docs.label({'id': 'PAPER'}, receipt))
 
     def test_document_drift_fails_cli_check(self):
         with tempfile.TemporaryDirectory() as temp:
