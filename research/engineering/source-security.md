@@ -70,7 +70,8 @@ Focus further review on `scripts/validate_research.py` (file reads, finite parse
 ### Acceptance handoff for PAPER-19.03 (2026-12-12)
 
 The earlier fixture observations apply to `67a50c68b94cfbac24d6cbc8f500a2c9a26aa820`.
-The 139-test result cited in the original note came from #182.
+The earlier fixture note gives no regression-suite total for its own runs.
+PR #182 reports 139 passing tests under Python 3.12.
 
 - **Static inspection.** At `ee46ebf0ee11bef73a4eb12e5817d39cd0504cea`,
   the validator loads registered local JSON and schemas and checks source
@@ -82,10 +83,11 @@ The 139-test result cited in the original note came from #182.
   `scripts/validate_plan.py`, `scripts/validate_research.py`,
   `scripts/render_docs.py --check`, and `scripts/build_project_spec.py --check`.
   The research run checked four existing records. Its
-  `strace -f -qq -e trace=%network,%process` trace recorded zero network system
-  calls and zero child-process launches. A scratch replay with a cleared
-  environment recorded two failed local name-service socket attempts. Repeating
-  with `python3 -B -S` recorded zero socket calls and zero child-process launches.
+  `strace -f -qq -e trace=%network,%process` output and the `python3 -B -S`
+  replay each recorded zero `%network` events and zero `%process` events after
+  the interpreter's initial `execve` and before its final `exit_group`. The
+  cleared-environment replay with site initialization enabled recorded two
+  failed local name-service socket connection attempts.
   The full regression suite, behavior with source-supplied instructions, and the
   credential-access boundary remain unverified at this revision.
 - **Fixture verification still open.** Use a disposable directory with egress
