@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "work_package": "PAPER-19.02",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/152",
+  "native_parent": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/150",
+  "recorded_utc_date": "2026-12-02",
+  "receipt_status": "validation_recorded_candidate_blocked_acceptance_pending",
+  "source": {
+    "commit": "12a9948799ed73e6efe468418e9d339dc5a1ff14",
+    "commit_url": "https://github.com/Pick-Your-AI/pick-your-ai-papers/commit/12a9948799ed73e6efe468418e9d339dc5a1ff14",
+    "tree": "b1b9eb875d4bf621fa3353f58f03ef9f2e921130",
+    "github_signature": {
+      "verified": true,
+      "reason": "valid"
+    },
+    "git_blob_ids": {
+      ".github/workflows/ci.yml": "64b7fe48ee319d2fb7e52c522a6c604019e6a409",
+      "scripts/validate_plan.py": "3217961692d27a07e123ef90ccdc7904d3fa5f7a",
+      "scripts/validate_research.py": "af4bcad60aa98f4c9517de9d7eb6cbba1df3d5cf",
+      "scripts/render_docs.py": "1493aa66d180b5f698e58d678c3ce4808668653f",
+      "scripts/build_project_spec.py": "6308c03943335b202129318a2d2a2608d92b9105",
+      "tests/test_plan.py": "a09c146a45311f3910ddd3b922032f7db45a8737",
+      "planning/project-backlog.json": "095ecdd546cd983d345a4156a152d45b9e49720b",
+      "planning/coverage-matrix.json": "0a66b50bb9ed51f17d22603418a7dbecfc37b5e1",
+      "planning/decision-register.json": "1e9d87eb1afa80df972f331264dd5ce7795780e8",
+      "planning/release-manifest.json": "5b8ccb724085bf55ef9d94dd6a2c964851811861",
+      "planning/github-receipt.json": "ba5f770f0cd0f26776d6744108989ae3850a2a18"
+    }
+  },
+  "native_ownership_observation": {
+    "issue_state": "open",
+    "sole_assignee": "CompleteDotTech",
+    "assignment_event": 38022211904,
+    "assignment_utc": "2026-12-02T23:25:39Z",
+    "assignment_url": "https://api.github.com/repos/Pick-Your-AI/pick-your-ai-papers/issues/events/38022211904"
+  },
+  "deliverable": {
+    "path": "research/engineering/planning-validation.md",
+    "sha256": "8d72c154d7d6d62839e312793b388e0aca84b1b9eccc511724f28de0708b2abe"
+  },
+  "execution": {
+    "python": "Python 3.12.3",
+    "working_directory": "clean checkout of the signed source commit",
+    "synthetic_fixtures": {
+      "isolation": "One fresh source-tree copy per case, private temporary directory represented by $SCRATCH.",
+      "cases": {
+        "missing-package": {
+          "change": "Remove PAPER-01.01 from PAPER-01 work_packages in planning/project-backlog.json; retain counts and references.",
+          "expected_exit_code": 1,
+          "command": "python3 scripts/validate_plan.py --root $SCRATCH/missing-package",
+          "started_utc": "2026-12-02T23:34:15Z",
+          "finished_utc": "2026-12-02T23:34:15Z",
+          "exit_code": 1,
+          "observed": [
+            "ERROR: PAPER-01.03: unknown prerequisite PAPER-01.01",
+            "ERROR: PAPER-16.04: unknown prerequisite PAPER-01.01",
+            "ERROR: PAPER-17.01: unknown prerequisite PAPER-01.01",
+            "ERROR: Required supplied Epic 01 package missing or renamed: Research mission and audience definition",
+            "ERROR: Derived backlog counts do not match records",
+            "ERROR: PAPER-COV-001: unknown mapped package PAPER-01.01",
+            "ERROR: Coverage must map every planned package and no unknown package",
+            "ERROR: PAPER-DEC-001: unknown affected package PAPER-01.01"
+          ]
+        },
+        "invalid-options": {
+          "change": "Append Synthetic invalid status to options.status in planning/project-backlog.json.",
+          "expected_exit_code": 1,
+          "command": "python3 scripts/validate_plan.py --root $SCRATCH/invalid-options",
+          "started_utc": "2026-12-02T23:34:15Z",
+          "finished_utc": "2026-12-02T23:34:15Z",
+          "exit_code": 1,
+          "observed": [
+            "ERROR: Required Project options differ for status"
+          ]
+        },
+        "stale-count": {
+          "change": "Increase counts.work_packages by one in planning/project-backlog.json.",
+          "expected_exit_code": 1,
+          "command": "python3 scripts/validate_plan.py --root $SCRATCH/stale-count",
+          "started_utc": "2026-12-02T23:34:16Z",
+          "finished_utc": "2026-12-02T23:34:16Z",
+          "exit_code": 1,
+          "observed": [
+            "ERROR: Derived backlog counts do not match records"
+          ]
+        },
+        "stale-mapping": {
+          "change": "In PAPER-COV-019 work_packages in planning/coverage-matrix.json, replace PAPER-19.02 with PAPER-99.99.",
+          "expected_exit_code": 1,
+          "command": "python3 scripts/validate_plan.py --root $SCRATCH/stale-mapping",
+          "started_utc": "2026-12-02T23:34:16Z",
+          "finished_utc": "2026-12-02T23:34:16Z",
+          "exit_code": 1,
+          "observed": [
+            "ERROR: PAPER-COV-019: unknown mapped package PAPER-99.99",
+            "ERROR: Coverage must map every planned package and no unknown package"
+          ]
+        },
+        "stale-docs": {
+          "change": "Append a space and [synthetic fixture] to the PAPER-19 epic title in planning/project-backlog.json; retain original generated documents.",
+          "structural_check": {
+            "command": "python3 scripts/validate_plan.py --root $SCRATCH/stale-docs",
+            "started_utc": "2026-12-02T23:34:16Z",
+            "finished_utc": "2026-12-02T23:34:16Z",
+            "exit_code": 0,
+            "observed": [
+              "Valid planning baseline: 1 programs, 20 epics, 144 work_packages, 165 native_issue_records, 164 native_parent_edges, 432 checklist_tasks, 864 checklist_subtasks, 270 dependency_edges.",
+              "Offline integrity only; no scientific truth, rights, independent acceptance or live GitHub state is verified."
+            ]
+          },
+          "stale_check": {
+            "command": "python3 scripts/render_docs.py --root $SCRATCH/stale-docs --check",
+            "started_utc": "2026-12-02T23:34:16Z",
+            "finished_utc": "2026-12-02T23:34:16Z",
+            "exit_code": 1,
+            "observed": [
+              "Generated documentation is stale: docs/DELIVERY_PLAN.md, docs/BACKLOG.md"
+            ]
+          },
+          "first_render": {
+            "command": "python3 scripts/render_docs.py --root $SCRATCH/stale-docs",
+            "started_utc": "2026-12-02T23:34:16Z",
+            "finished_utc": "2026-12-02T23:34:17Z",
+            "exit_code": 0,
+            "observed": [
+              "Rendered delivery overview and complete backlog."
+            ]
+          },
+          "generated_docs_sha256": {
+            "docs/DELIVERY_PLAN.md": "598c2a581a4fdd6262274ce8dd7285b5a0b29f53312f574a86514031d2cd3399",
+            "docs/BACKLOG.md": "bf5dc4fbe98997dd1ae3804df578024b2935f718097bdc8b3be3af1aa92a3c83"
+          },
+          "second_render": {
+            "command": "python3 scripts/render_docs.py --root $SCRATCH/stale-docs",
+            "started_utc": "2026-12-02T23:34:17Z",
+            "finished_utc": "2026-12-02T23:34:17Z",
+            "exit_code": 0,
+            "observed": [
+              "Rendered delivery overview and complete backlog."
+            ]
+          },
+          "repeated_render_identical": true,
+          "recovery_check": {
+            "command": "python3 scripts/render_docs.py --root $SCRATCH/stale-docs --check",
+            "started_utc": "2026-12-02T23:34:17Z",
+            "finished_utc": "2026-12-02T23:34:17Z",
+            "exit_code": 0,
+            "observed": [
+              "Generated documentation matches canonical planning."
+            ]
+          },
+          "expected_exit_codes": {
+            "structural_check": 0,
+            "stale_check": 1,
+            "first_render": 0,
+            "second_render": 0,
+            "recovery_check": 0
+          }
+        }
+      }
+    },
+    "signed_generated_docs_sha256": {
+      "docs/DELIVERY_PLAN.md": "f8689fd7eb3b11e099295cd12cd77fb609e559b83a8c7ac5e0aa244fd579f56a",
+      "docs/BACKLOG.md": "54fb0ef5ccd7f2b70fa649ab4507a4aa21265596a95faf6fee241f77b4c0cc4a"
+    },
+    "unexpected_failures": [
+      "The required receipt path is absent from the signed research validator registry.",
+      "The registration error also appears in 21 unit failure traces with the two candidate files present."
+    ],
+    "signed_base_suite": {
+      "validate_plan": {
+        "command": "python3 scripts/validate_plan.py",
+        "started_utc": "2026-12-02T23:34:07Z",
+        "finished_utc": "2026-12-02T23:34:07Z",
+        "exit_code": 0,
+        "observed": [
+          "Valid planning baseline: 1 programs, 20 epics, 144 work_packages, 165 native_issue_records, 164 native_parent_edges, 432 checklist_tasks, 864 checklist_subtasks, 270 dependency_edges.",
+          "Offline integrity only; no scientific truth, rights, independent acceptance or live GitHub state is verified."
+        ]
+      },
+      "validate_research": {
+        "command": "python3 scripts/validate_research.py",
+        "started_utc": "2026-12-02T23:34:07Z",
+        "finished_utc": "2026-12-02T23:34:07Z",
+        "exit_code": 0,
+        "observed": {
+          "status": "passed",
+          "mode": "research",
+          "counts": {
+            "records": 4,
+            "sources": 4,
+            "edges": 8,
+            "checks": 4,
+            "experiments": 0,
+            "eligible_records": 0,
+            "published_records": 0
+          },
+          "errors": []
+        }
+      },
+      "check_generated_docs": {
+        "command": "python3 scripts/render_docs.py --check",
+        "started_utc": "2026-12-02T23:34:07Z",
+        "finished_utc": "2026-12-02T23:34:07Z",
+        "exit_code": 0,
+        "observed": [
+          "Generated documentation matches canonical planning."
+        ]
+      },
+      "check_project_spec": {
+        "command": "python3 scripts/build_project_spec.py --check",
+        "started_utc": "2026-12-02T23:34:07Z",
+        "finished_utc": "2026-12-02T23:34:07Z",
+        "exit_code": 0,
+        "observed": [
+          "Project specification is current; this is not a live configuration readback."
+        ]
+      },
+      "run_unittests": {
+        "command": "python3 -m unittest discover -s tests -v",
+        "started_utc": "2026-12-02T23:34:07Z",
+        "finished_utc": "2026-12-02T23:34:15Z",
+        "exit_code": 0,
+        "observed": [
+          "Ran 139 tests in 7.614s",
+          "OK"
+        ],
+        "test_count": 139
+      },
+      "publication_guard": {
+        "command": "python3 scripts/validate_research.py --publication",
+        "started_utc": "2026-12-02T23:34:15Z",
+        "finished_utc": "2026-12-02T23:34:15Z",
+        "exit_code": 1,
+        "observed": {
+          "status": "failed",
+          "counts": {
+            "records": 4,
+            "sources": 4,
+            "edges": 8,
+            "checks": 4,
+            "experiments": 0,
+            "eligible_records": 0,
+            "published_records": 0
+          },
+          "unmet_checks": 80
+        },
+        "expected_exit_code": 1
+      }
+    },
+    "candidate_with_deliverables": {
+      "plan": {
+        "command": "python3 scripts/validate_plan.py",
+        "started_utc": "2026-12-02T23:36:48Z",
+        "finished_utc": "2026-12-02T23:36:48Z",
+        "exit_code": 0,
+        "observed": [
+          "Valid planning baseline: 1 programs, 20 epics, 144 work_packages, 165 native_issue_records, 164 native_parent_edges, 432 checklist_tasks, 864 checklist_subtasks, 270 dependency_edges.",
+          "Offline integrity only; no scientific truth, rights, independent acceptance or live GitHub state is verified."
+        ]
+      },
+      "research": {
+        "command": "python3 scripts/validate_research.py",
+        "started_utc": "2026-12-02T23:36:48Z",
+        "finished_utc": "2026-12-02T23:36:48Z",
+        "exit_code": 1,
+        "observed": {
+          "status": "failed",
+          "counts": {
+            "records": 4,
+            "sources": 4,
+            "edges": 8,
+            "checks": 4,
+            "experiments": 0,
+            "eligible_records": 0,
+            "published_records": 0
+          },
+          "error_count": 1,
+          "unregistered_json_errors": [
+            "evidence/work-packages/PAPER-19.02.json: unregistered JSON artifact; define its validation contract"
+          ]
+        }
+      },
+      "render": {
+        "command": "python3 scripts/render_docs.py --check",
+        "started_utc": "2026-12-02T23:36:48Z",
+        "finished_utc": "2026-12-02T23:36:49Z",
+        "exit_code": 0,
+        "observed": [
+          "Generated documentation matches canonical planning."
+        ]
+      },
+      "project_spec": {
+        "command": "python3 scripts/build_project_spec.py --check",
+        "started_utc": "2026-12-02T23:36:49Z",
+        "finished_utc": "2026-12-02T23:36:49Z",
+        "exit_code": 0,
+        "observed": [
+          "Project specification is current; this is not a live configuration readback."
+        ]
+      },
+      "unit": {
+        "command": "python3 -m unittest discover -s tests -v",
+        "started_utc": "2026-12-02T23:36:49Z",
+        "finished_utc": "2026-12-02T23:36:55Z",
+        "exit_code": 1,
+        "test_count": 139,
+        "observed": [
+          "FAIL: test_author_cannot_supply_independent_editorial_approval (test_research.ResearchValidationTests.test_author_cannot_supply_independent_editorial_approval)",
+          "FAIL: test_baseline_is_withheld_metadata_and_zero_experiments (test_research.ResearchValidationTests.test_baseline_is_withheld_metadata_and_zero_experiments)",
+          "FAIL: test_changed_rights_condition_invalidates_approval (test_research.ResearchValidationTests.test_changed_rights_condition_invalidates_approval)",
+          "FAIL: test_changed_terms_observation_invalidates_approval (test_research.ResearchValidationTests.test_changed_terms_observation_invalidates_approval)",
+          "FAIL: test_complete_synthetic_scope_can_be_eligible_without_scientific_claims (test_research.ResearchValidationTests.test_complete_synthetic_scope_can_be_eligible_without_scientific_claims)",
+          "FAIL: test_display_permission_does_not_imply_export_permission (test_research.ResearchValidationTests.test_display_permission_does_not_imply_export_permission)",
+          "FAIL: test_malformed_schema_assertions_fail_before_data_evaluation (test_research.ResearchValidationTests.test_malformed_schema_assertions_fail_before_data_evaluation)",
+          "FAIL: test_mixed_source_field_cannot_inherit_permissive_source (test_research.ResearchValidationTests.test_mixed_source_field_cannot_inherit_permissive_source)",
+          "FAIL: test_publication_receipt_must_bind_exact_record_bytes (test_research.ResearchValidationTests.test_publication_receipt_must_bind_exact_record_bytes)",
+          "FAIL: test_summary_edit_invalidates_editorial_and_rights_scope (test_research.ResearchValidationTests.test_summary_edit_invalidates_editorial_and_rights_scope)",
+          "FAIL: test_synthetic_integrity_edge_requires_exact_affected_revision (test_research.ResearchValidationTests.test_synthetic_integrity_edge_requires_exact_affected_revision)",
+          "FAIL: test_check_cannot_record_a_relation_for_another_revision (test_research_review.EdgeEvidenceBindingReviewTests.test_check_cannot_record_a_relation_for_another_revision)",
+          "FAIL: test_checks_cannot_directly_observe_reviewed_or_identity_predicates (test_research_review.EdgeEvidenceBindingReviewTests.test_checks_cannot_directly_observe_reviewed_or_identity_predicates)",
+          "FAIL: test_citation_cannot_borrow_a_check_of_an_unrelated_revision (test_research_review.EdgeEvidenceBindingReviewTests.test_citation_cannot_borrow_a_check_of_an_unrelated_revision)",
+          "FAIL: test_directly_observed_citation_is_accepted (test_research_review.EdgeEvidenceBindingReviewTests.test_directly_observed_citation_is_accepted)",
+          "FAIL: test_identity_edge_requires_its_identity_observation (test_research_review.EdgeEvidenceBindingReviewTests.test_identity_edge_requires_its_identity_observation)",
+          "FAIL: test_observation_of_a_different_object_does_not_transfer (test_research_review.EdgeEvidenceBindingReviewTests.test_observation_of_a_different_object_does_not_transfer)",
+          "FAIL: test_observed_citation_cannot_be_reused_by_another_subject (test_research_review.EdgeEvidenceBindingReviewTests.test_observed_citation_cannot_be_reused_by_another_subject)",
+          "FAIL: test_other_relationship_predicates_require_exact_observation (test_research_review.EdgeEvidenceBindingReviewTests.test_other_relationship_predicates_require_exact_observation)",
+          "FAIL: test_same_revision_check_that_did_not_observe_the_citation_is_rejected (test_research_review.EdgeEvidenceBindingReviewTests.test_same_revision_check_that_did_not_observe_the_citation_is_rejected)",
+          "FAIL: test_metadata_check_cannot_assert_correction_withdrawal_or_retraction (test_research_review.IntegrityGraphReviewTests.test_metadata_check_cannot_assert_correction_withdrawal_or_retraction)",
+          "Ran 139 tests in 5.883s",
+          "FAILED (failures=21)"
+        ],
+        "failures": 21,
+        "failure_traces_with_registration_diagnostic": 21
+      },
+      "publication": {
+        "command": "python3 scripts/validate_research.py --publication",
+        "started_utc": "2026-12-02T23:36:55Z",
+        "finished_utc": "2026-12-02T23:36:55Z",
+        "exit_code": 1,
+        "observed": {
+          "status": "failed",
+          "counts": {
+            "records": 4,
+            "sources": 4,
+            "edges": 8,
+            "checks": 4,
+            "experiments": 0,
+            "eligible_records": 0,
+            "published_records": 0
+          },
+          "error_count": 81,
+          "unregistered_json_errors": [
+            "evidence/work-packages/PAPER-19.02.json: unregistered JSON artifact; define its validation contract"
+          ]
+        }
+      },
+      "path_isolation_control": {
+        "command": "python3 scripts/validate_research.py --root \"$SCRATCH/registration\"",
+        "markdown_only_exit_code": 0,
+        "after_adding_empty_json_object_exit_code": 1,
+        "after_adding_empty_json_object_errors": [
+          "evidence/work-packages/PAPER-19.02.json: unregistered JSON artifact; define its validation contract"
+        ]
+      }
+    }
+  },
+  "planning_observations": {
+    "coverage": {
+      "entries": 102,
+      "dimensions": 7,
+      "mapped_work_packages": 144,
+      "global_literature_denominator": null,
+      "package_mapping": "PAPER-COV-019"
+    },
+    "decision_count": 17,
+    "decision_for_package": "PAPER-DEC-017",
+    "release_phase_requiring_package": "Foundation",
+    "accepted_release": null,
+    "recorded_global_issue_readback_verified": false,
+    "renderer_output_for_package_id": "plain stable ID"
+  },
+  "criteria": [
+    {
+      "criterion": "Offline hierarchy, coverage, decisions and deterministic documentation",
+      "disposition": "structural_pass",
+      "evidence": [
+        "validate_plan",
+        "check_generated_docs",
+        "check_project_spec",
+        "run_unittests",
+        "stale-docs"
+      ]
+    },
+    {
+      "criterion": "Reject changed backlog with stale counts, mappings or generated documents",
+      "disposition": "expected_rejections_observed",
+      "evidence": [
+        "missing-package",
+        "stale-count",
+        "stale-mapping",
+        "stale-docs"
+      ]
+    },
+    {
+      "criterion": "Exercise and record missing package, invalid options and stale documents",
+      "disposition": "expected_rejections_observed",
+      "evidence": [
+        "missing-package",
+        "invalid-options",
+        "stale-docs"
+      ]
+    },
+    {
+      "criterion": "Independent reviewer records exact reviewed revision, scope and disposition",
+      "disposition": "pending_independent_review",
+      "evidence": []
+    }
+  ],
+  "independent_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_commit": null,
+    "reviewed_utc": null,
+    "scope": null,
+    "checked_criteria": [],
+    "disposition": null,
+    "review_url": null,
+    "required_review_scope": [
+      "research/engineering/planning-validation.md",
+      "evidence/work-packages/PAPER-19.02.json"
+    ]
+  },
+  "remaining_gates": [
+    "Record independent substantive disposition and the exact revision reviewed.",
+    "Read back hosted validate and eligible different-account approval for the latest pushed revision of PR #172."
+  ],
+  "limitations": [
+    "The validators establish internal consistency of specified files and reproducible local controls.",
+    "Scientific truth, actual literature coverage, publication rights, and release or operational acceptance require distinct evidence.",
+    "GitHub issue ownership and publication-link readback are separate from offline plan validation.",
+    "The receipt_status and candidate_with_deliverables describe the 2026-12-02 candidate at 5e2d1214471c7f65bfb865279ba0636a1a98bad2. PR #181 registered this exact receipt format on 2026-12-08.",
+    "Hosted validate passed all 164 tests on 2026-12-12 at signed PR #172 head 86a45d65dad2a69e50c702290467c90ea4f9f986 (https://github.com/Pick-Your-AI/pick-your-ai-papers/actions/runs/48926523961/job/150478252726).",
+    "This observation receipt remains outside the scholarly checks, reviews, experiments, and publication registries."
+  ]
+}
