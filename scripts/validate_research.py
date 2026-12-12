@@ -18,15 +18,19 @@ import re
 from urllib.parse import parse_qsl, urlsplit
 
 
+AUDIENCE_RECEIPT_PATH = 'evidence/work-packages/PAPER-01.01.json'
 SCHEMA_FILES = {
     'sources/register.json': 'research-source',
     'sources/rights.json': 'source-rights',
     'evidence/research-evidence.json': 'research-evidence',
     'evidence/research-events.json': 'research-event',
     'evidence/upstream-inspection.json': 'research-inspection',
+    AUDIENCE_RECEIPT_PATH: 'work-package-audience-review',
     'research/graph.json': 'graph-edge',
 }
 WORK_PACKAGE_RECEIPTS = {
+    # SCHEMA_FILES requires the audience receipt. This entry binds its deliverable.
+    AUDIENCE_RECEIPT_PATH: (SCHEMA_FILES[AUDIENCE_RECEIPT_PATH], 'deliverable'),
     'evidence/work-packages/PAPER-01.02.json': ('work-package-01.02', 'crosswalk'),
     'evidence/work-packages/PAPER-19.02.json': ('work-package-19.02', 'deliverable'),
 }
@@ -462,6 +466,30 @@ def validate(root: Path, publication=False):
                 errors.append(label + ': duplicate id ' + row['id'])
             out[row['id']] = row
         return out
+
+    walkthrough = documents[AUDIENCE_RECEIPT_PATH]['evaluation']
+    cases = walkthrough['cases']
+    case_ids = {case['id'] for case in cases}
+    if len(case_ids) != len(cases) or {case['reader'] for case in cases} != {'novice', 'specialist'}:
+        errors.append(AUDIENCE_RECEIPT_PATH + ': requires distinct novice and specialist cases')
+    if (walkthrough['prepared_walkthrough_attempted'] != len(cases)
+            or walkthrough['prepared_walkthrough_passed'] != sum(case['boundary_checks_passed'] for case in cases)):
+        errors.append(AUDIENCE_RECEIPT_PATH + ': walkthrough counts differ from recorded cases')
+
+    traceability = walkthrough['traceability']
+    traceability_cases = traceability['cases']
+    if len({case['id'] for case in traceability_cases}) != len(traceability_cases):
+        errors.append(AUDIENCE_RECEIPT_PATH + ': requires distinct traceability task IDs')
+    expected_counts = {
+        'eligible_tasks': len(traceability_cases),
+        'resolved_tasks': sum(case['outcome'] == 'resolved' for case in traceability_cases),
+        'documented_unavailable_tasks': sum(
+            case['outcome'] == 'documented_unavailable' for case in traceability_cases
+        ),
+    }
+    for count, expected in expected_counts.items():
+        if traceability[count] != expected:
+            errors.append(AUDIENCE_RECEIPT_PATH + ': traceability ' + count + ' differs from recorded cases')
 
     sources = index(documents['sources/register.json']['sources'], 'sources')
     rights = index(documents['sources/rights.json']['decisions'], 'rights')
