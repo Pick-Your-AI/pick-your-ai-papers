@@ -20,7 +20,7 @@ The canonical package belongs to `PAPER-19` and is required for Foundation. The 
 
 ## Offline execution
 
-Run from the repository root with Python 3.12. On signed main, the five CI commands exited 0 and the fresh unit run passed 139 tests. The publication guard exited 1 as expected, reporting 80 unmet checks across four withheld proposals and zero eligible or published records. [Signed CI workflow](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/12a9948799ed73e6efe468418e9d339dc5a1ff14/.github/workflows/ci.yml#L25-L39)
+Run from the repository root with Python 3.12. In the December 2 run on the signed baseline, the five CI commands exited 0 and the unit run passed 139 tests. The publication guard exited 1 as expected, reporting 80 unmet checks across four withheld proposals and zero eligible or published records. [Signed CI workflow](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/12a9948799ed73e6efe468418e9d339dc5a1ff14/.github/workflows/ci.yml#L25-L39)
 
 ```bash
 python3 scripts/validate_plan.py
@@ -31,7 +31,9 @@ python3 -m unittest discover -s tests -v
 python3 scripts/validate_research.py --publication
 ```
 
-### Candidate with both deliverables
+### Original candidate on 2026-12-02
+
+These results describe the original two-file candidate at signed `5e2d1214471c7f65bfb865279ba0636a1a98bad2`.
 
 | Check | Observed result |
 | --- | --- |
@@ -40,11 +42,15 @@ python3 scripts/validate_research.py --publication
 | Unit discovery | Exit 1. It ran 139 tests and reported 21 failures. Each failure trace includes the same JSON registration diagnostic. |
 | Publication guard | Exit 1 with 81 findings, including the registration error in addition to the 80 baseline findings. |
 
-The signed validator enumerates `.json` paths under its material roots and requires a registered schema for each. In a fresh scratch copy, the Markdown alone passed research validation. Adding an empty JSON object at the receipt path reproduced exactly the registration error. Registering a validation contract requires a separately authorized change to the validator and schema. [Signed registration table](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/12a9948799ed73e6efe468418e9d339dc5a1ff14/scripts/validate_research.py#L23-L39) · [Signed inventory check](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/12a9948799ed73e6efe468418e9d339dc5a1ff14/scripts/validate_research.py#L389-L406)
+The December 2 validator rejected JSON paths that had no registered schema. In a fresh scratch copy, the Markdown alone passed research validation. Adding an empty JSON object at the receipt path reproduced exactly the registration error. [Historical registry](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/12a9948799ed73e6efe468418e9d339dc5a1ff14/scripts/validate_research.py#L21-L28) · [Historical inventory check](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/12a9948799ed73e6efe468418e9d339dc5a1ff14/scripts/validate_research.py#L395-L401)
+
+### Signed refresh on 2026-12-12
+
+PR #181 registered the `PAPER-19.02.json` receipt and its schema on December 8. At signed PR #172 head `86a45d65dad2a69e50c702290467c90ea4f9f986`, all five CI commands passed and hosted `validate` passed 164 tests. Offline publication mode exited 1 with 80 findings across four withheld proposals and zero eligible or published records. [Merged PR #181](https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/181) · [Registered receipt paths](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/ee46ebf0ee11bef73a4eb12e5817d39cd0504cea/scripts/validate_research.py#L29-L32) · [Receipt inventory check](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/ee46ebf0ee11bef73a4eb12e5817d39cd0504cea/scripts/validate_research.py#L406-L415) · [Hosted validate](https://github.com/Pick-Your-AI/pick-your-ai-papers/actions/runs/48926523961/job/150478252726)
 
 ### Exercise negative cases
 
-Each case starts from a separate copy of the same signed tree. To reproduce, create the directories from the signed revision and apply just the change in the corresponding row. Run the signed scripts from the source checkout with `--root "$SCRATCH/<case>"`.
+Each case starts from a separate copy of the December 2 signed baseline. To reproduce, create the directories from that revision and apply just the change in the corresponding row. Run the signed scripts from the source checkout with `--root "$SCRATCH/<case>"`.
 
 ```bash
 BASE=12a9948799ed73e6efe468418e9d339dc5a1ff14
@@ -63,10 +69,10 @@ done
 | `stale-mapping` | Replace `PAPER-19.02` with `PAPER-99.99` in the `PAPER-COV-019` mapping in `planning/coverage-matrix.json`. | `validate_plan.py` exited 1. It reported the unknown package and failed completeness. |
 | `stale-docs` | Append ` [synthetic fixture]` to the `PAPER-19` epic title in `planning/project-backlog.json`. Retain the original generated documents. | `validate_plan.py` exited 0. `render_docs.py --check` exited 1 and identified both files. After two fixture-local regenerations, the byte hashes matched each other and `--check` exited 0. |
 
-The receipt links each mutation to its exact command, exit code, and diagnostics. [Signed validator](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/12a9948799ed73e6efe468418e9d339dc5a1ff14/scripts/validate_plan.py) · [Signed drift check](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/12a9948799ed73e6efe468418e9d339dc5a1ff14/scripts/render_docs.py#L149-L181)
+The plan validator catches planning inconsistencies. The renderer's `--check` catches stale documents after a structurally valid change. The receipt links each mutation to its exact command, exit code, and diagnostics. [Signed validator](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/12a9948799ed73e6efe468418e9d339dc5a1ff14/scripts/validate_plan.py) · [Signed drift check](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/12a9948799ed73e6efe468418e9d339dc5a1ff14/scripts/render_docs.py#L149-L181)
 
 ## Acceptance
 
-Planning structure and the synthetic controls passed with the expected dispositions. The two-file candidate remains blocked at research validation and unit discovery. Scientific claims, literature completeness, source rights, and release authorization require their own evidence. The Project specification check covers the local specification. Repository configuration and issue state are separately observed at the source. [Research method](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/12a9948799ed73e6efe468418e9d339dc5a1ff14/docs/RESEARCH_METHOD.md) · [Publication rights](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/12a9948799ed73e6efe468418e9d339dc5a1ff14/docs/PUBLICATION_RIGHTS.md)
+The registered historical schema fixes `receipt_status` to the December 2 candidate's state. Scientific claims, literature completeness, source rights, and release authorization require their own evidence. The Project specification check covers the local specification. Repository configuration and issue state are separately observed at the source. [Historical receipt schema](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/ee46ebf0ee11bef73a4eb12e5817d39cd0504cea/schemas/work-package-19.02.schema.json#L4-L13) · [Research method](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/12a9948799ed73e6efe468418e9d339dc5a1ff14/docs/RESEARCH_METHOD.md) · [Publication rights](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/12a9948799ed73e6efe468418e9d339dc5a1ff14/docs/PUBLICATION_RIGHTS.md)
 
-Substantive acceptance is pending. An identified independent reviewer must record the exact candidate revision, reviewed scope, criteria, limitations, and disposition. The latest push also requires eligible different-account GitHub approval and the hosted `validate` check. Those records supply the containing revision for this receipt. PR #170 is the separate partial `tests/test_plan.py` contribution. [Review checklist](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/12a9948799ed73e6efe468418e9d339dc5a1ff14/templates/review-checklist.md) · [Main review ruleset](https://github.com/Pick-Your-AI/pick-your-ai-papers/rules/25725691)
+Substantive acceptance of #152 is pending. Pullfrog flagged the stale wording on the December 12 head. An independent reviewer must record the corrected revision, reviewed scope, criteria, limitations, and disposition. The latest push also requires eligible different-account GitHub approval and a hosted `validate` pass on that revision. PR #170 is the separate partial `tests/test_plan.py` contribution. [Pullfrog review](https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/172#pullrequestreview-6310522142) · [Review checklist](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/12a9948799ed73e6efe468418e9d339dc5a1ff14/templates/review-checklist.md) · [Main review ruleset](https://github.com/Pick-Your-AI/pick-your-ai-papers/rules/25725691)

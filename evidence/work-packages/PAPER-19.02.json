@@ -36,7 +36,7 @@
   },
   "deliverable": {
     "path": "research/engineering/planning-validation.md",
-    "sha256": "4aa301ce8a73a9b31c1b36aa4c0ce20aea6331adbcbfacf16d02c8be41196f32"
+    "sha256": "8d72c154d7d6d62839e312793b388e0aca84b1b9eccc511724f28de0708b2abe"
   },
   "execution": {
     "python": "Python 3.12.3",
@@ -432,14 +432,15 @@
     ]
   },
   "remaining_gates": [
-    "Authorize and register a schema contract for the exact receipt path, then rerun the complete suite.",
     "Record independent substantive disposition and the exact revision reviewed.",
-    "Read back the hosted validate check and eligible different-account approval for the latest push."
+    "Read back hosted validate and eligible different-account approval for the latest pushed revision of PR #172."
   ],
   "limitations": [
     "The validators establish internal consistency of specified files and reproducible local controls.",
     "Scientific truth, actual literature coverage, publication rights, and release or operational acceptance require distinct evidence.",
     "GitHub issue ownership and publication-link readback are separate from offline plan validation.",
-    "The signed research validator inventories the receipt as an unregistered research artifact. The receipt is valid JSON and remains outside an approved work-package schema."
+    "The receipt_status and candidate_with_deliverables describe the 2026-12-02 candidate at 5e2d1214471c7f65bfb865279ba0636a1a98bad2. PR #181 registered this exact receipt format on 2026-12-08.",
+    "Hosted validate passed all 164 tests on 2026-12-12 at signed PR #172 head 86a45d65dad2a69e50c702290467c90ea4f9f986 (https://github.com/Pick-Your-AI/pick-your-ai-papers/actions/runs/48926523961/job/150478252726).",
+    "This observation receipt remains outside the scholarly checks, reviews, experiments, and publication registries."
   ]
 }
