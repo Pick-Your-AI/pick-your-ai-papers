@@ -67,4 +67,40 @@ Continue using reviewed local code/schemas, permitted metadata/links, field-leve
 
 Focus further review on `scripts/validate_research.py` (file reads, finite parser and diagnostics), `schemas/` (trusted assertion vocabulary), `SECURITY.md` (permitted material/private reporting), and the actual future consumer/workflow (if any). Questions still open include future ingestion exposure, resource limits, filesystem isolation and which consumers will read external text; none is assumed deployed.
 
-The broader #153 adversarial-testing criterion is **not performed or satisfied** by these benign checks. Direct ordinary validators/document checks run for this contribution; the prior 139-test pass from #182 is retained only as historical evidence for byte-identical code/tests/schemas, not claimed as a new local full-suite execution. CI remains unchanged. Current hosted checks, native assignment/owner disposition, broader empirical work and a genuine independent reviewer receipt at the exact revision remain separate gates. No reviewer agent, acceptance JSON, registry exception, Project update, scholarly promotion or operating-service claim is introduced.
+### Acceptance handoff for PAPER-19.03 (2026-12-12)
+
+The earlier fixture observations apply to `67a50c68b94cfbac24d6cbc8f500a2c9a26aa820`.
+The earlier fixture note gives no regression-suite total for its own runs.
+PR #182 reports 139 passing tests under Python 3.12.
+
+- **Static inspection.** At `ee46ebf0ee11bef73a4eb12e5817d39cd0504cea`,
+  the validator loads registered local JSON and schemas and checks source
+  locators as data. `evidence/work-packages/PAPER-19.03.json` is absent. The
+  receipt registry has no entry for that path, so a receipt placed there would
+  fail validation under the current contract. See the
+  [work-package receipt rules](../../evidence/README.md#pending-work-package-observation-receipts).
+- **Offline checks.** At the same revision, Python 3.12.3 passed
+  `scripts/validate_plan.py`, `scripts/validate_research.py`,
+  `scripts/render_docs.py --check`, and `scripts/build_project_spec.py --check`.
+  The research run checked four existing records. Its
+  `strace -f -qq -e trace=%network,%process` output and the `python3 -B -S`
+  replay each recorded zero `%network` events and zero `%process` events after
+  the interpreter's initial `execve` and before its final `exit_group`. The
+  cleared-environment replay with site initialization enabled recorded two
+  failed local name-service socket connection attempts.
+  The full regression suite, behavior with source-supplied instructions, and the
+  credential-access boundary remain unverified at this revision.
+- **Fixture verification still open.** Use a disposable directory with egress
+  disabled and an environment free of credentials. Use inert text markers and
+  synthetic allow/deny cases for URL and path policy. Check that text stays
+  data, rejected inputs produce the expected diagnostics, material reads stay
+  within approved fixture files, and the validator attempts zero network
+  requests or child-process launches. Record the exact revision, commands,
+  observations, failures, and limits.
+- **Acceptance still pending.** The validator owner needs to review an
+  exact-path receipt schema and registration. A dated independent review
+  must bind the receipt to the exact note revision and identify the reviewer,
+  checked criteria, results, limitations, and disposition. Record maintainer
+  ownership and verify required hosted checks on the candidate revision.
+  Keep #153 open until each criterion passes or has a reviewed scope change,
+  and until applicable rights and receiving-owner gates pass.
