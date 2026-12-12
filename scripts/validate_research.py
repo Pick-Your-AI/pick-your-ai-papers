@@ -9,7 +9,7 @@ Passing checks does not verify source truth, scientific validity or legal rights
 from __future__ import annotations
 
 import argparse
-from datetime import date
+from datetime import date, datetime
 import hashlib
 import ipaddress
 import json
@@ -26,6 +26,10 @@ SCHEMA_FILES = {
     'evidence/upstream-inspection.json': 'research-inspection',
     'evidence/work-packages/PAPER-01.01.json': 'work-package-audience-review',
     'research/graph.json': 'graph-edge',
+}
+WORK_PACKAGE_RECEIPTS = {
+    'evidence/work-packages/PAPER-01.02.json': ('work-package-01.02', 'crosswalk'),
+    'evidence/work-packages/PAPER-19.02.json': ('work-package-19.02', 'deliverable'),
 }
 SCHEMA_KEYWORDS = {
     '$schema', '$id', 'title', 'description', 'type', 'const', 'enum', 'anyOf',
@@ -164,7 +168,7 @@ def schema_keywords(schema, at='schema'):
             re.compile(schema['pattern'])
         except (TypeError, re.error):
             errors.append(at + ': pattern must be a valid regular expression string')
-    if 'format' in schema and schema['format'] not in ('date', 'uri'):
+    if 'format' in schema and schema['format'] not in ('date', 'date-time', 'uri'):
         errors.append(at + ': unsupported format')
     return errors
 
@@ -221,6 +225,13 @@ def schema_errors(value, schema, at):
                 date.fromisoformat(value)
             except ValueError:
                 errors.append(at + ': invalid ISO calendar date')
+        if schema.get('format') == 'date-time':
+            try:
+                if not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)', value):
+                    raise ValueError('timestamp')
+                datetime.fromisoformat(value.replace('Z', '+00:00'))
+            except ValueError:
+                errors.append(at + ': invalid timestamp (expected calendar date and timezone)')
     elif type(value) in (int, float) and value < schema.get('minimum', value):
         errors.append(at + ': below minimum')
     return errors
@@ -394,6 +405,9 @@ def validate(root: Path, publication=False):
     stats = {'records': 0, 'sources': 0, 'edges': 0, 'checks': 0, 'experiments': 0,
              'eligible_records': 0, 'published_records': 0}
     paths = dict(SCHEMA_FILES)
+    for path, (schema_name, _) in WORK_PACKAGE_RECEIPTS.items():
+        if (root / path).exists():
+            paths[path] = schema_name
     for path in sorted((root / 'catalog/proposals').glob('*.json')):
         paths[str(path.relative_to(root))] = 'scholarly-record'
     for dirname in MATERIAL_ROOTS:
@@ -421,6 +435,26 @@ def validate(root: Path, publication=False):
             shape_errors.append(path + ': ' + str(exc))
     if shape_errors:
         return sorted(set(errors + shape_errors)), stats
+
+    for path, (_, binding) in WORK_PACKAGE_RECEIPTS.items():
+        if path not in documents:
+            continue
+        receipt = documents[path]
+        target = root / receipt[binding]['path']
+        try:
+            if not target.resolve().is_relative_to(root.resolve()):
+                errors.append(path + ': deliverable escapes repository')
+                continue
+            digest = hashlib.sha256(target.read_bytes()).hexdigest()
+        except (OSError, RuntimeError):
+            errors.append(path + ': deliverable unavailable')
+            continue
+        if digest != receipt[binding]['sha256']:
+            errors.append(path + ': deliverable SHA256 mismatch')
+        if 'synthetic_test' in receipt:
+            fixture = receipt['synthetic_test']
+            if canonical_sha256(fixture['input']) != fixture['input_sha256']:
+                errors.append(path + ': synthetic input SHA256 mismatch')
 
     def index(rows, label):
         out = {}

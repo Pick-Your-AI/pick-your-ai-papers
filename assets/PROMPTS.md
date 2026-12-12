@@ -26,3 +26,7 @@ inks, without a tile or glow. Do not render the repository name in the image.
 
 SURFACE RULES (strict): the background is ONE flat solid #F0FDFA, perfectly uniform edge to edge: no vignette, texture, gradient, shadow, glow or noise. Draw the glyph with flat, uniform-width strokes in #0F766E only, no fills except exactly one small filled spark in #B45309. Use no other colours. One single glyph, centred, nothing near the edges. No text, letters, numbers, logos or marks.
 ```
+
+## docs/images/card.svg
+
+Made by the showcase tool; see `docs/images/.showcase.json`. One edit by hand: the language dot was changed from `#3572A5` (GitHub's colour for Python) to the brand kit's teal 300, `#5EEAD4`. Regenerating the card restores the old colour, so make the same change again.
