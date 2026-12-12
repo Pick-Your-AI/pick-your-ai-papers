@@ -12,11 +12,7 @@
       "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|\\+00:00)$"
     },
     "state": {
-      "enum": [
-        "draft_pending_independent_review",
-        "reviewed_accepted",
-        "reviewed_changes_required"
-      ]
+      "const": "draft_pending_independent_review"
     },
     "source_main": {
       "type": "string",
@@ -40,48 +36,16 @@
       "additionalProperties": false
     },
     "reviewer": {
-      "anyOf": [
-        {
-          "type": "null"
-        },
-        {
-          "type": "string",
-          "minLength": 1
-        }
-      ]
+      "type": "null"
     },
     "reviewed_commit": {
-      "anyOf": [
-        {
-          "type": "null"
-        },
-        {
-          "type": "string",
-          "pattern": "^[a-f0-9]{40}$"
-        }
-      ]
+      "type": "null"
     },
     "review_scope": {
-      "anyOf": [
-        {
-          "type": "null"
-        },
-        {
-          "type": "string",
-          "minLength": 1
-        }
-      ]
+      "type": "null"
     },
     "reviewed_on": {
-      "anyOf": [
-        {
-          "type": "null"
-        },
-        {
-          "type": "string",
-          "format": "date"
-        }
-      ]
+      "type": "null"
     },
     "authority_status": {
       "type": "string",
@@ -276,52 +240,5 @@
     "disagreements"
   ],
   "additionalProperties": false,
-  "title": "PAPER-01.01 audience charter evidence",
-  "anyOf": [
-    {
-      "properties": {
-        "state": {
-          "const": "draft_pending_independent_review"
-        },
-        "reviewer": {
-          "type": "null"
-        },
-        "reviewed_commit": {
-          "type": "null"
-        },
-        "review_scope": {
-          "type": "null"
-        },
-        "reviewed_on": {
-          "type": "null"
-        }
-      }
-    },
-    {
-      "properties": {
-        "state": {
-          "enum": [
-            "reviewed_accepted",
-            "reviewed_changes_required"
-          ]
-        },
-        "reviewer": {
-          "type": "string",
-          "minLength": 1
-        },
-        "reviewed_commit": {
-          "type": "string",
-          "pattern": "^[a-f0-9]{40}$"
-        },
-        "review_scope": {
-          "type": "string",
-          "minLength": 1
-        },
-        "reviewed_on": {
-          "type": "string",
-          "format": "date"
-        }
-      }
-    }
-  ]
+  "title": "PAPER-01.01 audience charter evidence"
 }
