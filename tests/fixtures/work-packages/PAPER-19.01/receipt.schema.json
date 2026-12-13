@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pick-your-ai:papers:0.1.0:work-package-19.01",
+  "title": "Proposed PAPER-19.01 acceptance receipt",
+  "description": "Fixture contract for a dated review of the repository foundation and its evidence.",
+  "type": "object",
+  "properties": {
+    "schema_version": {"const": 1},
+    "work_package": {"const": "PAPER-19.01"},
+    "issue": {"const": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/151"},
+    "deliverable": {
+      "type": "object",
+      "properties": {
+        "path": {"const": "research/engineering/repository-foundation.md"},
+        "commit": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
+        "sha256": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"}
+      },
+      "required": ["path", "commit", "sha256"],
+      "additionalProperties": false
+    },
+    "readback": {
+      "type": "object",
+      "properties": {
+        "repository": {
+          "type": "object",
+          "properties": {
+            "source_url": {"type": "string", "format": "uri"},
+            "observed_at": {"type": "string", "format": "date-time"},
+            "sha256": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"}
+          },
+          "required": ["source_url", "observed_at", "sha256"],
+          "additionalProperties": false
+        },
+        "project": {
+          "type": "object",
+          "properties": {
+            "owner": {"const": "example-foundation"},
+            "number": {"type": "integer", "const": 42},
+            "source_url": {"type": "string", "format": "uri"},
+            "observed_at": {"type": "string", "format": "date-time"},
+            "sha256": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"}
+          },
+          "required": ["owner", "number", "source_url", "observed_at", "sha256"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["repository", "project"],
+      "additionalProperties": false
+    },
+    "checked_criteria": {
+      "description": "Links to the recorded disposition of each criterion at the reviewed commit.",
+      "type": "object",
+      "properties": {
+        "foundation_scope": {"type": "string", "format": "uri"},
+        "missing_readback_boundary": {"type": "string", "format": "uri"},
+        "verification_results": {"type": "string", "format": "uri"},
+        "independent_review": {"type": "string", "format": "uri"}
+      },
+      "required": ["foundation_scope", "missing_readback_boundary", "verification_results", "independent_review"],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "reviewer": {"type": "string", "minLength": 1},
+        "reviewed_at": {"type": "string", "format": "date-time"},
+        "scope": {"type": "string", "minLength": 1},
+        "disposition": {"enum": ["accepted", "changes_requested"]}
+      },
+      "required": ["reviewer", "reviewed_at", "scope", "disposition"],
+      "additionalProperties": false
+    },
+    "failures": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}}
+  },
+  "required": ["schema_version", "work_package", "issue", "deliverable", "readback", "checked_criteria", "review", "failures", "limitations"],
+  "additionalProperties": false
+}

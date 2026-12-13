@@ -1,0 +1,61 @@
+{
+  "fixture": "SYNTHETIC TEST ONLY",
+  "deliverable_text": "# Fictional repository foundation\n\nSynthetic fixture for the PAPER-19.01 receipt contract.\n",
+  "readback": {
+    "repository": {
+      "repository": "example-foundation/papers-fixture",
+      "default_branch": "main",
+      "default_branch_commit": "1111111111111111111111111111111111111111",
+      "native_issues_checked": 3,
+      "native_parent_edges_checked": 2,
+      "governance_files_checked": ["README.md", "AGENTS.md", "CONTRIBUTING.md", "SECURITY.md", "LICENSE"],
+      "access_observation": "Fictional team and branch-rule readback."
+    },
+    "project": {
+      "owner": "example-foundation",
+      "number": 42,
+      "fields": ["Status"],
+      "saved_views": ["Fixture board"],
+      "active_issue_memberships_checked": 3,
+      "access_observation": "Fictional project access readback."
+    }
+  },
+  "receipt": {
+    "schema_version": 1,
+    "work_package": "PAPER-19.01",
+    "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/151",
+    "deliverable": {
+      "path": "research/engineering/repository-foundation.md",
+      "commit": "2222222222222222222222222222222222222222",
+      "sha256": "2faf3ed4a3b40b4920606715a2f7380d68e4094f6b33650df677f00e40096307"
+    },
+    "readback": {
+      "repository": {
+        "source_url": "https://example.invalid/fixture/repository-readback.json",
+        "observed_at": "2000-01-01T00:00:00Z",
+        "sha256": "8c6ab3d971f1ac05ca72b3be4c6d87f8e79b78fca8c760f4ac1aa1dd8c3d690c"
+      },
+      "project": {
+        "owner": "example-foundation",
+        "number": 42,
+        "source_url": "https://example.invalid/fixture/project-readback.json",
+        "observed_at": "2000-01-01T00:01:00Z",
+        "sha256": "3366c8605acd7152ee767cd3088771b9ce965f3c9ce7351d4f36184d09210835"
+      }
+    },
+    "checked_criteria": {
+      "foundation_scope": "https://example.invalid/fixture/repository-foundation.md",
+      "missing_readback_boundary": "https://example.invalid/fixture/tests#missing-project-readback",
+      "verification_results": "https://example.invalid/fixture/verification-results",
+      "independent_review": "https://example.invalid/fixture/independent-review"
+    },
+    "review": {
+      "reviewer": "fictional-independent-reviewer",
+      "reviewed_at": "2000-01-01T01:00:00Z",
+      "scope": "Fictional repository foundation readback and offline boundary case.",
+      "disposition": "accepted"
+    },
+    "failures": [],
+    "limitations": ["Synthetic evidence and review for offline tests."]
+  }
+}
