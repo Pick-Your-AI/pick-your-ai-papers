@@ -31,6 +31,7 @@
     },
     "readback": {
       "repository": {
+        "repository": "example-foundation/papers-fixture",
         "source_url": "https://example.invalid/fixture/repository-readback.json",
         "observed_at": "2000-01-01T00:00:00Z",
         "sha256": "8c6ab3d971f1ac05ca72b3be4c6d87f8e79b78fca8c760f4ac1aa1dd8c3d690c"

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:pick-your-ai:papers:0.1.0:work-package-19.01",
+  "$id": "urn:pick-your-ai:papers:test-fixture:work-package-19.01",
   "title": "Proposed PAPER-19.01 acceptance receipt",
   "description": "Fixture contract for a dated review of the repository foundation and its evidence.",
   "type": "object",
@@ -24,11 +24,12 @@
         "repository": {
           "type": "object",
           "properties": {
+            "repository": {"const": "example-foundation/papers-fixture"},
             "source_url": {"type": "string", "format": "uri"},
             "observed_at": {"type": "string", "format": "date-time"},
             "sha256": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"}
           },
-          "required": ["source_url", "observed_at", "sha256"],
+          "required": ["repository", "source_url", "observed_at", "sha256"],
           "additionalProperties": false
         },
         "project": {

@@ -38,6 +38,11 @@ class RepositoryFoundationReceiptTests(unittest.TestCase):
                 errors.append(f'receipt/readback/{kind}: saved response missing')
             elif validator.canonical_sha256(observation) != reference['sha256']:
                 errors.append(f'receipt/readback/{kind}: SHA-256 mismatch')
+            elif kind == 'repository' and (
+                not isinstance(observation, dict)
+                or observation.get('repository') != reference['repository']
+            ):
+                errors.append('receipt/readback/repository: repository identity mismatch')
             elif kind == 'project' and (
                 not isinstance(observation, dict)
                 or observation.get('owner') != reference['owner']
@@ -53,6 +58,12 @@ class RepositoryFoundationReceiptTests(unittest.TestCase):
     def test_missing_project_readback_fails_with_local_note_present(self):
         del self.packet['readback']['project']
         self.assertEqual(self.receipt_errors(), ['receipt/readback/project: saved response missing'])
+
+    def test_wrong_repository_identity_is_rejected(self):
+        self.packet['receipt']['readback']['repository']['repository'] = 'example-foundation/other'
+        self.assertEqual(self.receipt_errors(), [
+            'receipt/readback/repository/repository: wrong constant value',
+        ])
 
     def test_wrong_project_fails_even_with_matching_digest(self):
         observation = self.packet['readback']['project']
