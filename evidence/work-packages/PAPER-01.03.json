@@ -10,7 +10,7 @@
   },
   "deliverable": {
     "path": "research/scope/inclusion.md",
-    "sha256": "2a9d43bda75c565aa5cfe3189fde3a07f18207d359351ee60571baf6354a1baa"
+    "sha256": "6d955f86760130eb81e45cab672ca61e449d3bab28bfaab81864af6ec7d71e44"
   },
   "reviewer": null,
   "reviewed_commit": null,
@@ -24,6 +24,10 @@
       {
         "id": "corporate-report",
         "observed": "include"
+      },
+      {
+        "id": "interdisciplinary-inspectable",
+        "observed": "undecided"
       },
       {
         "id": "interdisciplinary-title",
