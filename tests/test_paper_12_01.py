@@ -223,6 +223,61 @@ class TimelineTests(unittest.TestCase):
         self.assertEqual(priority["disposition"], "unknown")
         self.assertIsNone(priority["first_invention"])
 
+    def test_competing_attributed_claims_are_disputed_but_aliases_are_not(self):
+        primary_path = self.fixture / "primary.json"
+        primary = json.loads(primary_path.read_text())
+        claim = dict(self.timeline["priority_claims"][0])
+        claim["subject"] = "pocket-paper"
+        claim["primary"] = "competing-claim"
+        assertion = dict(primary["observations"][self.timeline["priority_claims"][0]["primary"]]["assertion"])
+        assertion["target"] = {key: self.candidate("pocket-paper")[key] for key in ("work", "target", "kind", "actor")}
+        primary["observations"]["competing-claim"] = {"source": "Fictional survey", "locator": "page 1", "origin_group": "other-survey", "assertion": assertion}
+        written = json.dumps(primary).encode()
+        primary_path.write_bytes(written)
+        self.timeline["evidence_sha256"]["primary.json"] = sha256(written).hexdigest()
+        self.timeline["priority_claims"] = [self.timeline["priority_claims"][0], claim]
+        self.assertEqual(self.result()["priority"]["disposition"], "disputed")
+        claim["subject"] = self.timeline["priority_claims"][0]["subject"]
+        claim["primary"] = self.timeline["priority_claims"][0]["primary"]
+        self.assertEqual(self.result()["priority"]["disposition"], "unknown")
+
+    def test_duplicate_event_conflict_is_unplaced_in_either_order(self):
+        original = self.candidate("grove-release")
+        duplicate = {**original, "id": "grove-alias", "reports": [original["reports"][1]]}
+        original["reports"] = [original["reports"][0]]
+        self.timeline["milestones"].append(duplicate)
+        for reverse in (False, True):
+            if reverse:
+                self.timeline["milestones"].reverse()
+            result = self.result()
+            rows = self.indexed_rows(result)
+            for key in ("grove-release", "grove-alias"):
+                self.assertEqual(rows[key]["placement"], "disputed_dates")
+                self.assertIsNone(rows[key]["indexed_date"])
+                self.assertNotIn(key, result["chronology"]["release"]["earliest_candidates"])
+
+    def test_alias_cannot_borrow_evidence_for_coverage(self):
+        original = self.candidate("pocket-paper")
+        report = {**original["reports"][0], "primary": "missing"}
+        self.timeline["milestones"].append({**original, "id": "unverified-alias", "perspective": "headland-diagrammatic", "reports": [report]})
+        result = self.result()
+        self.assertEqual(self.indexed_rows(result)["unverified-alias"]["placement"], "source_unverified")
+        self.assertEqual(result["omission_review"]["perspectives"]["headland-diagrammatic"]["status"], "unverified_only")
+
+    def test_relation_between_aliases_of_same_event_is_rejected(self):
+        original = self.candidate("pocket-paper")
+        self.timeline["milestones"].append({**original, "id": "pocket-alias"})
+        self.timeline["relations"].append({"kind": "parallel", "from": "pocket-paper", "to": "pocket-alias", "primary": None})
+        with self.assertRaises(ValueError):
+            self.result()
+
+    def test_duplicate_event_same_date_has_stable_representative(self):
+        original = self.candidate("pocket-paper")
+        self.timeline["milestones"].append({**original, "id": "a-pocket-alias"})
+        for _ in range(2):
+            self.assertEqual(self.result()["chronology"]["publication"]["earliest_candidates"], ["a-pocket-alias"])
+            self.timeline["milestones"].reverse()
+
     def test_changed_anchor_bytes_cause_cli_failure(self):
         path = self.fixture / "corroboration.json"
         path.write_bytes(path.read_bytes() + b" ")

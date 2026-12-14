@@ -167,11 +167,13 @@ def inspect_milestone(milestone, scope_window, primary, corroboration):
 
 
 def summarize_chronology(milestones, kind):
-    comparable = {
-        row["id"]: date_limits(row["indexed_date"])
-        for row in milestones
-        if row["kind"] == kind and row["placement"] == "independently_anchored"
-    }
+    # Select the lexically first alias as the stable representative of an event.
+    representatives = {}
+    for row in sorted(milestones, key=lambda item: item["id"]):
+        if row["kind"] == kind and row["placement"] == "independently_anchored":
+            identity = tuple(row[field] for field in EVENT_FIELDS)
+            representatives.setdefault(identity, row)
+    comparable = {row["id"]: date_limits(row["indexed_date"]) for row in representatives.values()}
     # Any event starting after the earliest upper bound has a definite predecessor.
     first_possible_end = min((end for _, end in comparable.values()), default=date.max)
     earliest = sorted(
@@ -215,7 +217,7 @@ def review_omissions(milestones, perspectives):
 def inspect_relation(relation, milestones, primary):
     kind = relation["kind"]
     source, destination = relation["from"], relation["to"]
-    if kind not in RELATION_KINDS or source == destination:
+    if kind not in RELATION_KINDS or exact_endpoint(milestones[source]) == exact_endpoint(milestones[destination]):
         raise ValueError("relation requires a known kind and distinct endpoint IDs")
     assertion = {
         "relation": kind,
@@ -252,8 +254,11 @@ def summarize_priority(claims, question, milestones, primary):
             unresolved.append(record)
         else:
             attributed.append({**record, "source": observed})
+    claim_targets = {tuple(milestones[row["subject"]][field] for field in EVENT_FIELDS)
+                     for row in attributed if row["stance"] == "claims_priority"}
+    disputed = any(row["stance"] == "disputes_priority" for row in attributed) or len(claim_targets) > 1
     return {
-        "disposition": "disputed" if any(row["stance"] == "disputes_priority" for row in attributed) else "unknown",
+        "disposition": "disputed" if disputed else "unknown",
         "attributed_claims": attributed,
         "unresolved_claims": unresolved,
         "first_invention": None,
@@ -282,6 +287,18 @@ def evaluate(directory):
         if not text_value(key) or key in milestones or milestone["perspective"] not in perspectives:
             raise ValueError(f"{key}: missing or duplicate milestone ID or undeclared perspective")
         milestones[key] = milestone
+    # Reconcile all reports for the same exact event before ranking any alias.
+    # Each row retains its own provenance and perspective, but no alias can
+    # turn a conflicting account into an independently indexed event.
+    groups = {}
+    for row in milestones.values():
+        identity = tuple(row[field] for field in EVENT_FIELDS)
+        groups.setdefault(identity, []).extend(row["reports"])
+    for row in milestones.values():
+        identity = tuple(row[field] for field in EVENT_FIELDS)
+        group_placement, _ = place_milestone(groups[identity], scope_window)
+        if group_placement in ("disputed_dates", "overlapping_date_reports"):
+            row["placement"], row["indexed_date"] = group_placement, None
     rows = list(milestones.values())
     coverage = review_omissions(rows, perspectives)
     return {
