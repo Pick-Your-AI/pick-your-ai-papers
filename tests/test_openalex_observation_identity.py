@@ -34,7 +34,8 @@ class ObservationFixtureTests(unittest.TestCase):
     def test_rejects_nonfictional_or_unattributed_provenance(self):
         for field, value in [("type", "direct_author_evidence"), ("type", ""),
                              ("source", "openalex"), ("transformation_revision", ""),
-                             ("transformation_revision", "v1")]:
+                             ("transformation_revision", "v1"),
+                             ("transformation_revision", "fixture-v1\n")]:
             with self.subTest(field=field, value=value):
                 data = copy.deepcopy(self.data)
                 data["observations"][0]["provenance"][field] = value
@@ -50,7 +51,7 @@ class ObservationFixtureTests(unittest.TestCase):
 
     def test_rejects_malformed_work_identifiers(self):
         for value in ("", "fixture:openalex:work-", "fixture:openalex:work- ",
-                      "fixture:openalex:work-a ", " work-a", 7):
+                      "fixture:openalex:work-a ", "fixture:openalex:work-a\n", " work-a", 7):
             with self.subTest(value=value):
                 data = copy.deepcopy(self.data)
                 data["observations"][0]["work_id"] = value
