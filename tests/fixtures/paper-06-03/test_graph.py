@@ -54,6 +54,11 @@ class ArchitectureMappings(unittest.TestCase):
         self.assertEqual(previous["label"], alias["label"])
         self.assertEqual(self.nodes[STATE]["aliases"], [])
 
+    def test_rename_rejects_changed_historical_composition(self):
+        self.sources["revisions"]["fixture:canal-design@1"]["composition"]["components"] = [STATE_MIXER]
+        with self.assertRaisesRegex(ValueError, "rename composition differs"):
+            validate_fixture(self.graph, self.sources)
+
     def test_models_in_the_same_family_keep_separate_training_and_evaluation(self):
         validate_fixture(self.graph, self.sources)
         first, second = self.nodes[CANAL_A], self.nodes[CANAL_B]

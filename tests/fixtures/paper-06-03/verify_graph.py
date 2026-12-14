@@ -47,6 +47,9 @@ def check_aliases(node, sources):
             and history["label"] == alias["label"]
         )
         require(matches_previous_design, f"earlier name evidence does not match {node['id']}")
+        current = read_evidence(sources, node["design"])
+        require(set(history["components"]) == set(current["components"]),
+                f"rename composition differs for {node['id']}")
 
 
 def validate_fixture(graph, sources):
