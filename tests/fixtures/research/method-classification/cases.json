@@ -1,0 +1,15 @@
+{
+  "fictional": true,
+  "cases": [
+    {"id": "assigned", "components": ["experiment"], "claim": "causal", "identification_reported": true, "expected": "review_assumptions"},
+    {"id": "observed", "components": ["observation"], "claim": "association", "identification_reported": false, "expected": "descriptive_only"},
+    {"id": "observed-cause", "components": ["observation"], "claim": "causal", "identification_reported": false, "expected": "hold_causal"},
+    {"id": "prediction", "components": ["survey"], "claim": "prediction", "identification_reported": false, "expected": "predictive_only"},
+    {"id": "case", "components": ["case_study"], "claim": "description", "identification_reported": false, "expected": "descriptive_only"},
+    {"id": "theory", "components": ["theory"], "claim": "description", "identification_reported": false, "expected": "descriptive_only"},
+    {"id": "qualitative", "components": ["qualitative"], "claim": "description", "identification_reported": false, "expected": "descriptive_only"},
+    {"id": "review", "components": ["systematic_review"], "claim": "association", "identification_reported": false, "expected": "descriptive_only"},
+    {"id": "mixed", "components": ["qualitative", "experiment"], "claim": "description", "identification_reported": false, "expected": "descriptive_only"},
+    {"id": "mixed-cause", "components": ["qualitative", "experiment"], "claim": "causal", "identification_reported": false, "expected": "hold_causal"}
+  ]
+}
