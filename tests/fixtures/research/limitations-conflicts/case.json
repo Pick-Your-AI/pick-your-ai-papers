@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "claim": {"id": "fixture:claim", "setting": "setting-a", "outcome": "outcome-a", "assessment": "disputed"},
+  "observations": [
+    {"id": "fixture:obs-1", "version": "v1", "setting": "setting-a", "outcome": "outcome-a", "result": "support", "protocol": "described"},
+    {"id": "fixture:obs-2", "version": "v2", "setting": "setting-a", "outcome": "outcome-a", "result": "negative", "protocol": "unknown"},
+    {"id": "fixture:obs-3", "version": "v3", "setting": "setting-b", "outcome": "outcome-a", "result": "support", "protocol": "described"},
+    {"id": "fixture:obs-4", "version": "v4", "setting": "setting-a", "outcome": "outcome-a", "result": null, "protocol": "unknown"}
+  ],
+  "limitations": [
+    {"kind": "author-listed", "basis": "fixture:obs-1", "concern": "small sample"},
+    {"kind": "reviewer-observed", "basis": "fixture:obs-2", "concern": "missing protocol"}
+  ],
+  "reproduction": "not_attempted"
+}
