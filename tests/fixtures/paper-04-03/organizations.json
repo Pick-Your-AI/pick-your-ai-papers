@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "sources": [
+    {"id":"fiction:register:2020", "observed":"2020-01-15", "description":"Fictional register snapshot"},
+    {"id":"fiction:register:2023", "observed":"2023-06-01", "description":"Fictional register snapshot"}
+  ],
+  "entities": [
+    {"id":"org:host-a", "kind":"institution", "country":"AA"},
+    {"id":"org:host-b", "kind":"institution", "country":"BB"},
+    {"id":"org:department", "kind":"department", "country":"AA"},
+    {"id":"org:lab-a", "kind":"lab", "country":"AA"},
+    {"id":"org:lab-b", "kind":"lab", "country":"BB"},
+    {"id":"org:company", "kind":"company", "country":"AA"},
+    {"id":"org:consortium", "kind":"consortium", "country":null}
+  ],
+  "observations": [
+    {"source":"fiction:register:2020", "entity":"org:lab-a", "name":"Meridian Lab", "alias":{"issuer":"fiction:register", "value":"lab-1"}, "host":"org:host-a", "valid_from":"2020-01-01", "valid_until":"2022-12-31"},
+    {"source":"fiction:register:2023", "entity":"org:lab-a", "name":"Meridian Research Lab", "alias":{"issuer":"fiction:register", "value":"lab-1"}, "host":"org:host-b", "valid_from":"2023-01-01", "valid_until":null},
+    {"source":"fiction:register:2023", "entity":"org:lab-b", "name":"Meridian Lab", "alias":{"issuer":"fiction:other-register", "value":"lab-1"}, "host":null, "valid_from":null, "valid_until":null}
+  ],
+  "unresolved": ["The end of the second hosting relationship is unknown.", "The second lab's host and relationship to the first lab are unverified."]
+}

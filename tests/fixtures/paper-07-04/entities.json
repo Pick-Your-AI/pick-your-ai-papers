@@ -1,0 +1,17 @@
+{
+  "fictional": true,
+  "entities": [
+    {"namespace":"author", "id":"author-a", "kind":"author"},
+    {"namespace":"author", "id":"author-b", "kind":"author"},
+    {"namespace":"organization", "id":"org:host-a", "kind":"institution"},
+    {"namespace":"organization", "id":"org:host-b", "kind":"institution"},
+    {"namespace":"organization", "id":"org:lab-a", "kind":"lab"},
+    {"namespace":"method", "id":"algorithm:a", "kind":"algorithm"}
+  ],
+  "links": [
+    {"id":"link:1", "type":"affiliated_with", "from":["author", "author-a"], "to":["organization", "org:lab-a"], "source":"fiction:revision-1#affiliation"},
+    {"id":"link:2", "type":"hosted_by", "from":["organization", "org:lab-a"], "to":["organization", "org:host-a"], "source":"fiction:revision-1#host"},
+    {"id":"link:3", "type":"uses_method", "from":["author", "author-b"], "to":["method", "algorithm:a"], "source":"fiction:revision-2#method"}
+  ],
+  "unresolved_mentions": [{"text":"fictional unknown", "candidate":null}]
+}
