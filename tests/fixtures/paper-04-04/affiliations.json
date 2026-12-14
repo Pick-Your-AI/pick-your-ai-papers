@@ -4,12 +4,14 @@
     {
       "id": "fiction:paper:v1",
       "observed": "2020-02-01",
-      "version": "fiction:paper:v1"
+      "version": "fiction:paper:v1",
+      "publication_date": "2020-02-01"
     },
     {
       "id": "fiction:paper:v2",
       "observed": "2023-06-01",
-      "version": "fiction:paper:v2"
+      "version": "fiction:paper:v2",
+      "publication_date": "2023-06-01"
     }
   ],
   "assertions": [

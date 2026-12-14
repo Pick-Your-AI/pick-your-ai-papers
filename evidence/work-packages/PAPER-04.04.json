@@ -18,19 +18,19 @@
   "artifacts": [
     {
       "path": "research/people/affiliations.md",
-      "sha256": "707c51d934ab2e4484d294cadc1cb21c757eee276b8ceb52c2ac7126c1119fdc"
+      "sha256": "81129dacaa0356d471a776cecd66e3dfbbec76d2913bdc415bcc0733a78a9bc3"
     },
     {
       "path": "schemas/affiliation-assertions.schema.json",
-      "sha256": "13ef5dd007d5ba570c0a71c9ff4f9fe25ff1bbe66a6001ccecd2f3a63b417a41"
+      "sha256": "58c415f5d81f823336dd893748f996c0eafd68a7a41594704ab0812a8ee21398"
     },
     {
       "path": "tests/fixtures/paper-04-04/affiliations.json",
-      "sha256": "d258c1aaf79e996742c78de91ad3759da03d0be35cc3783e91e28c0a86222f90"
+      "sha256": "2edbca1e70fa7a0bb3d237c6a130d737f12b207b8dfc3971f8f74639031a0be4"
     },
     {
       "path": "tests/test_affiliations.py",
-      "sha256": "9310afb5aefb23dae2e6d784ceb42d0e6b5f9cba134629894171abfdd0dbe6cf"
+      "sha256": "c396effba94a69718845ffda7c04f324ac37bb6f8af43827c9b475dd4e49b6e1"
     }
   ],
   "reviewer": null,
@@ -46,6 +46,6 @@
   ],
   "deliverable": {
     "path": "research/people/affiliations.md",
-    "sha256": "707c51d934ab2e4484d294cadc1cb21c757eee276b8ceb52c2ac7126c1119fdc"
+    "sha256": "81129dacaa0356d471a776cecd66e3dfbbec76d2913bdc415bcc0733a78a9bc3"
   }
 }

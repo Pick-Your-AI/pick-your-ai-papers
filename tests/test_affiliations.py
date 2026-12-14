@@ -12,10 +12,12 @@ ROOT = Path(__file__).resolve().parents[1]
 def validate(data):
     schema = json.loads((ROOT / 'schemas/affiliation-assertions.schema.json').read_text())
     errors = schema_errors(data, schema, '')
-    sources = {s['id'] for s in data['sources']}
+    sources = {s['id']: s for s in data['sources']}
     for edge in data['assertions']:
         if edge['source'] not in sources:
             errors.append('unknown source')
+        if edge['source'] in sources and any(d is not None and d != sources[edge['source']]['publication_date'] for d in (edge['valid_from'], edge['valid_until'])):
+            errors.append('point scope lacks publication-date evidence')
         if edge['valid_from'] and edge['valid_until'] and edge['valid_from'] > edge['valid_until']:
             errors.append('inverted interval')
     if any(f['source'] not in sources for f in data['funding']):
