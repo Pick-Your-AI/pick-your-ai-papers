@@ -1,0 +1,48 @@
+{
+  "work_package": "PAPER-04.01",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/31",
+  "observed_utc": "2026-12-14T00:42:09.273154+00:00",
+  "state": "draft_pending_independent_review",
+  "dependency": {
+    "pr": "https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/201",
+    "head": "1cfb759a5512612d14a5283fc0cca105df14351a",
+    "status": "open draft; acceptance pending"
+  },
+  "deliverable": {
+    "path": "research/people/author-identity.md",
+    "sha256": "0b24a518be348e0bcd46246348051c597ff0b86bda2ca52e3153c9d582dd2fa5"
+  },
+  "reviewer": null,
+  "reviewed_commit": null,
+  "evaluation": {
+    "method": "Preparer checked fictional assertions; no real people evaluated.",
+    "cases": [
+      {
+        "id": "homonym-topic",
+        "observed": "same name and topic remain separate"
+      },
+      {
+        "id": "transliteration",
+        "observed": "similar forms remain unresolved"
+      },
+      {
+        "id": "changed-name",
+        "observed": "unsupported change remains unresolved"
+      },
+      {
+        "id": "self-asserted",
+        "observed": "dated assertion proposed for review, not automatically merged"
+      },
+      {
+        "id": "collective",
+        "observed": "collective remains distinct from member"
+      }
+    ],
+    "remaining_failures": "Independent exact-head review and prerequisite acceptance remain pending."
+  },
+  "unresolved": [
+    "Prerequisite acceptance",
+    "Independent exact-head review",
+    "Evidence thresholds and adjudication"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "fictional": true,
+  "cases": [
+    {"id": "homonym-topic", "left": "author-a", "right": "author-b", "names": ["A. Vale", "A. Vale"], "evidence": "same topic", "decision": "unresolved"},
+    {"id": "transliteration", "left": "author-c", "right": "author-d", "names": ["Мира Зорин", "Mira Zorin"], "evidence": "similar name", "decision": "unresolved"},
+    {"id": "changed-name", "left": "author-e", "right": "author-f", "names": ["N. Lark", "N. Rowan"], "evidence": "name change claimed without source", "decision": "unresolved"},
+    {"id": "self-asserted", "left": "author-g", "right": "author-h", "names": ["I. Fenn", "I. Fen"], "evidence": "dated self-assertion", "source": "https://example.invalid/assertion/1", "observed": "2026-12-14", "decision": "propose_review"},
+    {"id": "collective", "left": "collective-a", "right": "author-i", "names": ["The Lantern Group", "I. Fenn"], "evidence": "membership", "decision": "distinct"}
+  ]
+}
