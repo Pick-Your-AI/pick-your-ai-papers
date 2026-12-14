@@ -1,0 +1,11 @@
+{
+  "mode": "fictional",
+  "sources": [
+    {"id": "archive", "type": "archival_record", "date": "1932", "locator": "issue ledger, folio 4", "statement": "A report was issued in 1932."},
+    {"id": "survey", "type": "later_interpretation", "date": "1950", "locator": "survey, section 2", "statement": "The survey identifies the report as a possible predecessor."}
+  ],
+  "events": [
+    {"date": "1932", "kind": "publication", "source": "archive", "work": "Imaginary report", "doi": null, "alternate_locator": "issue ledger, folio 4"},
+    {"date": "1950", "kind": "interpretation", "source": "survey", "work": "Imaginary report"}
+  ]
+}
