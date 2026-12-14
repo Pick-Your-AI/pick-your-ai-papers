@@ -1,0 +1,52 @@
+{
+  "work_package": "PAPER-03.02",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/24",
+  "observed_utc": "2026-12-14T00:43:44.905453+00:00",
+  "state": "draft_pending_independent_review",
+  "dependency": {
+    "pr": "https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/201",
+    "head": "1cfb759a5512612d14a5283fc0cca105df14351a",
+    "status": "proposed; acceptance pending"
+  },
+  "deliverable": {
+    "path": "research/identity/identifier-normalization.md",
+    "sha256": "566fbbdf9927dc541eacf93724888c1cb03ac85cd6dd87f847cb0e0480ec78a8"
+  },
+  "reviewer": null,
+  "reviewed_commit": null,
+  "evaluation": {
+    "method": "Synthetic offline boundary fixtures only; no production metadata or resolver requests.",
+    "remaining_failures": "Independent exact-head review and prerequisite acceptance pending.",
+    "cases": [
+      {
+        "id": "doi-encoded",
+        "observed": "decoded once and case-folded"
+      },
+      {
+        "id": "arxiv-version",
+        "observed": "base and version retained"
+      },
+      {
+        "id": "legacy-arxiv",
+        "observed": "legacy form recognized"
+      },
+      {
+        "id": "unsafe-url",
+        "observed": "rejected"
+      },
+      {
+        "id": "missing",
+        "observed": "unknown distinct from unrecognized"
+      },
+      {
+        "id": "idempotency",
+        "observed": "synthetic recognized canonical values remain unchanged on repeated normalization"
+      }
+    ]
+  },
+  "unresolved": [
+    "Prerequisite acceptance",
+    "Independent exact-head review",
+    "Broader syntax and migration policy"
+  ]
+}
