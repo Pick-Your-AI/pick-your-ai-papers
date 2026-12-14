@@ -3,14 +3,70 @@
   "revision": "fixture:planning-v1",
   "description": "A fictional rule-based planner searches a finite state space represented by facts and rules. It reports a plan for a toy task and states a guarantee only for the specified finite search conditions.",
   "classification": {
-    "domain": ["general AI"],
-    "task": ["planning"],
-    "modality": ["unknown"],
-    "method": ["symbolic reasoning"]
+    "domain": [
+      "general AI"
+    ],
+    "task": [
+      "planning"
+    ],
+    "modality": [
+      "unknown"
+    ],
+    "method": [
+      "symbolic reasoning"
+    ]
   },
-  "method_identity": {"id": "algorithm:fictional-planner", "kind": "algorithm", "evidence": "fixture:planning-v1#rules"},
+  "method_identity": {
+    "id": "algorithm:fictional-planner",
+    "kind": "algorithm",
+    "evidence": "fixture:planning-v1#rules"
+  },
   "claims": [
-    {"kind": "formal", "statement": "The stated guarantee applies under the finite search conditions.", "evidence": "fixture:planning-v1#conditions"},
-    {"kind": "benchmark", "statement": "A plan was reported for one toy task.", "evidence": "fixture:planning-v1#toy-result"}
-  ]
+    {
+      "kind": "formal",
+      "statement": "The stated guarantee applies under the finite search conditions.",
+      "evidence": "fixture:planning-v1#conditions"
+    },
+    {
+      "kind": "benchmark",
+      "statement": "A plan was reported for one toy task.",
+      "evidence": "fixture:planning-v1#toy-result"
+    }
+  ],
+  "classification_provenance": {
+    "taxonomy_version": "v0.1",
+    "annotator": "fictional-preparer",
+    "inspected_revision": "fixture:planning-v1",
+    "assertions": [
+      {
+        "axis": "domain",
+        "label": "general AI",
+        "source_wording": "a toy task",
+        "evidence": "fixture:planning-v1#description",
+        "confidence": "low"
+      },
+      {
+        "axis": "task",
+        "label": "planning",
+        "source_wording": "planner",
+        "evidence": "fixture:planning-v1#description",
+        "confidence": "high"
+      },
+      {
+        "axis": "modality",
+        "label": "unknown",
+        "source_wording": "",
+        "evidence": "fixture:planning-v1#description",
+        "confidence": "unknown",
+        "reason": "The fictional description does not specify an input or output modality."
+      },
+      {
+        "axis": "method",
+        "label": "symbolic reasoning",
+        "source_wording": "facts and rules",
+        "evidence": "fixture:planning-v1#description",
+        "confidence": "high"
+      }
+    ]
+  }
 }
