@@ -12,7 +12,7 @@ This index points to the files that define or constrain terminology in Pick Your
 | `schemas/research-event.schema.json` | Dated research and editorial event types. |
 | `schemas/research-inspection.schema.json` | Bounded inspection of the upstream Research and Website repositories, including pinned commits, counts and reported limitations. |
 | `schemas/planning-backlog.schema.json`, `schemas/planning-decisions.schema.json`, `schemas/planning-coverage.schema.json`, `schemas/planning-release.schema.json` | Planning identifiers, decisions, declared coverage and release state. |
-| `schemas/work-package-*.schema.json` | Work-package-specific planning fields; see `tests/fixtures/work-packages/` for synthetic examples. |
+| `schemas/work-package-*.schema.json` | Closed historical pending observation receipt schemas for `PAPER-01.02` and `PAPER-19.02`; see `evidence/README.md` and synthetic examples in `tests/fixtures/work-packages/`. |
 | `docs/IDENTITY_AND_CITATIONS.md` | Identity levels, scholarly identifiers and citation evidence. |
 | `research/graph.json`, `evidence/research-evidence.json`, `evidence/research-events.json`, `evidence/upstream-inspection.json` | Instances of graph edges, evidence checks, review events and upstream inspection observations. |
 | `planning/release-manifest.json`, `docs/DELIVERY_PLAN.md` | Canonical phase gates and their generated description. |
