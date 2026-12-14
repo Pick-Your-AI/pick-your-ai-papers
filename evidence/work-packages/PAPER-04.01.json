@@ -1,0 +1,52 @@
+{
+  "work_package": "PAPER-04.01",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/31",
+  "observed_utc": "2026-12-14T00:42:09Z",
+  "state": "draft_pending_independent_review",
+  "dependency": {
+    "pr": "https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/201",
+    "head": "1cfb759a5512612d14a5283fc0cca105df14351a",
+    "status": "open draft; acceptance pending"
+  },
+  "deliverable": {
+    "path": "research/people/author-identity.md",
+    "sha256": "ff0bbe435565f6a707006a28bb4552467e2a01aa70a575dd752e0f58f69a65a2"
+  },
+  "reviewer": null,
+  "reviewed_commit": null,
+  "evaluation": {
+    "method": "Preparer checked fictional assertions; no real people evaluated.",
+    "cases": [
+      {
+        "id": "homonym-topic",
+        "observed": "same name and topic remain separate"
+      },
+      {
+        "id": "transliteration",
+        "observed": "similar forms remain unresolved"
+      },
+      {
+        "id": "changed-name",
+        "observed": "unsupported change remains unresolved"
+      },
+      {
+        "id": "self-asserted",
+        "observed": "dated assertion proposed for review, not automatically merged"
+      },
+      {
+        "id": "collective",
+        "observed": "collective remains distinct from member"
+      }
+    ],
+    "remaining_failures": "No resolver, separate initials-only case, public-ID binding, or real-person sample was exercised; fixture assertions are not empirical identity outcomes.",
+    "fixture": {
+      "path": "tests/fixtures/paper-04-01/collisions.json",
+      "sha256": "376a093f6fda68cf668b9cdb7f42a43d12d02da9da89a1b307e3b46d4e393649"
+    }
+  },
+  "unresolved": [
+    "Prerequisite acceptance",
+    "Independent exact-head review",
+    "Evidence thresholds and adjudication"
+  ]
+}
