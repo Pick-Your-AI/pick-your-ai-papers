@@ -264,6 +264,26 @@ class TimelineTests(unittest.TestCase):
         self.assertEqual(self.indexed_rows(result)["unverified-alias"]["placement"], "source_unverified")
         self.assertEqual(result["omission_review"]["perspectives"]["headland-diagrammatic"]["status"], "unverified_only")
 
+    def test_conflicting_aliases_preserve_unverified_and_outside_scope_dispositions(self):
+        original = self.candidate("grove-release")
+        report = {**original["reports"][0], "primary": "missing"}
+        self.timeline["milestones"].append({**original, "id": "unverified-alias", "reports": [report]})
+        outside = self.candidate("late-adoption")
+        primary_path = self.fixture / "primary.json"
+        primary = json.loads(primary_path.read_text())
+        assertion = {**primary["observations"][outside["reports"][0]["primary"]]["assertion"], "date": "1930"}
+        primary["observations"]["alternate-date"] = {"source": "Fictional account", "locator": "page 1", "origin_group": "alternate", "assertion": assertion}
+        written = json.dumps(primary).encode()
+        primary_path.write_bytes(written)
+        self.timeline["evidence_sha256"]["primary.json"] = sha256(written).hexdigest()
+        self.timeline["milestones"].append({**outside, "id": "conflicting-alias", "reports": [{"date": "1930", "primary": "alternate-date", "corroboration": None}]})
+        result = self.result()
+        rows = self.indexed_rows(result)
+        self.assertEqual(rows["unverified-alias"]["placement"], "source_unverified")
+        self.assertEqual(rows["late-adoption"]["placement"], "outside_scope")
+        self.assertEqual(rows["conflicting-alias"]["placement"], "disputed_dates")
+        self.assertIn("late-adoption", result["omission_review"]["perspectives"]["headland-diagrammatic"]["outside_scope"])
+
     def test_relation_between_aliases_of_same_event_is_rejected(self):
         original = self.candidate("pocket-paper")
         self.timeline["milestones"].append({**original, "id": "pocket-alias"})

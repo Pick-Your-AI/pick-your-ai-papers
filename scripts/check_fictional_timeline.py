@@ -297,7 +297,8 @@ def evaluate(directory):
     for row in milestones.values():
         identity = tuple(row[field] for field in EVENT_FIELDS)
         group_placement, _ = place_milestone(groups[identity], scope_window)
-        if group_placement in ("disputed_dates", "overlapping_date_reports"):
+        if (group_placement in ("disputed_dates", "overlapping_date_reports")
+                and row["placement"] not in ("source_unverified", "outside_scope")):
             row["placement"], row["indexed_date"] = group_placement, None
     rows = list(milestones.values())
     coverage = review_omissions(rows, perspectives)
