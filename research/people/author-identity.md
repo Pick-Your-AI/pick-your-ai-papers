@@ -1,0 +1,15 @@
+# Draft author identity and disambiguation
+
+This proposal builds on the unaccepted [work identity draft #201](https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/201) at `1cfb759a5512612d14a5283fc0cca105df14351a`. It models author identities separately from works and manifestations: an authorship assertion links an author candidate to the exact work or manifestation and source, and does not make a name an identity. This is a review draft, not an accepted catalog, source-rights decision, or institutional identity model (#33).
+
+## Records and evidence
+
+Give each candidate an opaque, locally unique, immutable ID. Preserve each displayed name exactly as observed, with variants as attributed assertions, not as a normalized replacement. Record an explicit kind: person, collective, or unknown; an initials-only name or possible homonym is ambiguous, not a new fact about a person. A public scholarly identifier is an issuer-scoped exact value and its binding to a candidate is an assertion, not proof merely because it appears near a name. Retain the source link, observation date, assertion scope and evidence for each binding; prefer self-asserted public identifiers and dated source links. A link is a lead, not a claim of permission or source reliability. Collect no private contact details; infer no demographics or personal qualities. Affiliations require dated evidence and are outside this author-only decision.
+
+## Decisions
+
+Matching strings, initials, transliteration, subject or coauthorship alone cannot establish equivalence. Preserve separate candidates when evidence is insufficient or conflicting, and mark the proposed relation unresolved. A changed name or transliteration may be linked only by sufficiently scoped evidence; preserve both displayed forms and the evidence rather than overwriting either. A collective remains distinct from its members. Do not infer an identifier from another author's record. An explicit, dated self-assertion may support a proposed link; conflicts require human adjudication and remain unresolved until resolved. Record decision, scope, evidence, date and reviewer; preserve prior IDs and assertions with history on any later merge or split. Never recycle identifiers or silently redirect an ambiguous split.
+
+## Fictional exercise and limits
+
+The [fictional fixture](../../tests/fixtures/paper-04-01/collisions.json) and [test](../../tests/test_author_identity.py) record deliberately constructed assertions, with reserved example domains and fictitious aliases. Two candidates named `A. Vale` share a topic yet remain separate; transliteration and changed-name pairs remain separate absent a scoped self-assertion and can be proposed for review when one is present. Initials and a collective stay explicitly ambiguous or distinct. The checks exercise decisions in the fixture, not a production resolver or real people. They do not establish rights or acceptance. Evidence thresholds, conflict adjudication, merge/split representation and migration remain open for independent exact-head review after the prerequisite is accepted.
