@@ -26,7 +26,9 @@
           },
           "head": {
             "type": "string",
-            "pattern": "^[a-f0-9]{40}$"
+            "pattern": "^[a-f0-9]{40}$",
+            "minLength": 40,
+            "maxLength": 40
           },
           "status": {
             "type": "string",
@@ -53,7 +55,9 @@
           },
           "sha256": {
             "type": "string",
-            "pattern": "^[a-f0-9]{64}$"
+            "pattern": "^[a-f0-9]{64}$",
+            "minLength": 64,
+            "maxLength": 64
           }
         },
         "required": [
@@ -67,12 +71,13 @@
       "type": "object",
       "properties": {
         "path": {
-          "type": "string",
-          "minLength": 1
+          "const": "research/people/affiliations.md"
         },
         "sha256": {
           "type": "string",
-          "pattern": "^[a-f0-9]{64}$"
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
         }
       },
       "required": [
