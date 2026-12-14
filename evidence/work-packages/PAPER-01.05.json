@@ -1,0 +1,32 @@
+{
+  "work_package": "PAPER-01.05",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/7",
+  "observed_utc": "2026-12-14T03:16:36+00:00",
+  "state": "draft_pending_independent_review",
+  "dependency": {
+    "pr": "https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/198",
+    "head": "e1123b203e11e03d836092480ce85557fa9da6e0",
+    "status": "proposed; acceptance pending"
+  },
+  "deliverable": {
+    "path": "research/scope/domain-task-taxonomy.md",
+    "sha256": "c1d4fbdf86c1feac36537c5d86b84553668481173f24784a5e9679a029023f52"
+  },
+  "reviewer": null,
+  "reviewed_commit": null,
+  "evaluation": {
+    "method": "The taxonomy records one preparer's application to three invented descriptions; no real corpus or independent agreement study was evaluated.",
+    "cases": [
+      {"id": "robot-vision-language", "observed": "robotics; perception, planning, navigation; image, text, physical action; method unknown"},
+      {"id": "mixed-scientific", "observed": "biology; prediction; probabilistic inference; modality unknown"},
+      {"id": "historical-name", "observed": "symbolic reasoning conditional on rule-based description; other axes unknown"}
+    ],
+    "remaining_failures": "Independent agreement, disagreements, adjudication and version-change observations are not measured; independent exact-revision review, language review and prerequisite acceptance remain pending."
+  },
+  "unresolved": [
+    "Acceptance of prerequisite PAPER-01.04",
+    "Independent agreement evaluation and version-change observations",
+    "Language review of proposed aliases",
+    "Independent exact-revision review and dated acceptance"
+  ]
+}
