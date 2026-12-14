@@ -1,0 +1,65 @@
+[
+  {
+    "name": "unknown population",
+    "observed": {
+      "population": {
+        "status": "unknown"
+      },
+      "time_window": {
+        "status": "reported",
+        "value": "window 1"
+      },
+      "distribution": {
+        "status": "reported",
+        "value": "trace A"
+      }
+    },
+    "target": {
+      "population": "cohort A",
+      "time_window": "window 1",
+      "distribution": "trace A"
+    }
+  },
+  {
+    "name": "unknown time_window",
+    "observed": {
+      "population": {
+        "status": "reported",
+        "value": "cohort A"
+      },
+      "time_window": {
+        "status": "unknown"
+      },
+      "distribution": {
+        "status": "reported",
+        "value": "trace A"
+      }
+    },
+    "target": {
+      "population": "cohort A",
+      "time_window": "window 1",
+      "distribution": "trace A"
+    }
+  },
+  {
+    "name": "unknown distribution",
+    "observed": {
+      "population": {
+        "status": "reported",
+        "value": "cohort A"
+      },
+      "time_window": {
+        "status": "reported",
+        "value": "window 1"
+      },
+      "distribution": {
+        "status": "unknown"
+      }
+    },
+    "target": {
+      "population": "cohort A",
+      "time_window": "window 1",
+      "distribution": "trace A"
+    }
+  }
+]
