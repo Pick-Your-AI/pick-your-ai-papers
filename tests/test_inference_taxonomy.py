@@ -22,6 +22,18 @@ class TaxonomyFixtureTest(unittest.TestCase):
         self.assertTrue(retrieval['corpus'])
         self.assertTrue(retrieval['tool'])
 
+    def test_conditions_and_origin_do_not_transfer(self):
+        data = json.loads((Path(__file__).parent / 'fixtures/paper-06-05/taxonomy.json').read_text())
+        source = next(c for c in data['cases'] if c['category'] == 'retrieval')
+        keys = ('revision', 'protocol', 'prompt', 'corpus', 'tool', 'environment', 'origin')
+        def same_scope(candidate):
+            return all(candidate[k] == source[k] for k in keys)
+        self.assertTrue(same_scope(dict(source)))
+        for key in keys:
+            changed = dict(source, **{key: 'different'})
+            with self.subTest(key=key):
+                self.assertFalse(same_scope(changed))
+
 
 if __name__ == '__main__':
     unittest.main()
