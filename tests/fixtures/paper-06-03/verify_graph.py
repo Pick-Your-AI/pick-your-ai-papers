@@ -6,7 +6,7 @@ import sys
 
 
 NODE_FIELDS = {
-    "architecture_family": {"design", "aliases"},
+    "architecture_family": {"design", "aliases", "variant_of"},
     "component": {"category", "evidence"},
     "trained_artifact": {"family", "training", "evaluation"},
 }
@@ -71,6 +71,10 @@ def validate_fixture(graph, sources):
         )
         nodes[node_id] = node
 
+    require(sum(node["variant_of"] is not None for node in nodes.values()
+                if node["kind"] == "architecture_family") == 1,
+            "fixture must declare its variant relation")
+
     expected_edges = set()
     for node_id, node in nodes.items():
         kind = node["kind"]
@@ -82,6 +86,24 @@ def validate_fixture(graph, sources):
                 f"design evidence does not match {node_id}",
             )
             check_aliases(node, sources)
+            variant = node["variant_of"]
+            if variant is not None:
+                require(variant.keys() == {"family", "evidence"}, "unexpected variant fields")
+                other_id = variant["family"]
+                other = nodes.get(other_id, {})
+                require(other_id != node_id and other.get("kind") == "architecture_family",
+                        f"variant must reference a distinct family: {node_id}")
+                note = read_evidence(sources, variant["evidence"])
+                require(variant["evidence"]["revision"] == node["design"]["revision"]
+                        and note["kind"] == "variant_note" and note["family"] == node_id
+                        and note["compared_to"] == other["design"],
+                        f"variant evidence does not match {node_id}")
+                other_design = read_evidence(sources, other["design"])
+                before, after = set(other_design["components"]), set(design["components"])
+                require(before - after == {note["removed"]}
+                        and after - before == {note["added"]}
+                        and before & after == set(note["retained"]),
+                        f"variant composition differs for {node_id}")
             expected_edges.update((node_id, block) for block in design["components"])
         elif kind == "component":
             note = read_evidence(sources, node["evidence"])

@@ -3,7 +3,15 @@
 from copy import deepcopy
 import unittest
 
-from verify_graph import load_fixture, read_evidence, validate_fixture
+import importlib.util
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location(
+    "architecture_graph", Path(__file__).parent / "fixtures/paper-06-03/verify_graph.py"
+)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+load_fixture, read_evidence, validate_fixture = module.load_fixture, module.read_evidence, module.validate_fixture
 
 
 MIX = "fixture:family:canal-mix"
@@ -37,6 +45,29 @@ class ArchitectureMappings(unittest.TestCase):
         self.assertEqual(mix_blocks - state_blocks, {change["removed"]})
         self.assertEqual(state_blocks - mix_blocks, {change["added"]})
         self.assertEqual(mix_blocks & state_blocks, set(change["retained"]))
+
+    def test_variant_note_is_required_and_matches_both_compositions(self):
+        for mutation in ("missing", "relation", "removed", "added", "retained", "family", "compared_to", "self"):
+            with self.subTest(mutation=mutation):
+                graph, sources = deepcopy(self.graph), deepcopy(self.sources)
+                state = next(n for n in graph["nodes"] if n["id"] == STATE)
+                note = sources["revisions"]["fixture:canal-state-design@1"]["change-note"]
+                if mutation == "missing":
+                    del sources["revisions"]["fixture:canal-state-design@1"]["change-note"]
+                elif mutation == "relation":
+                    state["variant_of"] = None
+                elif mutation == "self":
+                    state["variant_of"]["family"] = STATE
+                elif mutation == "family":
+                    note[mutation] = MIX
+                elif mutation == "compared_to":
+                    note[mutation] = state["design"]
+                elif mutation == "retained":
+                    note[mutation] = []
+                else:
+                    note[mutation] = CONVOLUTION
+                with self.assertRaises(ValueError):
+                    validate_fixture(graph, sources)
 
     def test_source_backed_historical_name_keeps_the_family_id(self):
         validate_fixture(self.graph, self.sources)
