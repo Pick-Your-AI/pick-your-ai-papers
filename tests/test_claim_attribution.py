@@ -358,6 +358,9 @@ class ObservationLedgerTests(unittest.TestCase):
         bad = deepcopy(ledger)
         bad["qualification"]["claim_support"] = "corroborated"
         self.assertTrue(validator.schema_errors(bad, schema, "ledger"))
+        bad = deepcopy(ledger)
+        bad["qualification"]["citation_identity"] = "corroborated"
+        self.assertTrue(validator.schema_errors(bad, schema, "ledger"))
         pins = json.loads((FIXTURES / "pinned-revisions.json").read_text())
         for observation in ledger["observations"]:
             pin = pins["revisions"][observation["revision_id"]]

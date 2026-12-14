@@ -107,8 +107,7 @@
         "citation_identity": {
           "enum": [
             "unresolved",
-            "inspected",
-            "corroborated"
+            "inspected"
           ]
         },
         "claim_support": {
