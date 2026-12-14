@@ -19,7 +19,7 @@ Every real assertion requires a source locator, observation date, and scope, inc
 
 ## Synthetic boundary cases
 
-The JSON fixture and tests under `tests/fixtures/conference_venues/` and `tests/test_conference_venues.py` exercise only constructed examples: differing event and publication years; independent track and status fields; a submission page with unknown acceptance; anonymous and withdrawn records; a duplicate listing whose identity remains unresolved; and a workshop extension whose work identity is unresolved. The tests check the proposed fixture contract, not truth about a venue or real-world reconciliation.
+The JSON fixture and tests under `tests/fixtures/conference_venues/` and `tests/test_conference_venues.py` exercise only constructed examples: differing event and publication years; independent track and status fields; a submission page with unknown acceptance; anonymous and withdrawn records; a duplicate listing whose identity remains unresolved; and a workshop extension whose work identity is unresolved. Each fictional record names its edition; only the constructed demo and challenge records name a proceedings container. A null container link means unknown. The fixture uses simplified flat statuses and an `anonymous` boolean solely for these examples; it does not model the provenance, scope, contradiction handling, or unknown anonymity required for real assertions. The tests check this limited fixture contract, not truth about a venue or real-world reconciliation.
 
 ## Outstanding work
 

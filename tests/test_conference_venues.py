@@ -15,8 +15,16 @@ class ConferenceVenueExamples(unittest.TestCase):
         edition = self.data['edition']
         self.assertTrue(self.data['synthetic'])
         self.assertNotEqual(edition['event_id'], edition['edition_id'])
-        self.assertEqual((edition['event_year'], edition['publication_year']), (2024, 2025))
-        self.assertEqual(edition['proceedings_identifiers'][0]['namespace'], 'example')
+        container = self.data['proceedings']
+        self.assertNotEqual(edition['edition_id'], container['container_id'])
+        self.assertEqual((edition['event_year'], container['publication_year']), (2024, 2025))
+        self.assertEqual(container['proceedings_identifiers'][0]['namespace'], 'example')
+        for record in self.records.values():
+            self.assertEqual(record['edition_id'], edition['edition_id'])
+            if record['id'] in ('demo', 'challenge'):
+                self.assertEqual(record['proceedings_container_id'], container['container_id'])
+            else:
+                self.assertIsNone(record['proceedings_container_id'])
 
     def test_track_and_status_are_independent(self):
         self.assertEqual({r['track_kind'] for r in self.records.values()},
@@ -25,7 +33,12 @@ class ConferenceVenueExamples(unittest.TestCase):
             self.assertTrue(self.records[name]['anonymous'])
             self.assertEqual(self.records[name]['acceptance_status'], 'unknown')
             self.assertEqual(self.records[name]['presentation_status'], 'unknown')
+        self.assertEqual(self.records['submission']['submission_status'], 'submitted')
         self.assertEqual(self.records['withdrawn']['submission_status'], 'withdrawn')
+        self.assertEqual(self.records['demo']['submission_status'], 'unknown')
+        self.assertEqual(tuple(self.records['challenge'][key] for key in
+                               ('submission_status', 'acceptance_status', 'presentation_status')),
+                         ('unknown', 'unknown', 'presented'))
         self.assertEqual(self.records['demo']['acceptance_status'], 'accepted')
         self.assertEqual(self.records['demo']['presentation_status'], 'unknown')
 
