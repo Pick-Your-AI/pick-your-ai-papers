@@ -1,0 +1,7 @@
+# Fictional vision and multimodal boundary exercise
+
+Partial fixture for [PAPER-05.04](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/42). It combines the unaccepted taxonomy proposal in #202 at `6d6fc470631b1d42aa2c457ffa6665ac5b99d967` and study-context proposal in #226 at `7315e920b38c8c1c4632406a9d3d8f07f77b92d5`. Reconcile against both when they change. The examples are invented, not papers, measurements, or evidence of research coverage.
+
+Each example keeps input modalities, intended task and output, temporal scope, dataset and evaluation evidence distinct. A modality is not a task; a metric is not downstream usefulness. Unknown controls are not evidence of absence. The fictional image recognition score is limited to still images in a fictional laboratory split: it cannot establish video performance or real-world deployment capability. The other examples illustrate video segmentation, geometry, graphics generation, multimodal grounding, document understanding, 3D generation and embodied perception. Their toy counts cannot establish real dataset or modality balance.
+
+The tests validate structure and boundary examples, including a negative case that rejects an image-only record presented as video evidence. They are checks of fixture consistency, not independent scientific review. Real source-linked mapping, actual coverage challenges and imbalance observations, rights assessment, accepted prerequisites and an identified exact-revision reviewer remain outstanding. No acceptance receipt is claimed.
