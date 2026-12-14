@@ -37,6 +37,10 @@
       {
         "id": "missing",
         "observed": "unknown distinct from unrecognized"
+      },
+      {
+        "id": "idempotency",
+        "observed": "synthetic recognized canonical values remain unchanged on repeated normalization"
       }
     ]
   },

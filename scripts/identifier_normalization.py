@@ -28,13 +28,18 @@ def normalize(kind, raw):
         try:
             url = urlsplit(value)
             if (url.scheme.lower() != 'https' or url.username is not None or url.password is not None
-                    or url.port not in (None, 443) or "?" in value or "#" in value):
+                    or url.port not in (None, 443) or url.netloc.endswith(':')
+                    or "?" in value or "#" in value):
                 raise ValueError
             host = (url.hostname or '').lower()
             allowed = {'doi': {'doi.org', 'dx.doi.org'}, 'arxiv': {'arxiv.org'}, 'repository': {'github.com'}}
             if host not in allowed.get(kind, set()):
                 raise ValueError
-            value = url.path.lstrip('/')
+            if not url.path.startswith('/') or url.path.startswith('//'):
+                raise ValueError
+            value = url.path[1:]
+            if kind in ('arxiv', 'repository') and re.search(r'%2f', value, re.I):
+                raise ValueError
             if re.search(r'%(?![0-9a-fA-F]{2})', value):
                 raise ValueError
             value = unquote(value, errors='strict')
@@ -49,6 +54,9 @@ def normalize(kind, raw):
         value = value[4:].strip()
     elif kind == 'arxiv' and value.lower().startswith('arxiv:'):
         value = value[6:].strip()
+    if re.search(r'%(?![0-9a-fA-F]{2})', value):
+        result['status'] = 'invalid'
+        return result
     if any(ord(c) < 32 or ord(c) == 127 for c in value):
         result['status'] = 'invalid'
         return result
