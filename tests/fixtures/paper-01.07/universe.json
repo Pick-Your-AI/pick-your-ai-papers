@@ -1,0 +1,61 @@
+{
+  "synthetic": true,
+  "version": "paper-01.07-synthetic-v1",
+  "boundary": {
+    "venue": "Fictional Methods Symposium",
+    "publication_dates_inclusive": [
+      "2025-01-01",
+      "2025-12-31"
+    ],
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "domains": [
+      "learning-methods"
+    ]
+  },
+  "roster_basis": "A fixed fictional venue-year candidate enumeration declared independently of source capture batches and screening outcomes.",
+  "expected_sources": [
+    "fixture:source-proceedings",
+    "fixture:source-index",
+    "fixture:source-supplement"
+  ],
+  "candidate_roster": [
+    {
+      "id": "fixture:work-01",
+      "venue": "Fictional Methods Symposium",
+      "publication_date": "2025-01-01",
+      "language": "en",
+      "domain": "learning-methods"
+    },
+    {
+      "id": "fixture:work-02",
+      "venue": "Fictional Methods Symposium",
+      "publication_date": "2025-04-13",
+      "language": "en",
+      "domain": "learning-methods"
+    },
+    {
+      "id": "fixture:work-03",
+      "venue": "Fictional Methods Symposium",
+      "publication_date": "2025-04-13",
+      "language": "en",
+      "domain": "learning-methods"
+    },
+    {
+      "id": "fixture:work-04",
+      "venue": "Fictional Methods Symposium",
+      "publication_date": "2025-11-14",
+      "language": "fr",
+      "domain": "learning-methods"
+    },
+    {
+      "id": "fixture:work-05",
+      "venue": "Fictional Methods Symposium",
+      "publication_date": "2025-12-31",
+      "language": "en",
+      "domain": "learning-methods"
+    }
+  ]
+}
