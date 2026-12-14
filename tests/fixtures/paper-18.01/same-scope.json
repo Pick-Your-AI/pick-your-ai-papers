@@ -1,0 +1,53 @@
+{
+  "scope": {
+    "synthetic": true,
+    "version": "fictional-v1",
+    "boundary": {
+      "venue": "Imaginary Forum",
+      "publication_dates_inclusive": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "languages": [
+        "en"
+      ],
+      "domains": [
+        "fiction"
+      ]
+    },
+    "roster_basis": "Fictional independent enumeration",
+    "expected_sources": [
+      "fixture:source"
+    ],
+    "candidate_roster": [
+      {
+        "id": "fixture:a",
+        "venue": "Imaginary Forum",
+        "publication_date": "2025-03-01",
+        "language": "en",
+        "domain": "fiction"
+      }
+    ]
+  },
+  "fixture": {
+    "synthetic": true,
+    "scope_version": "fictional-v1",
+    "scope_sha256": "e1c2e6891f031d71c297fda3aa04362b921d739953d11b91126d2c8f95ae3c8a",
+    "screening": {},
+    "published_fixture_work_ids": [],
+    "captures": {
+      "capture": {
+        "source_id": "fixture:source",
+        "status": "available",
+        "reason": null,
+        "records": []
+      }
+    },
+    "cases": {
+      "batch": [
+        "capture"
+      ]
+    }
+  },
+  "case": "batch"
+}
