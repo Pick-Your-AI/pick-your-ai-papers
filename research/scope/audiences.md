@@ -2,7 +2,7 @@
 
 This proposed charter for PAPER-01.01 defines what a reader can learn from the scholarly directory. A useful result lets the reader identify the exact version of a work, find the evidence behind a claim, understand the conditions that limit it, and see what remains unknown. The directory supports literature discovery and evidence comparison. Individual clinical decisions, product recommendations, and purchase or deployment decisions are outside its scope.
 
-The charter follows the [repository charter](../../docs/charter.md), the [scholarly research method](../../docs/RESEARCH_METHOD.md), and the [source-rights policy](../../docs/PUBLICATION_RIGHTS.md). The organizational coverage audit authorizes literature-index work and preserves the existing T0–T6 owners and the frozen builder contract. [Research #509](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/509)
+The charter follows the [repository charter](../../docs/charter.md), the [scholarly research method](../../docs/RESEARCH_METHOD.md), and the [source-rights policy](../../docs/PUBLICATION_RIGHTS.md). The organizational coverage audit proposes a literature index and identifies the existing T0–T6 ownership and frozen builder contract as boundaries to preserve. It does not itself authorize repository creation or publication. [Research #509](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/509)
 
 ## Reader questions
 
