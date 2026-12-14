@@ -1,7 +1,7 @@
 {
   "work_package": "PAPER-04.01",
   "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/31",
-  "observed_utc": "2026-12-14T00:42:09.273154+00:00",
+  "observed_utc": "2026-12-14T00:42:09Z",
   "state": "draft_pending_independent_review",
   "dependency": {
     "pr": "https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/201",
@@ -10,7 +10,7 @@
   },
   "deliverable": {
     "path": "research/people/author-identity.md",
-    "sha256": "0b24a518be348e0bcd46246348051c597ff0b86bda2ca52e3153c9d582dd2fa5"
+    "sha256": "ff0bbe435565f6a707006a28bb4552467e2a01aa70a575dd752e0f58f69a65a2"
   },
   "reviewer": null,
   "reviewed_commit": null,
@@ -38,7 +38,11 @@
         "observed": "collective remains distinct from member"
       }
     ],
-    "remaining_failures": "Independent exact-head review and prerequisite acceptance remain pending."
+    "remaining_failures": "No resolver, separate initials-only case, public-ID binding, or real-person sample was exercised; fixture assertions are not empirical identity outcomes.",
+    "fixture": {
+      "path": "tests/fixtures/paper-04-01/collisions.json",
+      "sha256": "376a093f6fda68cf668b9cdb7f42a43d12d02da9da89a1b307e3b46d4e393649"
+    }
   },
   "unresolved": [
     "Prerequisite acceptance",

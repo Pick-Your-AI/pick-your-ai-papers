@@ -9,8 +9,7 @@
     },
     "observed_utc": {
       "type": "string",
-      "minLength": 1,
-      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|\\+00:00)$"
+      "format": "date-time"
     },
     "state": {
       "const": "draft_pending_independent_review"
@@ -91,17 +90,38 @@
               "observed"
             ],
             "additionalProperties": false
-          }
+          },
+          "uniqueItems": true
         },
         "remaining_failures": {
           "type": "string",
           "minLength": 1
+        },
+        "fixture": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "const": "tests/fixtures/paper-04-01/collisions.json"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "minLength": 64,
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
         "method",
         "cases",
-        "remaining_failures"
+        "remaining_failures",
+        "fixture"
       ],
       "additionalProperties": false
     },
