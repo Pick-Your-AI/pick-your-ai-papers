@@ -1,0 +1,58 @@
+{
+  "edition": "PAPER-02.04-d29-fictional-v1",
+  "source_key": "fixture:source:publisher-journal-observations",
+  "synthetic": true,
+  "records": {
+    "fixture:record:early-online": {
+      "publisher_version": "early_online",
+      "event_date": "2032-01-10",
+      "work_key": "fixture:work:glass-orbits",
+      "revision_key": "fixture:revision:glass-orbits:v1",
+      "journal_key": "fixture:journal:glass-series",
+      "publisher_key": "fixture:publisher:glass-press",
+      "prior_record_key": null,
+      "article_identifier": "fixture:article-id:orbits",
+      "journal_identifier": null
+    },
+    "fixture:record:issue-assignment": {
+      "publisher_version": "issue_assignment",
+      "event_date": "2032-03-15",
+      "work_key": "fixture:work:glass-orbits",
+      "revision_key": "fixture:revision:glass-orbits:v1",
+      "journal_key": "fixture:journal:glass-series",
+      "publisher_key": "fixture:publisher:glass-press",
+      "prior_record_key": "fixture:record:early-online",
+      "article_identifier": "fixture:article-id:orbits",
+      "journal_identifier": "fixture:journal-id:glass-series"
+    },
+    "fixture:record:corrected-article": {
+      "publisher_version": "corrected_article",
+      "event_date": "2032-04-08",
+      "work_key": "fixture:work:glass-orbits",
+      "revision_key": "fixture:revision:glass-orbits:v2",
+      "journal_key": "fixture:journal:glass-series",
+      "publisher_key": "fixture:publisher:glass-press",
+      "prior_record_key": "fixture:record:issue-assignment",
+      "article_identifier": null,
+      "journal_identifier": null
+    },
+    "fixture:record:unresolved-lead": {
+      "publisher_version": null,
+      "event_date": null,
+      "work_key": null,
+      "revision_key": null,
+      "journal_key": "fixture:journal:glass-series",
+      "publisher_key": "fixture:publisher:glass-press",
+      "prior_record_key": null,
+      "article_identifier": null,
+      "journal_identifier": null,
+      "access_observation": {
+        "outcome": "inaccessible",
+        "observed_on": "2032-04-09",
+        "channel": "fictional_landing_page",
+        "evidence_key": "fixture:access-observation:unresolved-lead",
+        "reason": "fictional access unavailable"
+      }
+    }
+  }
+}
