@@ -14,11 +14,20 @@ def reproduction_state(*, executed=False, independent=False, exact_version=False
     return 'unresolved'
 
 
+def claim_support_without_evidence(*, citations):
+    """Popularity alone never supplies claim support in this fixture."""
+    return 'unresolved'
+
+
 class FictionalEvidenceTests(unittest.TestCase):
     def test_popularity_and_code_do_not_promote(self):
         for citations, code in ((0, False), (100000, False), (100000, True)):
             with self.subTest(citations=citations, code=code):
                 self.assertEqual('unresolved', reproduction_state(citations=citations, code_available=code))
+
+    def test_citations_do_not_establish_claim_support(self):
+        for citations in (0, 100000):
+            self.assertEqual('unresolved', claim_support_without_evidence(citations=citations))
 
     def test_exact_version_independence_and_receipt_required(self):
         case = dict(executed=True, independent=True, exact_version=True, receipt=True, outcome='success')

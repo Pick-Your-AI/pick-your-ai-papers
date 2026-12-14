@@ -22,9 +22,9 @@ The preparer ran the scoped deterministic cases in `tests/test_evidence_levels.p
 | --- | --- | --- |
 | Highly cited work, no independent experiment | unresolved | Popularity supplies no reproduction evidence. |
 | Code available, no execution | unresolved | Availability is not execution. |
-| Independent execution with exact version and receipt, successful scoped result | corroborated | All fixture prerequisites are supplied. |
+| Independent execution with exact version and receipt, successful scoped result | corroborated | Selected necessary fixture inputs are supplied; this does not establish qualification. |
 | Successful execution against a different version | unresolved | Exact-version support is missing. |
 | Successful independent execution, reviewer receipt missing | unresolved | Promotion requires a receipt. |
 | Independent attempt with a failed result | inspected | The attempt was examined but does not corroborate success. |
 
-These outcomes test only the stated inputs. They cannot verify a reviewer's independence, source authenticity, scientific methods, rights, or a real-world claim. Independent exact-revision review, acceptance of #197, research policy and receiving decisions remain open. The definitions of sufficient corroboration and how disagreements are resolved require independent review.
+The positive fixture tests only selected necessary conditions. It omits evidence locators, provenance, conditions, limitations and an identified qualified reviewer, so it cannot establish qualification. A separate fictional claim-support check varies citation count with no supporting evidence and remains unresolved. These outcomes test only the stated inputs. They cannot verify a reviewer's independence, source authenticity, scientific methods, rights, or a real-world claim. Independent exact-revision review, acceptance of #197, research policy and receiving decisions remain open. The definitions of sufficient corroboration and how disagreements are resolved require independent review.
