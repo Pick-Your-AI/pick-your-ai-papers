@@ -1,0 +1,106 @@
+{
+  "fixture": "PAPER-06.03",
+  "synthetic": true,
+  "revisions": {
+    "fixture:canal-design@1": {
+      "composition": {
+        "kind": "composition",
+        "family": "fixture:family:canal-mix",
+        "label": "Canal Pilot",
+        "components": ["fixture:block:window-attention", "fixture:block:local-convolution"]
+      }
+    },
+    "fixture:canal-design@2": {
+      "composition": {
+        "kind": "composition",
+        "family": "fixture:family:canal-mix",
+        "label": "Canal Mix",
+        "components": ["fixture:block:window-attention", "fixture:block:local-convolution"]
+      },
+      "rename": {
+        "kind": "rename",
+        "family": "fixture:family:canal-mix",
+        "old_label": "Canal Pilot",
+        "new_label": "Canal Mix",
+        "previous_design": {"revision": "fixture:canal-design@1", "locator": "composition"}
+      }
+    },
+    "fixture:canal-state-design@1": {
+      "composition": {
+        "kind": "composition",
+        "family": "fixture:family:canal-state",
+        "label": "Canal State",
+        "components": ["fixture:block:local-convolution", "fixture:block:state-mixer"]
+      },
+      "change-note": {
+        "kind": "variant_note",
+        "family": "fixture:family:canal-state",
+        "compared_to": {"revision": "fixture:canal-design@2", "locator": "composition"},
+        "removed": "fixture:block:window-attention",
+        "added": "fixture:block:state-mixer",
+        "retained": ["fixture:block:local-convolution"]
+      }
+    },
+    "fixture:block-notes@1": {
+      "window-attention": {
+        "kind": "component",
+        "component": "fixture:block:window-attention",
+        "label": "Window attention",
+        "category": "attention",
+        "description": "Combines values using weights computed within a context window."
+      },
+      "local-convolution": {
+        "kind": "component",
+        "component": "fixture:block:local-convolution",
+        "label": "Local convolution",
+        "category": "convolution",
+        "description": "Applies shared kernel weights to local neighborhoods."
+      },
+      "state-mixer": {
+        "kind": "component",
+        "component": "fixture:block:state-mixer",
+        "label": "State-space mixer",
+        "category": "state_space",
+        "description": "Updates an explicit state from sequential inputs and maps that state to outputs."
+      }
+    },
+    "fixture:canal-a-record@1": {
+      "training": {
+        "kind": "training",
+        "artifact": "fixture:artifact:canal-a",
+        "family": "fixture:family:canal-mix",
+        "label": "Canal A",
+        "dataset": "fixture:corpus:reed@1",
+        "recipe": "fixture:recipe:masked-tokens@1"
+      },
+      "evaluation": {
+        "kind": "evaluation",
+        "artifact": "fixture:artifact:canal-a",
+        "family": "fixture:family:canal-mix",
+        "label": "Canal A",
+        "protocol": "fixture:protocol:short-held-out@1",
+        "metric": "token accuracy",
+        "result": null
+      }
+    },
+    "fixture:canal-b-record@1": {
+      "training": {
+        "kind": "training",
+        "artifact": "fixture:artifact:canal-b",
+        "family": "fixture:family:canal-mix",
+        "label": "Canal B",
+        "dataset": "fixture:corpus:bank@2",
+        "recipe": "fixture:recipe:next-token@1"
+      },
+      "evaluation": {
+        "kind": "evaluation",
+        "artifact": "fixture:artifact:canal-b",
+        "family": "fixture:family:canal-mix",
+        "label": "Canal B",
+        "protocol": "fixture:protocol:long-held-out@1",
+        "metric": "mean token loss",
+        "result": null
+      }
+    }
+  }
+}
