@@ -1,0 +1,48 @@
+{
+  "work_package": "PAPER-03.01",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/23",
+  "observed_utc": "2026-12-14T00:31:32.715502+00:00",
+  "state": "draft_pending_independent_review",
+  "dependency": {
+    "pr": "https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/198",
+    "head": "e1123b203e11e03d836092480ce85557fa9da6e0",
+    "status": "proposed; acceptance pending"
+  },
+  "deliverable": {
+    "path": "research/identity/work-manifestation.md",
+    "sha256": "a17fb260324f0e5093bfac1a4b4b1d74562b67716dac299e4790df13a5d16a08"
+  },
+  "reviewer": null,
+  "reviewed_commit": null,
+  "evaluation": {
+    "method": "Preparer ran fictional source assertion checks; no real source or corpus evaluated.",
+    "cases": [
+      {
+        "id": "preprint-journal",
+        "observed": "one asserted work, two manifestations"
+      },
+      {
+        "id": "journal-revisions",
+        "observed": "distinct editions retained"
+      },
+      {
+        "id": "alias-retarget",
+        "observed": "conflict rejected"
+      },
+      {
+        "id": "same-title",
+        "observed": "unasserted equivalence remains unresolved"
+      },
+      {
+        "id": "proceedings-extension",
+        "observed": "fictional proceedings candidate retained without a work link"
+      }
+    ],
+    "remaining_failures": "Independent exact-head review, prerequisite acceptance, and rights decisions remain pending."
+  },
+  "unresolved": [
+    "Prerequisite acceptance",
+    "Independent exact-head review",
+    "Identity adjudication and rights decisions"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "fixture_edition": "PAPER-03.01-d29-v1",
+  "fictional": true,
+  "source_snapshots": [
+    {
+      "snapshot_id": "fictional-archive-snapshot-1",
+      "issuer": "fictional-archive",
+      "work_assertion": {"relation": "same_work", "work_id": "work:fictional-23"},
+      "manifestation": {
+        "id": "manifestation:preprint",
+        "kind": "preprint",
+        "title": "Index of Imaginary Issue Markers"
+      },
+      "edition": {"id": "edition:preprint-v1", "issue": null, "version": "v1"},
+      "aliases": [
+        {"value": "Record-023", "target": "manifestation:preprint"},
+        {"value": "Archive.Work-023", "target": "work:fictional-23"},
+        {"value": "Record-023.v1", "target": "edition:preprint-v1"}
+      ]
+    },
+    {
+      "snapshot_id": "fictional-journal-snapshot-1",
+      "issuer": "fictional-journal",
+      "work_assertion": {"relation": "same_work", "work_id": "work:fictional-23"},
+      "manifestation": {
+        "id": "manifestation:journal",
+        "kind": "journal-issue",
+        "title": "Index of Imaginary Issue Markers"
+      },
+      "edition": {"id": "edition:issue-v1", "issue": "Fictional-Issue-01", "version": "v1"},
+      "aliases": [
+        {"value": "Record-023", "target": "manifestation:journal"},
+        {"value": "Journal.Legacy.V1", "target": "edition:issue-v1"}
+      ]
+    },
+    {
+      "snapshot_id": "fictional-journal-snapshot-2",
+      "issuer": "fictional-journal",
+      "work_assertion": {"relation": "same_work", "work_id": "work:fictional-23"},
+      "manifestation": {
+        "id": "manifestation:journal",
+        "kind": "journal-issue",
+        "title": "Index of Imaginary Issue Markers"
+      },
+      "edition": {"id": "edition:issue-v2", "issue": "Fictional-Issue-01", "version": "v2"},
+      "aliases": [
+        {"value": "IssueEntry-023", "target": "manifestation:journal"},
+        {"value": "Journal.IssueEntry.V2", "target": "edition:issue-v2"}
+      ]
+    }
+  ]
+}
