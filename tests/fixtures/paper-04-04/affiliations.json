@@ -1,0 +1,13 @@
+{
+  "fictional": true,
+  "sources": [
+    {"id": "fiction:paper:v1", "observed": "2020-02-01", "version": "fiction:paper:v1"},
+    {"id": "fiction:paper:v2", "observed": "2023-06-01", "version": "fiction:paper:v2"}
+  ],
+  "assertions": [
+    {"author": "author-a", "organization": "org:lab-a", "source": "fiction:paper:v1", "affiliation_text": "Meridian Lab", "role": "listed", "valid_from": "2020-02-01", "valid_until": "2020-02-01", "scope": "publication"},
+    {"author": "author-a", "organization": "org:host-b", "source": "fiction:paper:v1", "affiliation_text": "Visiting at Host B", "role": "visiting", "valid_from": "2020-02-01", "valid_until": "2020-02-01", "scope": "publication"},
+    {"author": "author-a", "organization": "org:lab-a", "source": "fiction:paper:v2", "affiliation_text": "Meridian Research Lab", "role": "listed", "valid_from": "2023-06-01", "valid_until": "2023-06-01", "scope": "publication"}
+  ],
+  "funding": [{"source": "fiction:paper:v1", "text": "Supported by the fictional Lantern Fund."}]
+}
