@@ -1,0 +1,78 @@
+{
+  "synthetic": true,
+  "edition": {
+    "event_id": "example:series",
+    "edition_id": "example:edition-2024",
+    "event_year": 2024
+  },
+  "records": [
+    {
+      "id": "submission",
+      "track_id": "example:main",
+      "track_kind": "main",
+      "submission_status": "submitted",
+      "acceptance_status": "unknown",
+      "presentation_status": "unknown",
+      "anonymous": true,
+      "edition_id": "example:edition-2024",
+      "proceedings_container_id": null
+    },
+    {
+      "id": "withdrawn",
+      "track_id": "example:workshop",
+      "track_kind": "workshop",
+      "submission_status": "withdrawn",
+      "acceptance_status": "unknown",
+      "presentation_status": "unknown",
+      "anonymous": true,
+      "edition_id": "example:edition-2024",
+      "proceedings_container_id": null
+    },
+    {
+      "id": "demo",
+      "track_id": "example:demo",
+      "track_kind": "demonstration",
+      "submission_status": "unknown",
+      "acceptance_status": "accepted",
+      "presentation_status": "unknown",
+      "anonymous": false,
+      "edition_id": "example:edition-2024",
+      "proceedings_container_id": "example:proceedings-1"
+    },
+    {
+      "id": "challenge",
+      "track_id": "example:challenge",
+      "track_kind": "challenge",
+      "submission_status": "unknown",
+      "acceptance_status": "unknown",
+      "presentation_status": "presented",
+      "anonymous": false,
+      "edition_id": "example:edition-2024",
+      "proceedings_container_id": "example:proceedings-1"
+    }
+  ],
+  "relations": [
+    {
+      "kind": "possible_duplicate_listing",
+      "from": "submission",
+      "to": "withdrawn",
+      "identity": "unresolved"
+    },
+    {
+      "kind": "workshop_conference_extension",
+      "from": "withdrawn",
+      "to": "submission",
+      "identity": "unresolved"
+    }
+  ],
+  "proceedings": {
+    "container_id": "example:proceedings-1",
+    "publication_year": 2025,
+    "proceedings_identifiers": [
+      {
+        "namespace": "example",
+        "value": "volume-1"
+      }
+    ]
+  }
+}
