@@ -9,7 +9,8 @@
       "claim": "causal",
       "identification_reported": true,
       "expected": "review_assumptions",
-      "text": "In the invented randomized exercise, the assigned change caused lower wait time."
+      "text": "In the invented randomized exercise, the assigned change caused lower wait time.",
+      "assumptions_and_qualifications": "unknown"
     },
     {
       "id": "observed",
@@ -19,7 +20,8 @@
       "claim": "association",
       "identification_reported": false,
       "expected": "descriptive_only",
-      "text": "In the invented logs, shorter queues were associated with faster responses."
+      "text": "In the invented logs, shorter queues were associated with faster responses.",
+      "assumptions_and_qualifications": "unknown"
     },
     {
       "id": "observed-cause",
@@ -29,7 +31,8 @@
       "claim": "causal",
       "identification_reported": false,
       "expected": "hold_causal",
-      "text": "In the invented logs, shorter queues caused faster responses."
+      "text": "In the invented logs, shorter queues caused faster responses.",
+      "assumptions_and_qualifications": "unknown"
     },
     {
       "id": "prediction",
@@ -39,7 +42,8 @@
       "claim": "prediction",
       "identification_reported": false,
       "expected": "predictive_only",
-      "text": "In the invented survey, a response predicts a later category."
+      "text": "In the invented survey, a response predicts a later category.",
+      "assumptions_and_qualifications": "unknown"
     },
     {
       "id": "case",
@@ -49,7 +53,8 @@
       "claim": "description",
       "identification_reported": false,
       "expected": "descriptive_only",
-      "text": "The fictional case describes a single deployment."
+      "text": "The fictional case describes a single deployment.",
+      "assumptions_and_qualifications": "unknown"
     },
     {
       "id": "theory",
@@ -59,7 +64,8 @@
       "claim": "description",
       "identification_reported": false,
       "expected": "descriptive_only",
-      "text": "The fictional model defines a possible relationship."
+      "text": "The fictional model defines a possible relationship.",
+      "assumptions_and_qualifications": "unknown"
     },
     {
       "id": "qualitative",
@@ -69,7 +75,8 @@
       "claim": "description",
       "identification_reported": false,
       "expected": "descriptive_only",
-      "text": "Invented interview notes describe a theme."
+      "text": "Invented interview notes describe a theme.",
+      "assumptions_and_qualifications": "unknown"
     },
     {
       "id": "review",
@@ -79,7 +86,8 @@
       "claim": "association",
       "identification_reported": false,
       "expected": "descriptive_only",
-      "text": "The fictional review describes an association across its selected examples."
+      "text": "The fictional review describes an association across its selected examples.",
+      "assumptions_and_qualifications": "unknown"
     },
     {
       "id": "mixed",
@@ -90,7 +98,8 @@
       "claim": "description",
       "identification_reported": false,
       "expected": "descriptive_only",
-      "text": "Invented participant interviews describe usability themes; a separate fictional benchmark experiment compares two interfaces."
+      "text": "Invented participant interviews describe usability themes; a separate fictional benchmark experiment compares two interfaces.",
+      "assumptions_and_qualifications": "unknown"
     },
     {
       "id": "mixed-cause",
@@ -101,7 +110,19 @@
       "claim": "causal",
       "identification_reported": false,
       "expected": "hold_causal",
-      "text": "Invented participant interviews and a benchmark experiment show that the interface caused improvement."
+      "text": "Invented participant interviews and a benchmark experiment show that the interface caused improvement.",
+      "assumptions_and_qualifications": "unknown"
+    },
+    {
+      "id": "observed-identified",
+      "components": [
+        "observation"
+      ],
+      "claim": "causal",
+      "identification_reported": true,
+      "assumptions_and_qualifications": "Fictional identification assumes no unmeasured confounding; this assumption is unverified.",
+      "expected": "review_assumptions",
+      "text": "In the invented observational exercise, a reported identification strategy attributes the outcome to the intervention."
     }
   ]
 }
