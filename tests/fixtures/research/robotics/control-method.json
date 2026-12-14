@@ -1,0 +1,31 @@
+{
+  "fictional": true,
+  "work_id": "synthetic:tabletop-sorter",
+  "revision_id": "v1",
+  "manifestation_id": "synthetic:tabletop-sorter:v1:scenario",
+  "source_locator": "scenario / controller",
+  "source_reference": "synthetic:tabletop-sorter:v1:scenario",
+  "taxonomy_version": "proposed-v0.1",
+  "axes": {
+    "domain": ["robotics"],
+    "task": ["sorting"],
+    "modality": ["simulated position", "simulated action"],
+    "method": ["control"]
+  },
+  "classification_provenance": {
+    "source_wording": "Fictional controller sorts objects using simulated position and action.",
+    "locator": "scenario / controller",
+    "attribution": "fictional author report"
+  },
+  "context": {
+    "simulator": "fictional tabletop simulator v1",
+    "robot_platform": "unknown",
+    "sensors": "simulated position",
+    "interaction_budget": "20 simulated episodes"
+  },
+  "observations": [
+    {"revision_id": "v1", "kind": "simulated", "statement": "The fictional controller sorted objects in simulation.", "attribution": "fictional author report", "source_reference": "synthetic:tabletop-sorter:v1:scenario", "locator": "scenario / simulation", "conditions": "fictional tabletop simulator v1; 20 simulated episodes"},
+    {"revision_id": "v1", "kind": "transfer_hypothesis", "statement": "The controller might transfer to a physical tabletop robot.", "attribution": "fictional author report", "source_reference": "synthetic:tabletop-sorter:v1:scenario", "locator": "scenario / hypothesis", "conditions": "untested; physical platform unknown"}
+  ],
+  "physical_reproduction": "unknown"
+}
