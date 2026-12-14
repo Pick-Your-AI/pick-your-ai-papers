@@ -1,0 +1,24 @@
+{
+  "fictional": true,
+  "work_id": "synthetic:tabletop-sorter",
+  "revision_id": "v1",
+  "source_locator": "scenario / controller",
+  "taxonomy_version": "proposed-v0.1",
+  "axes": {
+    "domain": ["robotics"],
+    "task": ["sorting"],
+    "modality": ["physical action"],
+    "method": ["control"]
+  },
+  "context": {
+    "simulator": "fictional tabletop simulator v1",
+    "robot_platform": "unknown",
+    "sensors": "simulated position",
+    "interaction_budget": "20 simulated episodes"
+  },
+  "observations": [
+    {"revision_id": "v1", "kind": "simulated", "statement": "The fictional controller sorted objects in simulation."},
+    {"revision_id": "v1", "kind": "transfer_hypothesis", "statement": "The controller might transfer to a physical tabletop robot."}
+  ],
+  "physical_reproduction": "unknown"
+}
