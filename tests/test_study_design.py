@@ -33,6 +33,9 @@ class StudyDesignTests(unittest.TestCase):
         self.assertEqual([], validator.schema_errors(self.context, self.schema, "context"))
         self.assertEqual(self.context["claim_ref"], {k: self.ledger[k] for k in self.context["claim_ref"]})
         self.assertEqual("unresolved", self.ledger["qualification"]["claim_support"])
+        non_fictional = deepcopy(self.context)
+        non_fictional["fictional"] = False
+        self.assertTrue(validator.schema_errors(non_fictional, self.schema, "context"))
         bad = deepcopy(self.context)
         bad["split"] = {"status": "unknown", "value": "none"}
         self.assertTrue(validator.schema_errors(bad, self.schema, "context"))
