@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pick-your-ai:tests:fictional-openalex-observations",
+  "description": "Fictional offline test fixture only; not an OpenAlex intake or scholarly record contract.",
+  "type": "object",
+  "properties": {
+    "fictional": {
+      "const": true
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "row": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(?![\\s\\S])"
+          },
+          "work_id": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string",
+                "pattern": "^fixture:openalex:work-[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"
+              }
+            ]
+          },
+          "edition": {
+            "type": "string",
+            "pattern": "^snapshot-[0-9]+(?![\\s\\S])"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "enum": [
+                  "provider_inference",
+                  "unknown"
+                ]
+              },
+              "source": {
+                "const": "fictional-openalex"
+              },
+              "transformation_revision": {
+                "type": "string",
+                "pattern": "^fixture-v[0-9]+(?![\\s\\S])"
+              }
+            },
+            "required": [
+              "type",
+              "source",
+              "transformation_revision"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "row",
+          "edition",
+          "observed_at",
+          "provenance"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "fictional",
+    "observations"
+  ],
+  "additionalProperties": false
+}
