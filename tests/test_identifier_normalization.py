@@ -25,7 +25,7 @@ class IdentifierNormalizationTests(unittest.TestCase):
         for kind, raw in [('doi', '10.bad/value'), ('doi', '10.9999/é'), ('arxiv', '2501.12345v0'), ('repository', 'a/b/c')]:
             self.assertEqual(normalize(kind, raw)['status'], 'invalid')
         self.assertEqual(normalize('other', 'symbolic/value')['status'], 'unrecognized')
-        for raw in ['symbol' + chr(10), chr(9), 'https://doi.org/10.9999/%0A', 'https://doi.org/10.9999/%ZZ']:
+        for raw in ['symbol' + chr(10), chr(9), 'https://doi.org/10.9999/%0A', 'https://doi.org/10.9999/%ZZ', 'https://doi.org/10.9999/x?', 'https://doi.org/10.9999/x#']:
             self.assertEqual(normalize('doi', raw)['status'], 'invalid')
 
 

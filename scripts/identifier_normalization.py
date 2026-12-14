@@ -28,7 +28,7 @@ def normalize(kind, raw):
         try:
             url = urlsplit(value)
             if (url.scheme.lower() != 'https' or url.username is not None or url.password is not None
-                    or url.port not in (None, 443) or url.query or url.fragment):
+                    or url.port not in (None, 443) or "?" in value or "#" in value):
                 raise ValueError
             host = (url.hostname or '').lower()
             allowed = {'doi': {'doi.org', 'dx.doi.org'}, 'arxiv': {'arxiv.org'}, 'repository': {'github.com'}}
