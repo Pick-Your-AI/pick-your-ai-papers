@@ -1,0 +1,23 @@
+{
+  "fictional": true,
+  "case_id": "synthetic:speech-text-v1",
+  "description": "A fictional model transcribes spoken English into text. Its evaluation describes an English test set; no other language is reported.",
+  "classification": {
+    "domain": {"labels": ["language and auditory intelligence"], "evidence": "description"},
+    "task": {"labels": ["speech recognition"], "evidence": "transcribes spoken English into text"},
+    "modality": {"input": ["audio"], "output": ["text"], "evidence": "spoken English into text"},
+    "method": {"status": "unknown", "reason": "Architecture is not specified."}
+  },
+  "evaluation_languages": {"reported": ["English"], "other_languages": "unknown"},
+  "study_design": {
+    "fictional": true,
+    "claim_ref": {"work_id": "synthetic:speech-text", "revision_id": "v1", "manifestation_id": "fictional:v1-json", "claim_id": "synthetic:transcription"},
+    "environment": "unknown",
+    "dataset": {"status": "reported", "value": "fictional English test set; version unspecified"},
+    "split": {"status": "unknown"},
+    "participants": {"status": "unknown"},
+    "task": {"status": "reported", "value": "speech recognition"},
+    "limitations": {"sampling": {"status": "unknown"}, "leakage": {"status": "unknown"}, "contamination": {"status": "unknown"}, "selection": {"status": "unknown"}, "controls": {"status": "unknown"}, "protocol": {"status": "unknown"}},
+    "observed_scope": {"population": {"status": "unknown"}, "time_window": {"status": "unknown"}, "distribution": {"status": "unknown"}}
+  }
+}

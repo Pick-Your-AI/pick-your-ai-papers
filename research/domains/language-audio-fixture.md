@@ -1,0 +1,7 @@
+# Fictional speech–text boundary fixture
+
+Partial exercise for [PAPER-05.03](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/41), using the proposed independent axes in [#202](https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/202) at `6d6fc470631b1d42aa2c457ffa6665ac5b99d967` and the fictional study-design shape in [#226](https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/226) at `7315e920b38c8c1c4632406a9d3d8f07f77b92d5`. Both are unaccepted drafts. Reconcile this exercise if either changes.
+
+The [invented case](../../tests/fixtures/research/language-audio/speech-text.json) maps speech recognition as a task, audio and text as input and output modalities, and a fictional English test set as evaluation context. The method is unknown. English is the only reported evaluation language; all other language evidence is unknown, not a negative finding or a universal capability claim. The synthetic claim reference is a local identifier, not a resolved attribution ledger or evidence of a real claim. No scores or scientific results are invented.
+
+The associated test checks the study-design schema, axis separation, the English-only boundary, and rejects malformed unknown fields. This single toy case does not cover music, synthesis, retrieval, translation, dialogue, low-resource or signed languages, nor does it establish scientific validity, independent research acceptance or rights. The full map, actual observed research boundaries, source evidence and exact-revision independent acceptance remain outstanding; issue #41 stays open.
