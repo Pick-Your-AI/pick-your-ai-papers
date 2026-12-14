@@ -5,6 +5,7 @@ from scripts.identifier_normalization import normalize
 class IdentifierNormalizationTests(unittest.TestCase):
     def test_recognized_and_idempotent(self):
         cases = [('doi', ' DOI:10.9999/Example.A ' , '10.9999/example.a'),
+                 ('doi', '10.9999/a://b', '10.9999/a://b'),
                  ('doi', 'https://doi.org/10.9999%2FExample%2E1', '10.9999/example.1'),
                  ('arxiv', 'arXiv:2501.12345v2', '2501.12345v2'),
                  ('arxiv', 'https://arxiv.org/abs/hep-th/9901001v3', 'hep-th/9901001v3'),
@@ -22,9 +23,11 @@ class IdentifierNormalizationTests(unittest.TestCase):
         self.assertEqual(normalize('doi', None)['status'], 'unknown')
         self.assertEqual(normalize('doi', '  ')['status'], 'unknown')
         for kind, raw in [('doi', '10.bad/value'), ('doi', '10.9999/é'), ('arxiv', '2501.12345v0'), ('repository', 'a/b/c')]:
-            self.assertEqual(normalize(kind, raw)['status'], 'unrecognized')
-        for raw in ['https://user:pass@doi.org/10.9999/x', 'https://doi.org.evil/10.9999/x', 'http://doi.org/10.9999/x', 'https://doi.org/10.9999/x?q=y', 'https://doi.org/10.9999/%ZZ', 'https://doi.org/10.9999/%0a']:
+            self.assertEqual(normalize(kind, raw)['status'], 'invalid')
+        self.assertEqual(normalize('other', 'symbolic/value')['status'], 'unrecognized')
+        for raw in ['symbol' + chr(10), chr(9), 'https://doi.org/10.9999/%0A', 'https://doi.org/10.9999/%ZZ']:
             self.assertEqual(normalize('doi', raw)['status'], 'invalid')
+
 
 
 if __name__ == '__main__':

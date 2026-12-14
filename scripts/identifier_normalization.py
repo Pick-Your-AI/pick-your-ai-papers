@@ -12,17 +12,19 @@ def normalize(kind, raw):
     """Return evidence including distinct unknown, unrecognized and invalid states."""
     result = {"kind": kind, "raw": raw, "rule_version": VERSION,
               "status": "unrecognized", "canonical": None, "version": None}
+    if isinstance(raw, str) and any(ord(c) < 32 or ord(c) == 127 for c in raw):
+        result["status"] = "invalid"
+        return result
     if raw is None or (isinstance(raw, str) and not raw.strip()):
         result["status"] = "unknown"
         return result
     if not isinstance(raw, str):
         result["status"] = "invalid"
         return result
-    value = raw.strip()
-    if any(ord(c) < 32 or ord(c) == 127 for c in value):
-        result["status"] = "invalid"
+    if kind not in ("doi", "arxiv", "repository"):
         return result
-    if '://' in value:
+    value = raw.strip()
+    if re.match(r"^[A-Za-z][A-Za-z0-9+.-]*://", value):
         try:
             url = urlsplit(value)
             if (url.scheme.lower() != 'https' or url.username is not None or url.password is not None
@@ -59,6 +61,7 @@ def normalize(kind, raw):
     elif kind == 'repository' and REPO.fullmatch(value) and all(p not in ('.', '..') for p in value.split('/')):
         canonical = value.lower()
     else:
+        result["status"] = "invalid"
         return result
     result.update(status='recognized', canonical=canonical)
     return result
