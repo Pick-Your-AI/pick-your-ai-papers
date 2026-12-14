@@ -17,6 +17,7 @@ class AuthorIdentityFixtureTests(unittest.TestCase):
         for name in ('homonym-topic', 'transliteration', 'changed-name'):
             self.assertEqual(cases[name]['decision'], 'unresolved')
         self.assertEqual(cases['homonym-topic']['names'][0], cases['homonym-topic']['names'][1])
+        self.assertEqual(cases['transliteration']['names'], ['Мира Зорин', 'Mira Zorin'])
         self.assertEqual(cases['self-asserted']['decision'], 'propose_review')
         self.assertTrue(cases['self-asserted']['source'].startswith('https://example.invalid/'))
         self.assertEqual(cases['collective']['decision'], 'distinct')
