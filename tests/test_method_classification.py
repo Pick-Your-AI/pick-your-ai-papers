@@ -28,7 +28,14 @@ class MethodClassificationTests(unittest.TestCase):
         for case in data["cases"]:
             with self.subTest(case=case["id"]):
                 self.assertEqual(case["expected"], toy_disposition(case))
-        mixed = next(case for case in data["cases"] if case["id"] == "mixed")
+        by_id = {case["id"]: case for case in data["cases"]}
+        self.assertIn("associated with", by_id["observed"]["text"])
+        self.assertIn("caused", by_id["observed-cause"]["text"])
+        self.assertEqual("descriptive_only", toy_disposition(by_id["observed"]))
+        self.assertEqual("hold_causal", toy_disposition(by_id["observed-cause"]))
+        mixed = by_id["mixed"]
+        self.assertIn("interviews", mixed["text"])
+        self.assertIn("benchmark experiment", mixed["text"])
         self.assertEqual(["qualitative", "experiment"], mixed["components"])
 
     def test_unknowns_are_not_silently_classified(self):
