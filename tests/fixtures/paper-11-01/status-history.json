@@ -1,0 +1,46 @@
+{
+  "synthetic": true,
+  "original_version": "v1",
+  "versions": [
+    "v1",
+    "v2"
+  ],
+  "events": [
+    {
+      "id": "notice-1",
+      "type": "correction",
+      "issuer": "fictional editor",
+      "notice_date": "2020-02-01",
+      "observed_date": "2020-02-02",
+      "affected_version": "v1",
+      "manifestation": "journal",
+      "scope": "metadata",
+      "evidence": "fictional-notice-1",
+      "resolution": "confirmed"
+    },
+    {
+      "id": "notice-2",
+      "type": "withdrawal",
+      "issuer": "fictional author",
+      "notice_date": "2020-03-01",
+      "observed_date": "2020-03-02",
+      "affected_version": "v1",
+      "manifestation": "preprint",
+      "scope": "full",
+      "evidence": "fictional-notice-2",
+      "resolution": "confirmed"
+    },
+    {
+      "id": "lead-1",
+      "type": "unconfirmed_report",
+      "issuer": "fictional reporter",
+      "notice_date": "2020-04-01",
+      "observed_date": "2020-04-02",
+      "affected_version": "v2",
+      "manifestation": "journal",
+      "scope": "unknown",
+      "evidence": "fictional-lead-1",
+      "resolution": "unresolved"
+    }
+  ]
+}
