@@ -14,7 +14,7 @@
   },
   "fixture": {
     "path": "tests/fixtures/preprint/provenance.py",
-    "sha256": "0236000080c54905fd4a07757cb54877a8d6c347b5575b877519a96bab7edf24",
+    "sha256": "aac3d5d69dc79735cd2c96b8e657f5e152eb1eb93ffe1f304d023f9101bc2447",
     "scope": "fictional offline comparison only"
   },
   "reviewer": null,

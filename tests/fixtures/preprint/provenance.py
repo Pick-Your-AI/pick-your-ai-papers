@@ -158,7 +158,7 @@ def main():
         "fixture_edition": 1,
         "scope": "Offline fictional bibliography source-provenance test for PAPER-02.01",
         "contract": SOURCE_CONTRACT,
-        "command": "python3 -I -S -B bibliography_provenance_fixture.py",
+        "command": "python3 -I -S -B tests/fixtures/preprint/provenance.py",
         "python_version": sys.version.split()[0],
         "fixture_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "fictional_input": {"bibliography": BIBLIOGRAPHY, "provenance": COMPLETE_PROVENANCE},
