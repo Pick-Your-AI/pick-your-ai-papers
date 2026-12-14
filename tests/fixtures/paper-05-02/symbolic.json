@@ -4,7 +4,7 @@
   "description": "A fictional rule-based planner searches a finite state space represented by facts and rules. It reports a plan for a toy task and states a guarantee only for the specified finite search conditions.",
   "classification": {
     "domain": [
-      "general AI"
+      "unknown"
     ],
     "task": [
       "planning"
@@ -40,10 +40,11 @@
     "assertions": [
       {
         "axis": "domain",
-        "label": "general AI",
-        "source_wording": "a toy task",
+        "label": "unknown",
+        "source_wording": "",
         "evidence": "fixture:planning-v1#description",
-        "confidence": "low"
+        "confidence": "unknown",
+        "reason": "The fictional description does not specify a field or application."
       },
       {
         "axis": "task",
