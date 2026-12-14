@@ -30,8 +30,8 @@
     "fiction:area-low": {
       "observed_count": 1,
       "classification": "underrepresented",
-      "comparison_count": 3,
-      "benchmark_basis": "Fictional prespecified target of 3 records for this area within the same two-record cohort; illustrative target only"
+      "comparison_count": 2,
+      "benchmark_basis": "Fictional prespecified target of 2 records for this area within the same two-record cohort; illustrative target only"
     }
   }
 }
