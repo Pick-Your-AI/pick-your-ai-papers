@@ -35,7 +35,12 @@ class StatusHistoryTests(unittest.TestCase):
         validate(self.history)
         correction, withdrawal, lead = self.history['events']
         self.assertEqual((correction['type'], correction['scope']), ('correction', 'metadata'))
-        self.assertEqual((withdrawal['type'], withdrawal['manifestation']), ('withdrawal', 'preprint'))
+        self.assertEqual((correction['affected_version'], correction['manifestation']), ('v1', 'journal'))
+        self.assertEqual((withdrawal['type'], withdrawal['affected_version'], withdrawal['manifestation']),
+                         ('withdrawal', 'v1', 'preprint'))
+        journal_types = {e['type'] for e in self.history['events']
+                         if (e['affected_version'], e['manifestation']) == ('v1', 'journal')}
+        self.assertEqual(journal_types, {'correction'})
         self.assertFalse(any(e['type'] == 'retraction' for e in self.history['events']))
         self.assertEqual(lead['resolution'], 'unresolved')
 
