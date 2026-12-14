@@ -1,0 +1,50 @@
+{
+  "fictional": true,
+  "description": "A fictional simulation predicts the next interval from a table of earlier sensor readings.",
+  "classification": {
+    "domain": {
+      "labels": [],
+      "unknown": "The scientific field is unspecified."
+    },
+    "task": {
+      "labels": [
+        "prediction"
+      ],
+      "unknown": null
+    },
+    "modality": {
+      "labels": [],
+      "unknown": "Tabular data is not a label in the proposed vocabulary."
+    },
+    "method": {
+      "labels": [],
+      "unknown": "The method is unspecified."
+    },
+    "taxonomy_version": "proposal v0.1 (PR #202 at 6d6fc470631b1d42aa2c457ffa6665ac5b99d967)"
+  },
+  "forecast_origin": 3,
+  "observations": [
+    {
+      "time": 1,
+      "value": 4
+    },
+    {
+      "time": 3,
+      "value": 7
+    },
+    {
+      "time": 4,
+      "value": 9
+    }
+  ],
+  "unit": "unknown",
+  "evaluation": {
+    "environment": "simulation",
+    "split": "chronological",
+    "future_observations": "blocked"
+  },
+  "uncertainty": {
+    "classification": "Domain, modality and method are unresolved.",
+    "evaluation": "No external validation or evidence of transfer is available."
+  }
+}
