@@ -1,0 +1,19 @@
+# Draft work and manifestation identity policy
+
+This proposal implements the vocabulary in [PR #198](https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/198) at e1123b203e11e03d836092480ce85557fa9da6e0. That taxonomy and this policy await independent acceptance. Neither this proposal nor its fictional tests accepts source rights, inclusion, or the separate #30 work.
+
+## Boundaries and identifiers
+
+A **work** identifies an intellectual contribution. A **revision** identifies a specific version of that work; claims and evidence are scoped to it. A **manifestation** identifies a released expression of a version, such as a preprint, proceedings paper, or journal article. An **artifact** identifies a separately released dataset, supplement, or code item, with its own version, rights and availability. A venue is a container, not automatically a work. A notice is separately identified and linked to its scoped target. Relationships are evidence-backed assertions, not identity by association.
+
+Mint opaque, immutable, locally unique IDs within each type; never derive identity from a title, URL, ordering, or mutable metadata. Preserve the type and exact target of every external alias, including issuer/namespace and exact value. An alias can identify a work, revision, manifestation or artifact only when evidence specifies that target and scope. Retain source, date, provenance, conflicting assertions and uncertainty. A versionless external alias must not silently acquire a revision-specific meaning. Resolve collisions and ambiguous aliases as unresolved, not by overwriting an existing binding. Do not assume that an alias issued by one authority means the same thing under another.
+
+## Decisions and history
+
+Merge, split and supersession require recorded evidence, scope, decision rationale and review; neither matching titles nor venue transitions suffice. Keep candidate records distinct until adequate evidence supports equivalence. If sources disagree, retain both assertions and the unresolved state. On an accepted merge or split preserve the original IDs and a tombstone with a dated, evidenced redirect or explicitly scoped successor set; never recycle an ID. A split may require multiple successors and must not silently redirect an ambiguous old ID to one of them. Preserve alias history and prior targets; a proposed conflicting retarget is rejected pending adjudication. Supersession links separately identifiable releases and does not erase their identities, status, claims, or evidence. Exact revision, artifacts and rights must be checked independently.
+
+## Fictional boundary exercise
+
+The constructed [source assertions](../../tests/fixtures/paper-03-01/source-assertions.json) and [checks](../../tests/test_identity_lineage.py) reuse the earlier offline exercise. They contain no real records. Explicit assertions link a preprint and journal manifestation to one fictional work; two journal editions remain separately identified, and seven issuer-scoped aliases retain their targets. The checks reject an alias retarget, reused edition ID, unasserted alias target and contradictory work assertion. Same-title records without equivalence remain unresolved; same-title records with distinct work assertions stay distinct. A fictional proceedings extension with no equivalence assertion remains a separate candidate with an unresolved relation; the check does not establish whether it is a new work or a revision. These observations test a small model, not a production identity service or actual catalog decisions.
+
+Open: review the boundaries, adjudication authority, evidence thresholds, tombstone representation, and migration rules against accepted upstream taxonomy and real, rights-cleared evidence. The exact-head independent review and prerequisite acceptance remain pending.
