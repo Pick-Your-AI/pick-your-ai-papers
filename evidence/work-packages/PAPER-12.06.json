@@ -1,0 +1,14 @@
+{
+  "work_package": "PAPER-12.06",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/100",
+  "state": "draft_pending_independent_review",
+  "scope": "Fictional alias search exercise only; no scientific acceptance",
+  "reviewer": null,
+  "reviewed_commit": null,
+  "dependencies": [
+    {"pr": 220, "head": "fa325d3a91cf9374ef452082b795866ba2cca18a"},
+    {"pr": 202, "head": "6d6fc470631b1d42aa2c457ffa6665ac5b99d967"}
+  ],
+  "observations": "Old and new fictional names return one identity; a shared name returns both candidates; uncertain translation remains flagged.",
+  "remaining_failures": "Real-source and language review, accepted prerequisites, search evaluation and independent exact-revision acceptance remain pending."
+}

@@ -1,0 +1,17 @@
+{
+  "fictional": true,
+  "sources": {
+    "fixture:1": {"date": "1991-01-01", "language": "en", "statement": "Moss Step is a fictional ordered search procedure."},
+    "fixture:2": {"date": "2001-01-01", "language": "en", "statement": "Moss Walk renames the procedure called Moss Step in fixture:1."},
+    "fixture:3": {"date": "2002-01-01", "language": "es", "statement": "Paso Musgo is a proposed translation of Moss Walk, with uncertain equivalence."},
+    "fixture:4": {"date": "2003-01-01", "language": "en", "statement": "Shared Name denotes a fictional sorting procedure."},
+    "fixture:5": {"date": "2004-01-01", "language": "en", "statement": "Shared Name informally denotes the Moss Walk procedure."}
+  },
+  "assertions": [
+    {"name":"Moss Step", "language":"en", "target":"algorithm:a", "usage":"scientific", "source":"fixture:1", "locator":"/sources/fixture:1/statement", "certainty":"stated"},
+    {"name":"Moss Walk", "language":"en", "target":"algorithm:a", "usage":"scientific", "source":"fixture:2", "locator":"/sources/fixture:2/statement", "certainty":"stated"},
+    {"name":"Paso Musgo", "language":"es", "target":"algorithm:a", "usage":"translated", "source":"fixture:3", "locator":"/sources/fixture:3/statement", "certainty":"uncertain"},
+    {"name":"Shared Name", "language":"en", "target":"algorithm:b", "usage":"scientific", "source":"fixture:4", "locator":"/sources/fixture:4/statement", "certainty":"stated"},
+    {"name":"Shared Name", "language":"en", "target":"algorithm:a", "usage":"informal", "source":"fixture:5", "locator":"/sources/fixture:5/statement", "certainty":"stated"}
+  ]
+}

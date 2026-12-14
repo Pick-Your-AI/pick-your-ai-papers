@@ -1,0 +1,11 @@
+# Fictional historical alias exercise
+
+Partial draft for [#100](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/100). This exercise is entirely invented and does not establish a real scientific glossary, translation, source right, or acceptance. It builds on the unaccepted exact heads of [#220](https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/220) (`fa325d3a91cf9374ef452082b795866ba2cca18a`) and [#202](https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/202) (`6d6fc470631b1d42aa2c457ffa6665ac5b99d967`). Reconcile against accepted prerequisites before use.
+
+The [fixture](../../tests/fixtures/paper-12-06/aliases.json) supplies the invented source statements, dates, languages and locators. Each assertion retains its source, usage and certainty. `algorithm:a` and `algorithm:b` are distinct fictional identities in the #220 fixture. The first two source statements explicitly connect an older and newer English name to the same procedure. The Spanish phrase is a *proposed, uncertain* translation, not an established equivalence. Two sources use “Shared Name” for different procedures, one informally; retain both candidates and their evidence. Matching a name is a search lead, never an identity decision. A reviewer must inspect meaning, domain, revision and context before mapping a source assertion. Do not merge merely similar strings, transfer definitions across revisions, or discard competing meanings.
+
+## Observed search exercise
+
+Run `python3 -m unittest discover -s tests -p "test_history_aliases.py"` (or discovery). The bounded exact-string fixture lookup returns `algorithm:a` for each of “Moss Step” and “Moss Walk”, both `algorithm:a` and `algorithm:b` for “Shared Name”, and no candidate for “Moss”. The translation assertion retains `uncertain`; the lookup returns candidates, not approved equivalences. This exercise is case-sensitive and lacks normalization, language-aware retrieval, real-source evaluation and independent review. These limitations are unmeasured failures for a real search system, not evidence of correctness outside this fixture.
+
+Real primary-source explanations, dated language and domain review, actual search observations, accepted prerequisite revisions and an independent exact-revision acceptance receipt remain outstanding. No issue-closing claim is made.
