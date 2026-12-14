@@ -1,0 +1,8 @@
+{
+  "synthetic": true,
+  "assertions": [
+    {"id": "fiction:assertion:1", "work": "fiction:work:1:v1", "category": "funding", "status": "disclosed", "source": "fiction:source:1", "observed": "2024-01-01", "grant": {"issuer": "fiction:issuer", "value": "grant-1", "evidence": "fiction:source:1"}, "entity": {"id": null, "match": "disputed", "evidence": "fiction:source:1"}, "corrects": null},
+    {"id": "fiction:assertion:2", "work": "fiction:work:1:v1", "category": "conflict", "status": "unknown", "source": "fiction:source:1", "observed": "2024-01-01", "grant": null, "entity": null, "corrects": null},
+    {"id": "fiction:assertion:3", "work": "fiction:work:1:v1", "category": "funding", "status": "disclosed", "source": "fiction:source:2", "observed": "2024-02-01", "grant": {"issuer": "fiction:issuer", "value": "grant-2", "evidence": "fiction:source:2"}, "entity": {"id": "org:lab-a", "match": "supported", "evidence": "fiction:source:2"}, "corrects": "fiction:assertion:1"}
+  ]
+}
