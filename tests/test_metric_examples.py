@@ -5,11 +5,20 @@ from pathlib import Path
 import unittest
 
 
+def require_same_definition(metrics):
+    """Reject this example pool when metric definitions differ."""
+    if len({metric["definition"] for metric in metrics}) != 1:
+        raise ValueError("different metric definitions cannot be pooled")
+
+
 class MetricExamples(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         path = Path(__file__).parent / "fixtures/research/metric-examples/examples.json"
         cls.data = json.loads(path.read_text(encoding="utf-8"))
+
+    def test_fixture_is_fictional(self):
+        self.assertIs(self.data["fictional"], True)
 
     def test_percentage_points_and_relative_percent(self):
         levels = self.data["levels"]
@@ -29,8 +38,11 @@ class MetricExamples(unittest.TestCase):
         a, b = self.data["custom_metrics"]
         self.assertEqual(a["name"], b["name"])
         self.assertNotEqual(a["definition"], b["definition"])
-        # The values must remain separately labeled, despite identical names and units.
-        self.assertNotEqual((a["name"], a["definition"]), (b["name"], b["definition"]))
+        self.assertEqual(a["unit"], b["unit"])
+        self.assertEqual(a["value"], b["value"])
+        with self.assertRaisesRegex(ValueError, "different metric definitions"):
+            require_same_definition([a, b])
+        require_same_definition([a, dict(a)])
 
     def test_intervals_keep_kind_target_and_method(self):
         confidence, prediction = self.data["intervals"]

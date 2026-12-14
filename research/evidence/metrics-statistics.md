@@ -1,6 +1,6 @@
 # Fictional metric interpretation examples
 
-These examples are synthetic and do not describe a paper or establish scientific acceptance. They are a partial proposal for [#66](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/66), stacked on the fictional study-context proposal in #226. The [fixture](../../tests/fixtures/research/metric-examples/examples.json) and [tests](../../tests/test_metric_examples.py) check the arithmetic and distinctions below.
+These examples are synthetic and do not describe a paper or establish scientific acceptance. They are a partial proposal for [#66](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/66), stacked on the fictional study-context proposal in #226. The [fixture](../../tests/fixtures/research/metric-examples/examples.json) and [tests](../../tests/test_metric_examples.py) check the fictional percentage, averaging, definition, interval and missing-value examples below. The zero-baseline and precision guidance is not exercised by those tests.
 
 Record each reported metric's definition, unit, favorable direction, aggregation, task, dataset version, evaluation split and denominator, together with its source and exact revision. Preserve custom formulas and weighting. A shared name and unit do not make different definitions comparable: the two fictional utility definitions count different things and must remain labeled separately. Missing context prevents establishing comparability; a matching label is not evidence that studies can be pooled.
 
