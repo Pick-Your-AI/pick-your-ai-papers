@@ -10,6 +10,6 @@ Store first-posted, revised, accepted and published dates as separate sourced as
 
 ## Synthetic boundary exercise
 
-The [fictional fixture](../../tests/fixtures/paper-03-03/lineage.json) and [tests](../../tests/test_version_lineage_03_03.py) exercise a supersession edge, a version-of edge, a separate extended work, a version-specific claim and correction, and a retained conflicting date assertion. They reject reversed comparable dates and circular supersession, and verify that the later revision does not retarget the earlier claim. These checks use constructed data, not literature records, and do not adjudicate real sources or implement a production catalog.
+The [fictional fixture](../../tests/fixtures/paper-03-03/lineage.json) and [tests](../../tests/test_version_lineage_03_03.py) exercise a supersession edge, a version-of edge, a separate extended work, a version-specific claim and correction, and a retained conflicting date assertion. They reject reversed comparable dates and circular supersession, and verify that adding a later revision to the fictional fixture leaves its earlier claim reference unchanged; they do not exercise a catalog update operation. These checks use constructed data, not literature records, and do not adjudicate real sources or implement a production catalog.
 
 Open decisions include evidence thresholds, date precision and event scoping, conflict adjudication, and migration after prerequisite acceptance. Independent exact-head review, rights decisions and acceptance remain pending.

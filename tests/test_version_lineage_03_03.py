@@ -14,10 +14,15 @@ def validate(fixture):
     for revision in revisions.values():
         if revision["work"] not in works:
             raise ValueError("unknown work")
-        dates = [date.fromisoformat(revision[key]) for key in
-                 ("first_posted", "revised", "accepted", "published") if revision[key]]
-        if dates != sorted(dates):
-            raise ValueError("reversed dates")
+        dates = {key: date.fromisoformat(revision[key]) if revision[key] else None
+                 for key in ("first_posted", "revised", "accepted", "published")}
+        # A revision can follow publication; only compare events with an
+        # unambiguous ordering in this fictional example.
+        for earlier, later in (("first_posted", "revised"),
+                               ("first_posted", "accepted"),
+                               ("accepted", "published")):
+            if dates[earlier] and dates[later] and dates[earlier] > dates[later]:
+                raise ValueError("reversed dates")
     edges = {key: [] for key in revisions}
     for relation in fixture["relations"]:
         kind, source, target = relation["type"], relation["from"], relation["to"]
@@ -71,6 +76,10 @@ class VersionLineageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "reversed dates"):
             validate(self.fixture)
 
+    def test_post_publication_revision_is_allowed(self):
+        self.fixture["revisions"][1]["revised"] = "2020-05-01"
+        validate(self.fixture)
+
     def test_cycle_rejected(self):
         edge = deepcopy(self.fixture["relations"][0])
         edge["from"], edge["to"] = edge["to"], edge["from"]
@@ -78,7 +87,7 @@ class VersionLineageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "circular supersession"):
             validate(self.fixture)
 
-    def test_new_version_does_not_retarget_claim(self):
+    def test_adding_fixture_revision_preserves_claim_reference(self):
         before = deepcopy(self.fixture["claims"])
         self.fixture["revisions"].append({"id": "v3", "work": "work-a", "first_posted": None,
                                            "revised": None, "accepted": None, "published": None})
