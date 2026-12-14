@@ -1,0 +1,53 @@
+{
+  "work_package": "PAPER-01.03",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/5",
+  "observed_utc": "2026-12-14T00:17:04.476449+00:00",
+  "state": "draft_pending_independent_review",
+  "dependency": {
+    "pr": "https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/171",
+    "head": "962a511c77c8377e7855e60c5c026a7bfb57e202",
+    "status": "proposed; acceptance pending"
+  },
+  "deliverable": {
+    "path": "research/scope/inclusion.md",
+    "sha256": "2a9d43bda75c565aa5cfe3189fde3a07f18207d359351ee60571baf6354a1baa"
+  },
+  "reviewer": null,
+  "reviewed_commit": null,
+  "evaluation": {
+    "method": "Preparer applied draft criteria to fictional cases; no actual candidate or source was evaluated.",
+    "cases": [
+      {
+        "id": "workshop-abstract",
+        "observed": "undecided"
+      },
+      {
+        "id": "corporate-report",
+        "observed": "include"
+      },
+      {
+        "id": "interdisciplinary-title",
+        "observed": "undecided"
+      },
+      {
+        "id": "non-english",
+        "observed": "undecided"
+      },
+      {
+        "id": "marketing",
+        "observed": "exclude"
+      },
+      {
+        "id": "tutorial",
+        "observed": "exclude"
+      }
+    ],
+    "remaining_failures": "Independent review and policy and receiving decisions remain pending."
+  },
+  "unresolved": [
+    "Acceptance of draft boundary and appeal route",
+    "Competent language-review arrangements",
+    "Independent review at exact revision",
+    "Receiving acceptance"
+  ]
+}
