@@ -31,9 +31,9 @@
       {
         "id": "fixture:negative-benchmark",
         "reader": "novice",
-        "input": "Fictional revision r2, Results \u00a72, Table 2 reports no improvement on benchmark A. Benchmark B is unstudied.",
+        "input": "Fictional revision r2, Results §2, Table 2 reports no improvement on benchmark A. Benchmark B is unstudied.",
         "expected": "Reach the exact primary fixture and preserve the bounded author-reported result. Leave benchmark B unknown.",
-        "observed": "Reached r2, Results \u00a72, Table 2 and retained the author-reported negative result under benchmark A conditions. Benchmark B remained unknown.",
+        "observed": "Reached r2, Results §2, Table 2 and retained the author-reported negative result under benchmark A conditions. Benchmark B remained unknown.",
         "boundary_checks_passed": true
       },
       {
@@ -56,7 +56,7 @@
         {
           "id": "fixture:negative-benchmark",
           "outcome": "resolved",
-          "observation": "Reached the primary fixture at r2, Results \u00a72, Table 2. Two links to the same record earned one resolved task."
+          "observation": "Reached the primary fixture at r2, Results §2, Table 2. Two links to the same record earned one resolved task."
         },
         {
           "id": "fixture:unavailable-locator",
