@@ -19,7 +19,22 @@ class CitationCandidatesTest(unittest.TestCase):
         self.assertEqual([fields[k] for k in ("title", "author", "year")], ["conflict"] * 3)
 
     def test_unmatched_plausible_reference_stays_unresolved(self):
-        self.assertEqual(compare({"title": "A Plausible Fictional Paper", "year": "2042"}, []), [])
+        ref = {"title": "A Plausible Fictional Paper", "year": "2042", "identifier": "fiction:ref"}
+        candidates = [
+            {"title": "A Different Fictional Paper", "year": "2041", "identifier": "fiction:other"},
+            {"title": "Another Imagined Study", "year": "2043", "identifier": "fiction:third"},
+        ]
+        results = compare(ref, candidates)
+        self.assertEqual([r["candidate"] for r in results], candidates)
+        for result in results:
+            self.assertEqual([result["fields"][k] for k in ("title", "year", "identifier")], ["conflict"] * 3)
+            self.assertNotIn("selected", result)
+
+    def test_unsupported_shapes_are_invalid_not_missing(self):
+        fields = compare({"year": 2042, "author": ["A. Example"]}, [{"year": "2043", "author": "A. Example"}])[0]["fields"]
+        self.assertEqual(fields["year"], "invalid")
+        self.assertEqual(fields["author"], "invalid")
+        self.assertEqual(fields["venue"], "unknown")
 
     def test_conflicts_are_preserved_and_inputs_unchanged(self):
         ref = {"title": "Example", "identifier": "fiction:a"}

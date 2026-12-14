@@ -10,7 +10,7 @@
   },
   "deliverable": {
     "path": "research/identity/citation-parsing.md",
-    "sha256": "517f67d9fea63dfbd9276da3e2a5ab654b6fa32d5d4abf10ae6d7b87d7285385"
+    "sha256": "51e826367fc6560dfb2f9e6a4c63308deb2f305d5eb6d7b0f34fcd9ddd4f5947"
   },
   "reviewer": null,
   "reviewed_commit": null,
@@ -19,8 +19,9 @@
     "cases": [
       "multiple candidates and missing identifier remain visible",
       "truncated authors, translated titles and noisy years remain conflicts",
-      "unmatched plausible fictional reference produces no candidate",
-      "conflicting identifiers remain visible"
+      "unmatched plausible fictional reference preserves two nonmatching candidates without selection",
+      "conflicting identifiers remain visible",
+      "unsupported field shapes are invalid, not missing"
     ],
     "remaining_failures": "No free-text parser, production matching, prerequisite acceptance or independent exact-head review."
   },

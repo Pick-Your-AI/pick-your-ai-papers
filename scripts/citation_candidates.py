@@ -10,7 +10,9 @@ def compare(reference, candidates):
         fields = {}
         for field in FIELDS:
             left, right = reference.get(field), candidate.get(field)
-            if not isinstance(left, str) or not left.strip() or not isinstance(right, str) or not right.strip():
+            if any(value is not None and not isinstance(value, str) for value in (left, right)):
+                fields[field] = "invalid"
+            elif not left or not left.strip() or not right or not right.strip():
                 fields[field] = "unknown"
             elif left.strip().casefold() == right.strip().casefold():
                 fields[field] = "equal"
