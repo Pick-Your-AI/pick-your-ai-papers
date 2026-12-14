@@ -1,0 +1,107 @@
+{
+  "fictional": true,
+  "cases": [
+    {
+      "id": "assigned",
+      "components": [
+        "experiment"
+      ],
+      "claim": "causal",
+      "identification_reported": true,
+      "expected": "review_assumptions",
+      "text": "In the invented randomized exercise, the assigned change caused lower wait time."
+    },
+    {
+      "id": "observed",
+      "components": [
+        "observation"
+      ],
+      "claim": "association",
+      "identification_reported": false,
+      "expected": "descriptive_only",
+      "text": "In the invented logs, shorter queues were associated with faster responses."
+    },
+    {
+      "id": "observed-cause",
+      "components": [
+        "observation"
+      ],
+      "claim": "causal",
+      "identification_reported": false,
+      "expected": "hold_causal",
+      "text": "In the invented logs, shorter queues caused faster responses."
+    },
+    {
+      "id": "prediction",
+      "components": [
+        "survey"
+      ],
+      "claim": "prediction",
+      "identification_reported": false,
+      "expected": "predictive_only",
+      "text": "In the invented survey, a response predicts a later category."
+    },
+    {
+      "id": "case",
+      "components": [
+        "case_study"
+      ],
+      "claim": "description",
+      "identification_reported": false,
+      "expected": "descriptive_only",
+      "text": "The fictional case describes a single deployment."
+    },
+    {
+      "id": "theory",
+      "components": [
+        "theory"
+      ],
+      "claim": "description",
+      "identification_reported": false,
+      "expected": "descriptive_only",
+      "text": "The fictional model defines a possible relationship."
+    },
+    {
+      "id": "qualitative",
+      "components": [
+        "qualitative"
+      ],
+      "claim": "description",
+      "identification_reported": false,
+      "expected": "descriptive_only",
+      "text": "Invented interview notes describe a theme."
+    },
+    {
+      "id": "review",
+      "components": [
+        "systematic_review"
+      ],
+      "claim": "association",
+      "identification_reported": false,
+      "expected": "descriptive_only",
+      "text": "The fictional review describes an association across its selected examples."
+    },
+    {
+      "id": "mixed",
+      "components": [
+        "qualitative",
+        "experiment"
+      ],
+      "claim": "description",
+      "identification_reported": false,
+      "expected": "descriptive_only",
+      "text": "Invented participant interviews describe usability themes; a separate fictional benchmark experiment compares two interfaces."
+    },
+    {
+      "id": "mixed-cause",
+      "components": [
+        "qualitative",
+        "experiment"
+      ],
+      "claim": "causal",
+      "identification_reported": false,
+      "expected": "hold_causal",
+      "text": "Invented participant interviews and a benchmark experiment show that the interface caused improvement."
+    }
+  ]
+}
