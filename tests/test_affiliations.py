@@ -23,10 +23,6 @@ def validate(data):
     return errors
 
 
-def verified_current(edge):
-    # This contract admits publication scope only; it cannot establish a current position.
-    return False
-
 
 class AffiliationTests(unittest.TestCase):
     def setUp(self):
@@ -35,11 +31,13 @@ class AffiliationTests(unittest.TestCase):
     def test_fixture_and_boundaries(self):
         self.assertEqual(validate(self.data), [])
         edges = self.data['assertions']
-        self.assertEqual(len([e for e in edges if e['source'] == 'fiction:paper:v1']), 2)
+        self.assertEqual(len([e for e in edges if e['source'] == 'fiction:paper:v1' and e['author'] == 'author-a']), 2)
         self.assertIn('visiting', {e['role'] for e in edges})
         self.assertEqual(edges[0]['organization'], edges[2]['organization'])
         self.assertNotEqual(edges[0]['affiliation_text'], edges[2]['affiliation_text'])
-        self.assertFalse(any(verified_current(e) for e in edges))
+        moved = [e for e in edges if e['author'] == 'author-b']
+        self.assertEqual([e['organization'] for e in moved], ['org:host-a', 'org:host-b'])
+        self.assertLess(moved[0]['valid_until'], moved[1]['valid_from'])
         self.assertNotIn('author', self.data['funding'][0])
 
     def test_invalid_source_interval_and_current_scope(self):

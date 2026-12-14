@@ -1,7 +1,7 @@
 {
   "work_package": "PAPER-04.04",
   "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/34",
-  "observed_utc": "2026-12-14T00:56:58.924086+00:00",
+  "observed_utc": "2026-12-14T00:56:58Z",
   "state": "draft_pending_independent_review",
   "dependencies": [
     {
@@ -18,7 +18,7 @@
   "artifacts": [
     {
       "path": "research/people/affiliations.md",
-      "sha256": "03bc3a763b984175fd323d867df9ed818d87006b054f0902e125c4f2e9e8b787"
+      "sha256": "707c51d934ab2e4484d294cadc1cb21c757eee276b8ceb52c2ac7126c1119fdc"
     },
     {
       "path": "schemas/affiliation-assertions.schema.json",
@@ -26,21 +26,26 @@
     },
     {
       "path": "tests/fixtures/paper-04-04/affiliations.json",
-      "sha256": "bfa8ecfd82a32cd317c47ea79ee78c457d5f37c9fe11876224c185114fbb1b4f"
+      "sha256": "d258c1aaf79e996742c78de91ad3759da03d0be35cc3783e91e28c0a86222f90"
     },
     {
       "path": "tests/test_affiliations.py",
-      "sha256": "53c2c89a4309d1ed29bd66e5b41a12c3d84bb947c485af0847a2721eeabd090c"
+      "sha256": "9310afb5aefb23dae2e6d784ceb42d0e6b5f9cba134629894171abfdd0dbe6cf"
     }
   ],
   "reviewer": null,
   "reviewed_commit": null,
   "observations": [
-    "Fictional publication-only edges cannot be represented as current positions by this schema.",
-    "Fixture exercises multiple affiliations, visiting role, rename and separate funding."
+    "The schema rejects current scope for fictional publication assertions.",
+    "Fixture exercises multiple affiliations, visiting role, a rename, a move between listed institutions and separate funding."
   ],
   "limitations": [
     "Synthetic checks do not establish real-world identity, source rights or independent acceptance.",
-    "Accepted prerequisite revisions and real-source evidence remain pending."
-  ]
+    "Accepted prerequisite revisions and real-source evidence remain pending.",
+    "No display consumer was tested; old-affiliation display behavior remains unverified."
+  ],
+  "deliverable": {
+    "path": "research/people/affiliations.md",
+    "sha256": "707c51d934ab2e4484d294cadc1cb21c757eee276b8ceb52c2ac7126c1119fdc"
+  }
 }
