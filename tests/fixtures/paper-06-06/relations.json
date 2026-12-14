@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "sources": [
+    {"revision": "fiction:orchard-v1", "locator": "section 2", "observation": "derivation"},
+    {"revision": "fiction:orchard-v1", "locator": "section 3", "observation": "inspiration"},
+    {"revision": "fiction:orchard-v1", "locator": "references 4", "observation": "citation"},
+    {"revision": "fiction:orchard-v1", "locator": "section 4", "observation": "novelty claim"},
+    {"revision": "fiction:harbor-v1", "locator": "section 2", "observation": "counterevidence"}
+  ],
+  "relations": [
+    {"subject": "method:orchard", "target": "method:seed", "kind": "explicit_derivation", "revision": "fiction:orchard-v1", "locator": "section 2", "attribution": "orchard authors", "evidence": "derivation"},
+    {"subject": "method:orchard", "target": "method:brook", "kind": "cited_inspiration", "revision": "fiction:orchard-v1", "locator": "section 3", "attribution": "orchard authors", "evidence": "inspiration"},
+    {"subject": "method:orchard", "target": "method:cloud", "kind": "reviewer_inference", "revision": "fiction:orchard-v1", "locator": "references 4", "attribution": "fictional reviewer", "evidence": "citation"},
+    {"subject": "method:orchard", "target": "method:harbor", "kind": "independent_contemporaneous", "revision": "fiction:harbor-v1", "locator": "section 2", "attribution": "fictional reviewer", "evidence": "counterevidence"}
+  ],
+  "claim": {"subject": "method:orchard", "feature": "bounded sorting rule", "time_scope": "fictional period A", "attribution": "orchard authors", "revision": "fiction:orchard-v1", "locator": "section 4", "status": "claimed"},
+  "counterevidence": {"feature": "bounded sorting rule", "revision": "fiction:harbor-v1", "locator": "section 2", "attribution": "harbor authors"},
+  "priority": "disputed"
+}
