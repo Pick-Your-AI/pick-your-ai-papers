@@ -3,6 +3,9 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.check_foundational_fixture import check
 
@@ -24,7 +27,7 @@ class FoundationalChronologyTest(unittest.TestCase):
     def test_interpretation_cannot_stand_in_for_archive(self):
         data = copy.deepcopy(check(FIXTURE))
         data["events"][0]["source"] = "survey"
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, "event and source type differ"):
             self.validate(data)
 
     def test_missing_or_inverted_chronology_rejected(self):
