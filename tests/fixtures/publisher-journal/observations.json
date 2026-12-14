@@ -45,7 +45,14 @@
       "publisher_key": "fixture:publisher:glass-press",
       "prior_record_key": null,
       "article_identifier": null,
-      "journal_identifier": null
+      "journal_identifier": null,
+      "access_observation": {
+        "outcome": "inaccessible",
+        "observed_on": "2032-04-09",
+        "channel": "fictional_landing_page",
+        "evidence_key": "fixture:access-observation:unresolved-lead",
+        "reason": "fictional access unavailable"
+      }
     }
   }
 }
