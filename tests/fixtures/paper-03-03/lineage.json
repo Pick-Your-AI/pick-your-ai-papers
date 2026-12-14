@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "works": ["work-a", "work-extension"],
+  "revisions": [
+    {"id": "v1", "work": "work-a", "first_posted": "2020-01-01", "revised": null, "accepted": null, "published": null},
+    {"id": "v2", "work": "work-a", "first_posted": "2020-01-01", "revised": "2020-02-01", "accepted": "2020-03-01", "published": "2020-04-01"},
+    {"id": "extension-v1", "work": "work-extension", "first_posted": null, "revised": null, "accepted": "2021-02-01", "published": "2021-03-01"}
+  ],
+  "relations": [
+    {"type": "supersedes", "from": "v2", "to": "v1", "evidence": "fictional-source-2"},
+    {"type": "is-version-of", "from": "v2", "to": "work-a", "evidence": "fictional-source-2"},
+    {"type": "is-extended-by", "from": "work-a", "to": "work-extension", "evidence": "fictional-source-3"}
+  ],
+  "claims": [{"id": "claim-1", "revision": "v1", "evidence": "fictional-source-1"}],
+  "corrections": [{"id": "correction-1", "revision": "v1", "evidence": "fictional-source-4"}],
+  "conflicts": [{"subject": "v2", "field": "accepted", "values": ["2020-03-01", "2020-03-02"], "evidence": ["fictional-source-2", "fictional-source-5"], "status": "unresolved"}]
+}
