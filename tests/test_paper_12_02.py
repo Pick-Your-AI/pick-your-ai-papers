@@ -27,6 +27,22 @@ class FoundationalChronologyTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.validate(data)
 
+    def test_missing_or_inverted_chronology_rejected(self):
+        data = copy.deepcopy(check(FIXTURE))
+        data["events"] = []
+        with self.assertRaises(ValueError):
+            self.validate(data)
+        data = copy.deepcopy(check(FIXTURE))
+        data["events"][1]["date"] = data["sources"][1]["date"] = "1930"
+        with self.assertRaises(ValueError):
+            self.validate(data)
+
+    def test_different_work_rejected(self):
+        data = copy.deepcopy(check(FIXTURE))
+        data["events"][1]["work"] = "Other work"
+        with self.assertRaises(ValueError):
+            self.validate(data)
+
     def test_missing_alternate_locator_rejected(self):
         data = copy.deepcopy(check(FIXTURE))
         data["events"][0]["alternate_locator"] = ""

@@ -1,5 +1,6 @@
 """Check a fictional source chronology; this does not verify historical facts."""
 import json
+import re
 from pathlib import Path
 
 
@@ -12,7 +13,18 @@ def check(path):
     if len(by_id) != len(sources):
         raise ValueError("duplicate source")
     expected = {"publication": "archival_record", "interpretation": "later_interpretation"}
-    for event in data["events"]:
+    events = data["events"]
+    if len(events) != 2 or {event["kind"] for event in events} != set(expected):
+        raise ValueError("chronology needs one publication and one interpretation")
+    publication = next(event for event in events if event["kind"] == "publication")
+    interpretation = next(event for event in events if event["kind"] == "interpretation")
+    if not publication["work"] or publication["work"] != interpretation["work"]:
+        raise ValueError("events must identify the same work")
+    if any(not re.fullmatch(r"[0-9]{4}", event["date"]) for event in events):
+        raise ValueError("fixture dates must be four-digit years")
+    if int(interpretation["date"]) <= int(publication["date"]):
+        raise ValueError("interpretation must follow publication")
+    for event in events:
         source = by_id[event["source"]]
         if source["type"] != expected[event["kind"]]:
             raise ValueError("event and source type differ")
