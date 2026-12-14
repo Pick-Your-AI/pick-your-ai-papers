@@ -34,6 +34,7 @@ WORK_PACKAGE_RECEIPTS = {
     'evidence/work-packages/PAPER-03.02.json': ('work-package-03.02', 'deliverable'),
     'evidence/work-packages/PAPER-03.01.json': ('work-package-03.01', 'deliverable'),
     'evidence/work-packages/PAPER-01.04.json': ('work-package-01.04', 'deliverable'),
+    'evidence/work-packages/PAPER-01.06.json': ('work-package-01.06', 'deliverable'),
     'evidence/work-packages/PAPER-01.03.json': ('work-package-01.03', 'deliverable'),
     'evidence/work-packages/PAPER-01.02.json': ('work-package-01.02', 'crosswalk'),
     'evidence/work-packages/PAPER-19.02.json': ('work-package-19.02', 'deliverable'),

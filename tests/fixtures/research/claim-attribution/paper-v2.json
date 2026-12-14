@@ -1,0 +1,31 @@
+{
+  "fixture_only": true,
+  "work_id": "synthetic:timed-batching",
+  "revision_id": "v2",
+  "title": "Timed batching in a fictional queue simulator",
+  "pages": [
+    {
+      "Revision note": {
+        "v2-scope": {
+          "review_reason": "revision_note_only",
+          "note": "The revised edition presents a Beta trace with two workers. Table 1 has been replaced."
+        }
+      }
+    },
+    {
+      "Table 1 / row 1": {
+        "beta-wait": {
+          "statement": {
+            "kind": "measured_observation",
+            "attribution": "fictional_authors",
+            "method": "timed batching",
+            "comparator": "FIFO dispatch",
+            "conditions": {"environment": "a toy queue simulator", "trace": "Beta", "workers": 2, "runs": 20},
+            "outcome": {"metric": "median wait", "method_value": 18, "comparator_value": 17, "unit": "ticks"}
+          },
+          "limitations": ["fictional_simulation", "no_independent_measurement"]
+        }
+      }
+    }
+  ]
+}
