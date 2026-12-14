@@ -1,0 +1,10 @@
+{
+  "fictional": true,
+  "observations": [
+    {"row": "one", "work_id": "fixture:openalex:work-a", "edition": "snapshot-1", "observed_at": "2042-01-03T08:00:00Z", "provenance": {"type": "provider_inference", "source": "fictional-openalex", "transformation_revision": "fixture-v1"}},
+    {"row": "two", "work_id": "fixture:openalex:work-a", "edition": "snapshot-2", "observed_at": "2042-02-07T12:00:00Z", "provenance": {"type": "provider_inference", "source": "fictional-openalex", "transformation_revision": "fixture-v1"}},
+    {"row": "three", "work_id": "fixture:openalex:work-b", "edition": "snapshot-1", "observed_at": "2042-01-03T08:00:00Z", "provenance": {"type": "provider_inference", "source": "fictional-openalex", "transformation_revision": "fixture-v1"}},
+    {"row": "missing", "edition": "snapshot-1", "observed_at": "2042-01-03T08:00:00Z", "provenance": {"type": "unknown", "source": "fictional-openalex", "transformation_revision": "fixture-v1"}},
+    {"row": "null", "work_id": null, "edition": "snapshot-1", "observed_at": "2042-01-03T08:00:00Z", "provenance": {"type": "unknown", "source": "fictional-openalex", "transformation_revision": "fixture-v1"}}
+  ]
+}
