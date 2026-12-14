@@ -1,0 +1,33 @@
+{
+  "work_package": "PAPER-03.04",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/26",
+  "observed_utc": "2026-12-14T00:56:27.767642+00:00",
+  "state": "draft_pending_independent_review",
+  "dependency": {
+    "pr": "https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/211",
+    "head": "d2a13b184bf485e46e243f1ec27de78dae974ce3",
+    "status": "proposed; acceptance pending"
+  },
+  "deliverable": {
+    "path": "research/identity/citation-parsing.md",
+    "sha256": "51e826367fc6560dfb2f9e6a4c63308deb2f305d5eb6d7b0f34fcd9ddd4f5947"
+  },
+  "reviewer": null,
+  "reviewed_commit": null,
+  "evaluation": {
+    "method": "Offline fictional fixtures; no real source records.",
+    "cases": [
+      "multiple candidates and missing identifier remain visible",
+      "truncated authors, translated titles and noisy years remain conflicts",
+      "unmatched plausible fictional reference preserves two nonmatching candidates without selection",
+      "conflicting identifiers remain visible",
+      "unsupported field shapes are invalid, not missing"
+    ],
+    "remaining_failures": "No free-text parser, production matching, prerequisite acceptance or independent exact-head review."
+  },
+  "unresolved": [
+    "Prerequisite acceptance",
+    "Independent exact-head review",
+    "Permissions and parser policy"
+  ]
+}
