@@ -1,0 +1,100 @@
+{
+  "type": "object",
+  "properties": {
+    "work_package": {
+      "const": "PAPER-06.01"
+    },
+    "issue": {
+      "const": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/47"
+    },
+    "observed_utc": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|\\+00:00)$"
+    },
+    "state": {
+      "const": "draft_pending_independent_review"
+    },
+    "deliverable": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "const": "research/methods/identity.md"
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-f0-9]{64}$",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "reviewer": {
+      "type": "null"
+    },
+    "reviewed_commit": {
+      "type": "null"
+    },
+    "evaluation": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "remaining_failures": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "method",
+        "remaining_failures",
+        "observed"
+      ],
+      "additionalProperties": false
+    },
+    "dependencies": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "properties": {
+          "pr": {
+            "type": "integer"
+          },
+          "head": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          }
+        },
+        "required": [
+          "pr",
+          "head"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "work_package",
+    "issue",
+    "observed_utc",
+    "state",
+    "deliverable",
+    "reviewer",
+    "reviewed_commit",
+    "evaluation",
+    "dependencies"
+  ],
+  "additionalProperties": false
+}
