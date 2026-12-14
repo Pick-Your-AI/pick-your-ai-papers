@@ -1,0 +1,142 @@
+{
+  "fixture": "PAPER-06.03",
+  "synthetic": true,
+  "nodes": [
+    {
+      "id": "fixture:family:canal-mix",
+      "kind": "architecture_family",
+      "label": "Canal Mix",
+      "design": {
+        "revision": "fixture:canal-design@2",
+        "locator": "composition"
+      },
+      "aliases": [
+        {
+          "label": "Canal Pilot",
+          "evidence": {
+            "revision": "fixture:canal-design@2",
+            "locator": "rename"
+          }
+        }
+      ],
+      "variant_of": null
+    },
+    {
+      "id": "fixture:family:canal-state",
+      "kind": "architecture_family",
+      "label": "Canal State",
+      "design": {
+        "revision": "fixture:canal-state-design@1",
+        "locator": "composition"
+      },
+      "aliases": [],
+      "variant_of": {
+        "family": "fixture:family:canal-mix",
+        "evidence": {
+          "revision": "fixture:canal-state-design@1",
+          "locator": "change-note"
+        }
+      }
+    },
+    {
+      "id": "fixture:block:window-attention",
+      "kind": "component",
+      "label": "Window attention",
+      "category": "attention",
+      "evidence": {
+        "revision": "fixture:block-notes@1",
+        "locator": "window-attention"
+      }
+    },
+    {
+      "id": "fixture:block:local-convolution",
+      "kind": "component",
+      "label": "Local convolution",
+      "category": "convolution",
+      "evidence": {
+        "revision": "fixture:block-notes@1",
+        "locator": "local-convolution"
+      }
+    },
+    {
+      "id": "fixture:block:state-mixer",
+      "kind": "component",
+      "label": "State-space mixer",
+      "category": "state_space",
+      "evidence": {
+        "revision": "fixture:block-notes@1",
+        "locator": "state-mixer"
+      }
+    },
+    {
+      "id": "fixture:artifact:canal-a",
+      "kind": "trained_artifact",
+      "label": "Canal A",
+      "family": "fixture:family:canal-mix",
+      "training": {
+        "revision": "fixture:canal-a-record@1",
+        "locator": "training"
+      },
+      "evaluation": {
+        "revision": "fixture:canal-a-record@1",
+        "locator": "evaluation"
+      }
+    },
+    {
+      "id": "fixture:artifact:canal-b",
+      "kind": "trained_artifact",
+      "label": "Canal B",
+      "family": "fixture:family:canal-mix",
+      "training": {
+        "revision": "fixture:canal-b-record@1",
+        "locator": "training"
+      },
+      "evaluation": {
+        "revision": "fixture:canal-b-record@1",
+        "locator": "evaluation"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "fixture:edge:mix-attention",
+      "subject": "fixture:family:canal-mix",
+      "predicate": "has_component",
+      "object": "fixture:block:window-attention",
+      "evidence": {
+        "revision": "fixture:canal-design@2",
+        "locator": "composition"
+      }
+    },
+    {
+      "id": "fixture:edge:mix-convolution",
+      "subject": "fixture:family:canal-mix",
+      "predicate": "has_component",
+      "object": "fixture:block:local-convolution",
+      "evidence": {
+        "revision": "fixture:canal-design@2",
+        "locator": "composition"
+      }
+    },
+    {
+      "id": "fixture:edge:state-convolution",
+      "subject": "fixture:family:canal-state",
+      "predicate": "has_component",
+      "object": "fixture:block:local-convolution",
+      "evidence": {
+        "revision": "fixture:canal-state-design@1",
+        "locator": "composition"
+      }
+    },
+    {
+      "id": "fixture:edge:state-mixer",
+      "subject": "fixture:family:canal-state",
+      "predicate": "has_component",
+      "object": "fixture:block:state-mixer",
+      "evidence": {
+        "revision": "fixture:canal-state-design@1",
+        "locator": "composition"
+      }
+    }
+  ]
+}
