@@ -18,6 +18,13 @@ class VenueStrataTest(unittest.TestCase):
         self.assertEqual(workshop['source_status'], 'missing')
         self.assertEqual(workshop['search'], {'observed': None, 'roster': 2})
         self.assertEqual(workshop['screening'], {'excluded': None, 'screened': None})
+        self.assertIsNone(workshop['source_observed_rows'])
+        self.assertEqual(workshop['processed_counts'], {'observed': 0, 'excluded': 0, 'screened': 0})
+        empty = result['Imaginary Empty Venue']
+        self.assertEqual(empty['source_status'], 'available')
+        self.assertEqual(empty['source_observed_rows'], 0)
+        self.assertEqual(empty['search'], {'observed': 0, 'roster': 2})
+        self.assertEqual(empty['screening'], {'excluded': 0, 'screened': 0})
         self.assertIsNone(workshop['global_denominator'])
 
 
