@@ -1,0 +1,26 @@
+{
+  "work_package": "PAPER-01.06",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/8",
+  "observed_utc": "2026-12-14T00:35:38.941829+00:00",
+  "state": "draft_pending_independent_review",
+  "dependency": {
+    "pr": "https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/197",
+    "head": "ad3a3dfec4ccac2b08b3509c4332d046a2a16738",
+    "status": "proposed; acceptance pending"
+  },
+  "deliverable": {
+    "path": "research/scope/evidence-levels.md",
+    "sha256": "8245380819e435ba22306ef932438c265312b00467439246a39d2b5694948585"
+  },
+  "reviewer": null,
+  "reviewed_commit": null,
+  "evaluation": {
+    "method": "Preparer ran deterministic fictional cases in tests/test_evidence_levels.py; no real research assessed.",
+    "remaining_failures": "Independent exact-revision review and policy and receiving decisions remain pending."
+  },
+  "unresolved": [
+    "Acceptance of prerequisite and proposed qualification contract",
+    "Independent exact-revision review",
+    "Receiving acceptance"
+  ]
+}

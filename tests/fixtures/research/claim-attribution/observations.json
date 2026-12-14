@@ -1,0 +1,13 @@
+{
+  "fictional": true,
+  "work_id": "synthetic:timed-batching",
+  "revision_id": "v1",
+  "manifestation_id": "fictional:v1-json",
+  "claim_id": "fictional:gamma-wait",
+  "observations": [
+    {"source_id": "fictional:reader-a", "revision_id": "v1", "locator": "Appendix A / comparison notes", "statement": "Gamma reading A", "conditions": "toy simulator; scope disputed", "disposition": "disputed"},
+    {"source_id": "fictional:reader-b", "revision_id": "v1", "locator": "Appendix A / comparison notes", "statement": "Gamma reading B", "conditions": "toy simulator; scope disputed", "disposition": "disputed"}
+  ],
+  "conflict_status": "unresolved",
+  "qualification": {"citation_identity": "inspected", "claim_support": "unresolved", "reproduction": "unresolved"}
+}
