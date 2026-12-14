@@ -1,0 +1,51 @@
+{
+  "work_package": "PAPER-04.04",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/34",
+  "observed_utc": "2026-12-14T00:56:58Z",
+  "state": "draft_pending_independent_review",
+  "dependencies": [
+    {
+      "pr": "https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/209",
+      "head": "0e811e2ee61f8d42af4226023480ccb1c23e6be7",
+      "status": "open draft; acceptance pending"
+    },
+    {
+      "pr": "https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/210",
+      "head": "c428452cbe68b7e310ec3db23038b5858be3c084",
+      "status": "open draft; acceptance pending"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "research/people/affiliations.md",
+      "sha256": "81129dacaa0356d471a776cecd66e3dfbbec76d2913bdc415bcc0733a78a9bc3"
+    },
+    {
+      "path": "schemas/affiliation-assertions.schema.json",
+      "sha256": "58c415f5d81f823336dd893748f996c0eafd68a7a41594704ab0812a8ee21398"
+    },
+    {
+      "path": "tests/fixtures/paper-04-04/affiliations.json",
+      "sha256": "2edbca1e70fa7a0bb3d237c6a130d737f12b207b8dfc3971f8f74639031a0be4"
+    },
+    {
+      "path": "tests/test_affiliations.py",
+      "sha256": "c396effba94a69718845ffda7c04f324ac37bb6f8af43827c9b475dd4e49b6e1"
+    }
+  ],
+  "reviewer": null,
+  "reviewed_commit": null,
+  "observations": [
+    "The schema rejects current scope for fictional publication assertions.",
+    "Fixture exercises multiple affiliations, visiting role, a rename, a move between listed institutions and separate funding."
+  ],
+  "limitations": [
+    "Synthetic checks do not establish real-world identity, source rights or independent acceptance.",
+    "Accepted prerequisite revisions and real-source evidence remain pending.",
+    "No display consumer was tested; old-affiliation display behavior remains unverified."
+  ],
+  "deliverable": {
+    "path": "research/people/affiliations.md",
+    "sha256": "81129dacaa0356d471a776cecd66e3dfbbec76d2913bdc415bcc0733a78a9bc3"
+  }
+}
