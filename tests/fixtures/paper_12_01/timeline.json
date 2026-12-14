@@ -1,0 +1,248 @@
+{
+  "mode": "fictional",
+  "scope": {
+    "question": "How do the surviving fictional records date the public appearance and later use of slate-routing work?",
+    "window": [
+      "1930-01-01",
+      "1949-12-31"
+    ],
+    "selection": "Bounded sample of invented proceedings, release registers, users’ minutes and retrospective programs. The four cells are a declared comparison sample.",
+    "perspectives": {
+      "coastal-diagrammatic": {
+        "region": "Merewick Coast",
+        "tradition": "Diagrammatic routing"
+      },
+      "river-tabular": {
+        "region": "Lintel River Basin",
+        "tradition": "Tabular routing"
+      },
+      "upland-rule-based": {
+        "region": "Kestfell Uplands",
+        "tradition": "Rule-based routing"
+      },
+      "headland-diagrammatic": {
+        "region": "Sable Headlands",
+        "tradition": "Diagrammatic routing"
+      }
+    }
+  },
+  "evidence_sha256": {
+    "primary.json": "78ae3b45ab52786a9e8cd087abd98362f0a2c7fe728845c7ccf2d935622c6ffc",
+    "corroboration.json": "7f7bddcb25703e11cb780fa8f9428ec07b9b9c314f6961eb2426a49330e9054a"
+  },
+  "milestones": [
+    {
+      "id": "pocket-paper",
+      "perspective": "coastal-diagrammatic",
+      "work": "Pocket Slate",
+      "target": "Pocket Slate v1 / Harbor Essays issue 1",
+      "kind": "publication",
+      "actor": "Harbor Essays Press",
+      "reports": [
+        {
+          "date": "1930-08",
+          "primary": "pocket",
+          "corroboration": "dock-issue1"
+        }
+      ]
+    },
+    {
+      "id": "slate-paper",
+      "perspective": "coastal-diagrammatic",
+      "work": "Folded Slate",
+      "target": "Folded Slate v1 / Harbor Essays issue 4",
+      "kind": "publication",
+      "actor": "Harbor Essays Press",
+      "reports": [
+        {
+          "date": "1931",
+          "primary": "slate",
+          "corroboration": "regional-slate"
+        }
+      ]
+    },
+    {
+      "id": "river-paper",
+      "perspective": "river-tabular",
+      "work": "River Tables",
+      "target": "River Tables v1 / Lintel Notes volume 2",
+      "kind": "publication",
+      "actor": "Lintel Notes Press",
+      "reports": [
+        {
+          "date": "1931-06",
+          "primary": "river",
+          "corroboration": "regional-river"
+        }
+      ]
+    },
+    {
+      "id": "slate-release",
+      "perspective": "coastal-diagrammatic",
+      "work": "Folded Slate",
+      "target": "Folded Slate plates kit r1",
+      "kind": "release",
+      "actor": "Merewick Drafting Guild",
+      "reports": [
+        {
+          "date": "1932-04-01",
+          "primary": "release",
+          "corroboration": "supply-release"
+        }
+      ]
+    },
+    {
+      "id": "slate-adoption",
+      "perspective": "river-tabular",
+      "work": "Folded Slate",
+      "target": "Folded Slate plates kit r1",
+      "kind": "adoption",
+      "actor": "Basin Survey Cooperative",
+      "reports": [
+        {
+          "date": [
+            "1935-02-05",
+            "1935-04-20"
+          ],
+          "primary": "adoption",
+          "corroboration": "survey-adoption"
+        }
+      ]
+    },
+    {
+      "id": "slate-retrospective",
+      "perspective": "coastal-diagrammatic",
+      "work": "Folded Slate",
+      "target": "Folded Slate v1 / Harbor Essays issue 4",
+      "kind": "retrospective_recognition",
+      "actor": "Merewick Archive Society",
+      "reports": [
+        {
+          "date": "1946-11",
+          "primary": "recognition",
+          "corroboration": "regional-recognition"
+        }
+      ]
+    },
+    {
+      "id": "gorge-paper",
+      "perspective": "upland-rule-based",
+      "work": "Gorge Rules",
+      "target": "Gorge Rules v1 / Kestfell Circular 8",
+      "kind": "publication",
+      "actor": "Kestfell Circular Press",
+      "reports": [
+        {
+          "date": "1930-01",
+          "primary": "gorge",
+          "corroboration": "gorge-mirror"
+        }
+      ]
+    },
+    {
+      "id": "grove-release",
+      "perspective": "river-tabular",
+      "work": "Grove Tables",
+      "target": "Grove Tables kit r2",
+      "kind": "release",
+      "actor": "Lintel Tables Studio",
+      "reports": [
+        {
+          "date": "1934-09",
+          "primary": "grove-a",
+          "corroboration": "grove-a-corroboration"
+        },
+        {
+          "date": "1935-01",
+          "primary": "grove-b",
+          "corroboration": "grove-b-corroboration"
+        }
+      ]
+    },
+    {
+      "id": "silt-paper",
+      "perspective": "river-tabular",
+      "work": "Silt Ledger",
+      "target": "Silt Ledger v1 / undated Lintel handbill",
+      "kind": "publication",
+      "actor": "Silt Desk",
+      "reports": [
+        {
+          "date": null,
+          "primary": "silt",
+          "corroboration": null
+        }
+      ]
+    },
+    {
+      "id": "ridge-paper",
+      "perspective": "upland-rule-based",
+      "work": "Ridge Sheets",
+      "target": "Ridge Sheets v1 / winter Kestfell Circular",
+      "kind": "publication",
+      "actor": "Kestfell Circular Press",
+      "reports": [
+        {
+          "date": [
+            "1929-12-29",
+            "1930-01-06"
+          ],
+          "primary": "ridge",
+          "corroboration": "ridge-border"
+        }
+      ]
+    },
+    {
+      "id": "late-adoption",
+      "perspective": "headland-diagrammatic",
+      "work": "Headland Plates",
+      "target": "Headland Plates kit r1",
+      "kind": "adoption",
+      "actor": "Sable Headlands Works",
+      "reports": [
+        {
+          "date": "1950-02",
+          "primary": "late",
+          "corroboration": "late-corroboration"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "kind": "predecessor",
+      "from": "pocket-paper",
+      "to": "slate-paper",
+      "primary": "predecessor"
+    },
+    {
+      "kind": "parallel",
+      "from": "river-paper",
+      "to": "slate-paper",
+      "primary": "parallel"
+    },
+    {
+      "kind": "predecessor",
+      "from": "river-paper",
+      "to": "slate-paper",
+      "primary": "predecessor"
+    }
+  ],
+  "priority_claims": [
+    {
+      "stance": "claims_priority",
+      "subject": "slate-paper",
+      "primary": "priority-assertion"
+    },
+    {
+      "stance": "disputes_priority",
+      "subject": "slate-paper",
+      "primary": "priority-dispute"
+    },
+    {
+      "stance": "claims_priority",
+      "subject": "pocket-paper",
+      "primary": "priority-assertion"
+    }
+  ]
+}

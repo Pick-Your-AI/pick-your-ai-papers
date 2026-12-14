@@ -1,0 +1,194 @@
+{
+  "mode": "fictional",
+  "observations": {
+    "dock-issue1": {
+      "source": "West Dock lending accession books",
+      "locator": "August 1930 register, publication event for Pocket Slate v1",
+      "origin_group": "west-dock-library",
+      "assertion": {
+        "work": "Pocket Slate",
+        "target": "Pocket Slate v1 / Harbor Essays issue 1",
+        "kind": "publication",
+        "actor": "Harbor Essays Press",
+        "date": "1930-08"
+      }
+    },
+    "regional-slate": {
+      "source": "Lintel Historical Bibliography",
+      "locator": "Folded Slate v1, independent issue-year entry",
+      "origin_group": "lintel-archive",
+      "assertion": {
+        "work": "Folded Slate",
+        "target": "Folded Slate v1 / Harbor Essays issue 4",
+        "kind": "publication",
+        "actor": "Harbor Essays Press",
+        "date": "1931"
+      }
+    },
+    "regional-river": {
+      "source": "Merewick Comparative Catalog",
+      "locator": "original publication month for Lintel Notes v2",
+      "origin_group": "merewick-catalog",
+      "assertion": {
+        "work": "River Tables",
+        "target": "River Tables v1 / Lintel Notes volume 2",
+        "kind": "publication",
+        "actor": "Lintel Notes Press",
+        "date": "1931-06"
+      }
+    },
+    "supply-release": {
+      "source": "North Wharves supply register",
+      "locator": "trade availability log for the Folded Slate plates kit r1",
+      "origin_group": "north-wharves",
+      "assertion": {
+        "work": "Folded Slate",
+        "target": "Folded Slate plates kit r1",
+        "kind": "release",
+        "actor": "Merewick Drafting Guild",
+        "date": "1932-04-01"
+      }
+    },
+    "survey-adoption": {
+      "source": "Valley field auditor log",
+      "locator": "Basin Cooperative operation period for plates kit r1",
+      "origin_group": "valley-auditors",
+      "assertion": {
+        "work": "Folded Slate",
+        "target": "Folded Slate plates kit r1",
+        "kind": "adoption",
+        "actor": "Basin Survey Cooperative",
+        "date": [
+          "1935-02-05",
+          "1935-04-20"
+        ]
+      }
+    },
+    "regional-recognition": {
+      "source": "Coast Library event files",
+      "locator": "November 1946 report, acknowledgements at the Society retrospective",
+      "origin_group": "coast-library",
+      "assertion": {
+        "work": "Folded Slate",
+        "target": "Folded Slate v1 / Harbor Essays issue 4",
+        "kind": "retrospective_recognition",
+        "actor": "Merewick Archive Society",
+        "date": "1946-11"
+      }
+    },
+    "gorge-mirror": {
+      "source": "Kestfell Circular facsimile collection",
+      "locator": "facsimile of printer ledger for circular 8",
+      "origin_group": "kestfell-press",
+      "assertion": {
+        "work": "Gorge Rules",
+        "target": "Gorge Rules v1 / Kestfell Circular 8",
+        "kind": "publication",
+        "actor": "Kestfell Circular Press",
+        "date": "1930-01"
+      }
+    },
+    "grove-a-corroboration": {
+      "source": "Basin Trade Index",
+      "locator": "September availability record for Grove Tables kit r2",
+      "origin_group": "basin-trade",
+      "assertion": {
+        "work": "Grove Tables",
+        "target": "Grove Tables kit r2",
+        "kind": "release",
+        "actor": "Lintel Tables Studio",
+        "date": "1934-09"
+      }
+    },
+    "grove-b-corroboration": {
+      "source": "Upland Instrument Exchange index",
+      "locator": "January availability record for Grove Tables kit r2",
+      "origin_group": "upland-exchange",
+      "assertion": {
+        "work": "Grove Tables",
+        "target": "Grove Tables kit r2",
+        "kind": "release",
+        "actor": "Lintel Tables Studio",
+        "date": "1935-01"
+      }
+    },
+    "ridge-border": {
+      "source": "Lintel Winter Exchange log",
+      "locator": "annual transition schedule for Ridge Sheets v1 publication",
+      "origin_group": "lintel-exchange",
+      "assertion": {
+        "work": "Ridge Sheets",
+        "target": "Ridge Sheets v1 / winter Kestfell Circular",
+        "kind": "publication",
+        "actor": "Kestfell Circular Press",
+        "date": [
+          "1929-12-29",
+          "1930-01-06"
+        ]
+      }
+    },
+    "late-corroboration": {
+      "source": "Headland Survey Office review",
+      "locator": "February 1950 operating log for plates kit r1",
+      "origin_group": "headland-survey",
+      "assertion": {
+        "work": "Headland Plates",
+        "target": "Headland Plates kit r1",
+        "kind": "adoption",
+        "actor": "Sable Headlands Works",
+        "date": "1950-02"
+      }
+    },
+    "slate-other-revision": {
+      "source": "Lintel Historical Bibliography",
+      "locator": "Folded Slate expanded v2, issue-year entry",
+      "origin_group": "lintel-archive",
+      "assertion": {
+        "work": "Folded Slate",
+        "target": "Folded Slate v2 / Harbor Essays issue 4",
+        "kind": "publication",
+        "actor": "Harbor Essays Press",
+        "date": "1931"
+      }
+    },
+    "slate-other-event": {
+      "source": "Coast Library event files",
+      "locator": "Folded Slate retrospective, year entry",
+      "origin_group": "coast-library",
+      "assertion": {
+        "work": "Folded Slate",
+        "target": "Folded Slate v1 / Harbor Essays issue 4",
+        "kind": "retrospective_recognition",
+        "actor": "Harbor Essays Press",
+        "date": "1931"
+      }
+    },
+    "slate-other-date": {
+      "source": "North Wharves draft index",
+      "locator": "conflicting year-month entry for Folded Slate v1",
+      "origin_group": "north-wharves",
+      "assertion": {
+        "work": "Folded Slate",
+        "target": "Folded Slate v1 / Harbor Essays issue 4",
+        "kind": "publication",
+        "actor": "Harbor Essays Press",
+        "date": "1931-06"
+      }
+    },
+    "adoption-other-actor": {
+      "source": "Valley field auditor log",
+      "locator": "North Ferry Cooperative operation period for plates kit r1",
+      "origin_group": "valley-auditors",
+      "assertion": {
+        "work": "Folded Slate",
+        "target": "Folded Slate plates kit r1",
+        "kind": "adoption",
+        "actor": "North Ferry Cooperative",
+        "date": [
+          "1935-02-05",
+          "1935-04-20"
+        ]
+      }
+    }
+  }
+}
