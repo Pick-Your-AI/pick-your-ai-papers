@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pick-your.ai/schemas/claim-attribution-fixture.schema.json",
+  "title": "Fictional exact-version attribution observation ledger",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "fictional",
+    "work_id",
+    "revision_id",
+    "manifestation_id",
+    "claim_id",
+    "observations",
+    "conflict_status",
+    "qualification"
+  ],
+  "properties": {
+    "fictional": {
+      "const": true
+    },
+    "work_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "manifestation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "revision_id",
+          "locator",
+          "statement",
+          "conditions",
+          "disposition",
+          "page",
+          "sha256"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "conditions": {
+            "type": "string",
+            "minLength": 1
+          },
+          "disposition": {
+            "enum": [
+              "reported",
+              "ambiguous",
+              "inaccessible",
+              "disputed"
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "conflict_status": {
+      "enum": [
+        "unresolved",
+        "none_observed"
+      ]
+    },
+    "qualification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "citation_identity",
+        "claim_support",
+        "reproduction"
+      ],
+      "properties": {
+        "citation_identity": {
+          "enum": [
+            "unresolved",
+            "inspected"
+          ]
+        },
+        "claim_support": {
+          "const": "unresolved"
+        },
+        "reproduction": {
+          "const": "unresolved"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "fixture_only": true,
+  "work_id": "synthetic:timed-batching",
+  "revisions": {
+    "v1": {
+      "file": "paper-v1.json",
+      "sha256": "b309663c4d4842da00dbab24914a2deb5d2bb27d1aa292f8fd257a5e1cb95b19"
+    },
+    "v2": {
+      "file": "paper-v2.json",
+      "sha256": "79bbfe0bb0634651174ecd9c3afe933c976f1099687849555ebd9a66ffd3d61f"
+    }
+  }
+}
