@@ -4,10 +4,11 @@
   "sources": [
     {"id": "fiction:paper:1:v1", "work": "fiction:work:1", "date": "2020-01-01", "authors": ["fiction:author:b", "fiction:author:a", "fiction:author:c"]},
     {"id": "fiction:paper:1:v2", "work": "fiction:work:1", "date": "2021-01-01", "authors": ["fiction:author:b", "fiction:author:a", "fiction:author:c"]},
-    {"id": "fiction:paper:2:v1", "work": "fiction:work:2", "date": "2022-01-01", "authors": ["fiction:author:a", null, "fiction:author:d"]}
+    {"id": "fiction:paper:2:v1", "work": "fiction:work:2", "date": "2022-01-01", "authors": ["fiction:author:a", null, "fiction:author:d"]},
+    {"id": "fiction:paper:3:v1", "work": "fiction:work:3", "date": "2022-01-01", "authors": ["fiction:author:e"]}
   ],
   "affiliations": [
     {"author": "fiction:author:a", "organization": "fiction:org:shared", "source": "fiction:paper:1:v1"},
-    {"author": "fiction:author:e", "organization": "fiction:org:shared", "source": "fiction:paper:1:v1"}
+    {"author": "fiction:author:e", "organization": "fiction:org:shared", "source": "fiction:paper:3:v1"}
   ]
 }
