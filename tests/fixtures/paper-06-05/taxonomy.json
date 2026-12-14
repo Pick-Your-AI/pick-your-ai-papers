@@ -1,0 +1,11 @@
+{
+  "fictional": true,
+  "cases": [
+    {"label":"reasoning", "protocol":"candidate ranking", "category":"search", "architecture":"arch:fixture-a", "prompt":"prompt:a", "corpus":null, "tool":null, "environment":"env:a", "origin":"author", "revision":"revision:1", "locator":"section:1"},
+    {"label":"reasoning", "protocol":"goal sequencing", "category":"planning", "architecture":"arch:fixture-a", "prompt":"prompt:b", "corpus":null, "tool":"tool:a", "environment":"env:b", "origin":"independent", "revision":"revision:2", "locator":"section:2"},
+    {"label":"lookup", "protocol":"retrieve then decode", "category":"retrieval", "architecture":"arch:fixture-a", "prompt":"prompt:c", "corpus":"corpus:v1", "tool":"tool:index", "environment":"env:a", "origin":"author", "revision":"revision:1", "locator":"section:3"},
+    {"label":"sample", "protocol":"token selection", "category":"decoding", "architecture":"arch:fixture-a", "prompt":"prompt:d", "corpus":null, "tool":null, "environment":"env:a", "origin":"author", "revision":"revision:1", "locator":"section:4"},
+    {"label":"call", "protocol":"external function", "category":"tool use", "architecture":"arch:fixture-a", "prompt":"prompt:e", "corpus":null, "tool":"tool:b", "environment":"env:a", "origin":"author", "revision":"revision:1", "locator":"section:5"},
+    {"label":"recall", "protocol":"stored state", "category":"memory", "architecture":"arch:fixture-a", "prompt":"prompt:f", "corpus":null, "tool":null, "environment":"env:a", "origin":"author", "revision":"revision:1", "locator":"section:6"}
+  ]
+}

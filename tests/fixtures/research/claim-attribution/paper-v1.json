@@ -1,0 +1,69 @@
+{
+  "fixture_only": true,
+  "work_id": "synthetic:timed-batching",
+  "revision_id": "v1",
+  "title": "Timed batching in a fictional queue simulator",
+  "pages": [
+    {
+      "Summary / conclusion": {
+        "alpha-conclusion": {
+          "statement": {
+            "kind": "headline_conclusion",
+            "attribution": "fictional_authors",
+            "method": "timed batching",
+            "comparator": "FIFO dispatch",
+            "conditions": {"environment": "a toy queue simulator", "trace": "Alpha", "workers": 1, "runs": 20},
+            "outcome": {"metric": "median wait", "direction": "lower"}
+          },
+          "limitations": ["fictional_simulation", "no_independent_measurement"]
+        }
+      },
+      "Discussion / future work": {
+        "alpha-two-worker-hypothesis": {
+          "statement": {
+            "kind": "hypothesis",
+            "attribution": "fictional_authors",
+            "method": "timed batching",
+            "comparator": "FIFO dispatch",
+            "conditions": {"environment": "a toy queue simulator", "trace": "Alpha", "workers": 2, "runs": null},
+            "outcome": {"metric": "median wait", "direction": "lower"}
+          },
+          "limitations": ["fictional_simulation", "no_independent_measurement", "untested"]
+        }
+      }
+    },
+    {
+      "Table 1 / row 1": {
+        "alpha-wait": {
+          "statement": {
+            "kind": "measured_observation",
+            "attribution": "fictional_authors",
+            "method": "timed batching",
+            "comparator": "FIFO dispatch",
+            "conditions": {"environment": "a toy queue simulator", "trace": "Alpha", "workers": 1, "runs": 20},
+            "outcome": {"metric": "median wait", "method_value": 12, "comparator_value": 15, "unit": "ticks"}
+          },
+          "limitations": ["fictional_simulation", "no_independent_measurement"]
+        }
+      }
+    },
+    {
+      "Appendix A / comparison notes": {
+        "unspecified-trace": {
+          "review_reason": "conditions_ambiguous",
+          "note": "The comparison omits the trace identifier."
+        },
+        "conflicting-wait": {
+          "review_reason": "claim_disputed",
+          "note": "The separate Gamma trace comparison has two unreconciled readings for the same wait metric."
+        }
+      },
+      "Appendix B / locator use": {
+        "restricted-location": {
+          "review_reason": "locator_permission_unresolved",
+          "note": "This synthetic marker represents a locator withheld pending a use decision."
+        }
+      }
+    }
+  ]
+}
