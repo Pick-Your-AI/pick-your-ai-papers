@@ -1,0 +1,18 @@
+{
+  "fictional": true,
+  "entities": [
+    {"id":"algorithm:a", "kind":"algorithm"},
+    {"id":"algorithm:b", "kind":"algorithm"},
+    {"id":"algorithm:a2", "kind":"algorithm", "parent":"algorithm:a", "parent_evidence":"source:revision-2#variant"},
+    {"id":"architecture:a", "kind":"architecture"},
+    {"id":"recipe:a", "kind":"training_recipe"},
+    {"id":"implementation:fork", "kind":"implementation"},
+    {"id":"artifact:release", "kind":"artifact"}
+  ],
+  "names": [
+    {"name":"Moss Step", "target":"algorithm:a", "evidence":"source:revision-1#definition"},
+    {"name":"Moss Walk", "target":"algorithm:a", "evidence":"source:revision-2#rename"},
+    {"name":"Shared Name", "target":"algorithm:a", "evidence":"source:revision-1#alias"},
+    {"name":"Shared Name", "target":"algorithm:b", "evidence":"source:revision-3#definition"}
+  ]
+}
