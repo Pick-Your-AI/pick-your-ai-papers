@@ -1,0 +1,29 @@
+{
+  "work_package": "PAPER-02.02",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/13",
+  "observed_utc": "2026-12-14T00:37:15.843177+00:00",
+  "state": "draft_pending_independent_review",
+  "dependency": {
+    "pr": "https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/198",
+    "head": "e1123b203e11e03d836092480ce85557fa9da6e0",
+    "status": "proposed; acceptance pending"
+  },
+  "deliverable": {
+    "path": "research/discovery/crossref-doi.md",
+    "sha256": "36153133b3159a38cb174d7c17a1312a8cdf54a09ca9e9b8d47a3916308c7a26"
+  },
+  "fixture": {
+    "path": "tests/fixtures/crossref/crossref_fixture.py",
+    "sha256": "5b67c618f19774a4e8d819d597c15e234a9d3a24570f32abe1168e7100f738c7",
+    "origin": "five hand-authored fictional controls from the prior offline receipt",
+    "provider_records_observed": 0
+  },
+  "reviewer": null,
+  "reviewed_commit": null,
+  "remaining": [
+    "Actual exact DOI/publisher reconciliation",
+    "Source rights and intended-use decisions",
+    "Taxonomy and receiving acceptance",
+    "Independent review at exact revision"
+  ]
+}
