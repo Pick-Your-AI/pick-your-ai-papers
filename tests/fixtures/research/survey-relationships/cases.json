@@ -1,15 +1,95 @@
 {
   "fictional": true,
-  "methods": [{"id": "fictional:algorithm-beacon", "kind": "algorithm"}],
+  "methods": [
+    {
+      "id": "fictional:algorithm-beacon",
+      "kind": "algorithm"
+    }
+  ],
   "studies": [
-    {"id": "fictional:study-a", "revision": "v1", "experiment": "fictional:run-a", "method": "fictional:algorithm-beacon", "locator": "section 3", "result": "fictional:result-a"},
-    {"id": "fictional:study-a", "revision": "v2", "experiment": "fictional:run-a", "method": "fictional:algorithm-beacon", "locator": "section 4", "result": "fictional:result-a-revised"},
-    {"id": "fictional:study-b", "revision": "v1", "experiment": "fictional:run-b", "method": "fictional:algorithm-beacon", "locator": "section 2", "result": "fictional:result-b"}
+    {
+      "id": "fictional:study-a",
+      "revision": "v1",
+      "experiment": "fictional:run-a",
+      "method": "fictional:algorithm-beacon",
+      "locator": "section 3",
+      "result": "fictional:result-a",
+      "author": "fictional:Ash researchers"
+    },
+    {
+      "id": "fictional:study-a",
+      "revision": "v2",
+      "experiment": "fictional:run-a",
+      "method": "fictional:algorithm-beacon",
+      "locator": "section 4",
+      "result": "fictional:result-a-revised",
+      "author": "fictional:Ash researchers"
+    },
+    {
+      "id": "fictional:study-b",
+      "revision": "v1",
+      "experiment": "fictional:run-b",
+      "method": "fictional:algorithm-beacon",
+      "locator": "section 2",
+      "result": "fictional:result-b",
+      "author": "fictional:Elm researchers"
+    }
   ],
   "reviews": [
-    {"id": "fictional:survey", "type": "narrative survey", "author": "fictional:Aster editors", "revision": "v1", "locator": "section 5", "cutoff": "2024-06-30", "scope": "fictional Beacon studies through cutoff", "conclusion": "fictional:survey-interpretation", "citation_count": 100, "included": ["fictional:study-a@v1", "fictional:study-a@v2", "fictional:study-b@v1"], "limitation": "Narrative selection; no systematic search claimed."},
-    {"id": "fictional:review", "type": "systematic review", "author": "fictional:Birch reviewers", "revision": "v1", "locator": "table 1", "cutoff": "2024-03-31", "scope": "fictional Beacon studies through cutoff", "conclusion": "fictional:review-interpretation", "citation_count": 2, "included": ["fictional:study-a@v1"], "limitation": "Overlap with survey; no independent experiment added."},
-    {"id": "fictional:meta", "type": "meta-analysis", "author": "fictional:Cedar analysts", "revision": "v1", "locator": "table 2", "cutoff": "2024-01-31", "scope": "fictional Beacon studies through cutoff", "conclusion": "fictional:meta-interpretation", "citation_count": 1, "included": ["fictional:study-a@v1"], "limitation": "Illustrative classification only; no pooled effect is calculated."}
+    {
+      "id": "fictional:survey",
+      "type": "narrative survey",
+      "author": "fictional:Aster editors",
+      "revision": "v1",
+      "locator": "section 5",
+      "cutoff": "2024-06-30",
+      "scope": "fictional Beacon studies through cutoff",
+      "conclusion": "fictional:survey-interpretation",
+      "citation_count": 100,
+      "included": [
+        "fictional:study-a@v1",
+        "fictional:study-a@v2",
+        "fictional:study-b@v1"
+      ],
+      "limitation": "Narrative selection; no systematic search claimed."
+    },
+    {
+      "id": "fictional:review",
+      "type": "systematic review",
+      "author": "fictional:Birch reviewers",
+      "revision": "v1",
+      "locator": "table 1",
+      "cutoff": "2024-03-31",
+      "scope": "fictional Beacon studies through cutoff",
+      "conclusion": "fictional:review-interpretation",
+      "citation_count": 2,
+      "included": [
+        "fictional:study-a@v1"
+      ],
+      "limitation": "Overlap with survey; no independent experiment added."
+    },
+    {
+      "id": "fictional:meta",
+      "type": "meta-analysis",
+      "author": "fictional:Cedar analysts",
+      "revision": "v1",
+      "locator": "table 2",
+      "cutoff": "2024-01-31",
+      "scope": "fictional Beacon studies through cutoff",
+      "conclusion": "fictional:meta-interpretation",
+      "citation_count": 1,
+      "included": [
+        "fictional:study-a@v1"
+      ],
+      "limitation": "Illustrative classification only; no pooled effect is calculated."
+    }
   ],
-  "historical_taxonomy": {"label": "fictional:old-beacon", "candidates": ["fictional:algorithm-beacon", "fictional:algorithm-corner"], "resolved": null}
+  "historical_taxonomy": {
+    "label": "fictional:old-beacon",
+    "candidates": [
+      "fictional:algorithm-beacon",
+      "fictional:algorithm-corner"
+    ],
+    "resolved": null
+  }
 }

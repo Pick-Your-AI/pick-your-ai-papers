@@ -15,6 +15,7 @@ class SurveyRelationships(unittest.TestCase):
         self.assertEqual(len(studies), len(data['studies']))
         for study in studies.values():
             self.assertEqual(methods[study['method']], 'algorithm')
+            self.assertTrue(study['author'].startswith('fictional:'))
             self.assertTrue(study['locator'] and study['result'])
         reviews = {r['type']: r for r in data['reviews']}
         self.assertEqual(set(reviews), {'narrative survey', 'systematic review', 'meta-analysis'})
