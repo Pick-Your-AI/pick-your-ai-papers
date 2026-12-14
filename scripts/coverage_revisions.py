@@ -29,6 +29,8 @@ def compare(before, after):
         'revisions': [{'version': scope['version'], 'sha256': scope_sha256(scope),
                        'observed': report['coverage']['observed'],
                        'denominator': report['coverage']['denominator'],
+                       'known_unobserved': report['coverage']['known_unobserved'],
+                       'counts': report['counts'],
                        'global_denominator': None,
                        'source_coverage': report['source_coverage'],
                        'sources': report['sources'],

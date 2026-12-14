@@ -3,6 +3,8 @@ import copy
 import json
 from pathlib import Path
 import sys
+import subprocess
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,6 +92,30 @@ class RevisionTests(unittest.TestCase):
         self.assertIn('missing_source_captures', missing['claims']['bounded-complete']['reasons'])
         self.assertIn('unresolved_observations', unresolved['claims']['bounded-complete']['reasons'])
         self.assertNotIn('unavailable_sources', empty['claims']['bounded-complete']['reasons'])
+
+    def test_equal_observation_counts_preserve_unobserved_membership(self):
+        a = load('v2.json'); b = copy.deepcopy(a)
+        a['fixture']['captures']['capture']['records'] = [a['fixture']['captures']['capture']['records'][0]]
+        b['fixture']['captures']['capture']['records'] = [b['fixture']['captures']['capture']['records'][1]]
+        revisions = compare(a, b)['revisions']
+        self.assertEqual([r['observed'] for r in revisions], [1, 1])
+        self.assertEqual([r['known_unobserved'] for r in revisions], [['fixture:b'], ['fixture:a']])
+        self.assertEqual(revisions[0]['counts']['raw_discoveries'], 1)
+
+    def test_cli_outputs_json_and_rejects_invalid_revision(self):
+        command = [sys.executable, str(ROOT / 'scripts/coverage_revisions.py')]
+        result = subprocess.run(command + [str(FIXTURES / 'v1.json'), str(FIXTURES / 'v2.json')],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(json.loads(result.stdout)['synthetic'])
+        with tempfile.TemporaryDirectory() as directory:
+            invalid = Path(directory) / 'invalid.json'
+            invalid.write_text('{}', encoding='utf-8')
+            result = subprocess.run(command + [str(FIXTURES / 'v1.json'), str(invalid)],
+                                    capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('invalid revision:', result.stderr)
+        self.assertEqual(result.stdout, '')
 
     def test_unchanged_scope_requires_same_version(self):
         a = load('v1.json'); b = copy.deepcopy(a)
