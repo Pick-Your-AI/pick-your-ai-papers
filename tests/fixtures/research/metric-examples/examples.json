@@ -1,0 +1,17 @@
+{
+  "fictional": true,
+  "source": "synthetic examples; not observations from a paper",
+  "levels": {"baseline_percent": "80", "candidate_percent": "82", "baseline_proportion": "0.80"},
+  "groups": [{"correct": 9, "total": 10}, {"correct": 45, "total": 90}],
+  "custom_metrics": [
+    {"name": "utility", "definition": "fraction of fully correct answers", "unit": "proportion", "value": "0.8"},
+    {"name": "utility", "definition": "fraction of points including partial credit", "unit": "proportion", "value": "0.8"}
+  ],
+  "intervals": [
+    {"kind": "confidence", "target": "mean accuracy", "level_percent": 95, "lower": "0.75", "upper": "0.85", "unit": "proportion", "method": "fictional method A"},
+    {"kind": "prediction", "target": "individual accuracy", "level_percent": 95, "lower": "0.75", "upper": "0.85", "unit": "proportion", "method": "fictional method B"}
+  ],
+  "uncertainty": {"statistical": {"seeds": [0, 7], "sample_size_runs": 2, "variance": null}, "measurement": null, "model": null},
+  "zero_observation": {"value": "0", "variance": "0"},
+  "unknown_observation": {"value": null, "variance": null}
+}
