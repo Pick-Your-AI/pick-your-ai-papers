@@ -70,6 +70,14 @@ def read_observations(directory, filename, pins):
     observations = read_fixture(directory, filename, digest)["observations"]
     if not isinstance(observations, dict):
         raise ValueError(f"{filename} needs observations keyed by anchor ID")
+    for reference, row in observations.items():
+        if not text_value(reference) or not isinstance(row, dict) or not isinstance(row.get("assertion"), dict):
+            raise ValueError(f"{filename}: invalid observation")
+        for field in ("source", "locator", "origin_group"):
+            if not text_value(row.get(field)):
+                raise ValueError(f"{reference} has no {field}")
+        if not ORIGIN_ID.fullmatch(row["origin_group"]):
+            raise ValueError(f"{reference} needs a canonical origin group ID")
     return observations
 
 
@@ -122,6 +130,11 @@ def place_milestone(reports, scope_window):
     if not dated:
         return "undated", None
 
+    scope_start, scope_end = scope_window
+    bounds = [date_limits(report["date"]) for report in dated]
+    if all(end < scope_start for _, end in bounds) or all(start > scope_end for start, _ in bounds):
+        return "outside_scope", None
+
     # Even a single-source conflict with a checked date needs editorial resolution.
     distinct = {json.dumps(report["date"]): report["date"] for report in dated}
     if len(distinct) > 1:
@@ -167,11 +180,13 @@ def inspect_milestone(milestone, scope_window, primary, corroboration):
 
 
 def summarize_chronology(milestones, kind):
-    comparable = {
-        row["id"]: date_limits(row["indexed_date"])
-        for row in milestones
-        if row["kind"] == kind and row["placement"] == "independently_anchored"
-    }
+    # Select the lexically first alias as the stable representative of an event.
+    representatives = {}
+    for row in sorted(milestones, key=lambda item: item["id"]):
+        if row["kind"] == kind and row["placement"] == "independently_anchored":
+            identity = tuple(row[field] for field in EVENT_FIELDS)
+            representatives.setdefault(identity, row)
+    comparable = {row["id"]: date_limits(row["indexed_date"]) for row in representatives.values()}
     # Any event starting after the earliest upper bound has a definite predecessor.
     first_possible_end = min((end for _, end in comparable.values()), default=date.max)
     earliest = sorted(
@@ -215,7 +230,7 @@ def review_omissions(milestones, perspectives):
 def inspect_relation(relation, milestones, primary):
     kind = relation["kind"]
     source, destination = relation["from"], relation["to"]
-    if kind not in RELATION_KINDS or source == destination:
+    if kind not in RELATION_KINDS or exact_endpoint(milestones[source]) == exact_endpoint(milestones[destination]):
         raise ValueError("relation requires a known kind and distinct endpoint IDs")
     assertion = {
         "relation": kind,
@@ -252,8 +267,11 @@ def summarize_priority(claims, question, milestones, primary):
             unresolved.append(record)
         else:
             attributed.append({**record, "source": observed})
+    claim_targets = {tuple(milestones[row["subject"]][field] for field in EVENT_FIELDS)
+                     for row in attributed if row["stance"] == "claims_priority"}
+    disputed = any(row["stance"] == "disputes_priority" for row in attributed) or len(claim_targets) > 1
     return {
-        "disposition": "disputed" if any(row["stance"] == "disputes_priority" for row in attributed) else "unknown",
+        "disposition": "disputed" if disputed else "unknown",
         "attributed_claims": attributed,
         "unresolved_claims": unresolved,
         "first_invention": None,
@@ -275,12 +293,20 @@ def evaluate(directory):
         if not all(text_value(cell[key]) for key in ("region", "tradition")):
             raise ValueError("each perspective needs a named region and tradition")
     scope_window = date_limits(scope["window"])
+    for field in ("milestones", "relations", "priority_claims"):
+        if not isinstance(timeline[field], list):
+            raise ValueError(f"{field} must be a list")
     milestones = {}
+    identities = set()
     for candidate in timeline["milestones"]:
         milestone = inspect_milestone(candidate, scope_window, primary, corroboration)
         key = milestone["id"]
         if not text_value(key) or key in milestones or milestone["perspective"] not in perspectives:
             raise ValueError(f"{key}: missing or duplicate milestone ID or undeclared perspective")
+        identity = tuple(milestone[field] for field in EVENT_FIELDS)
+        if identity in identities:
+            raise ValueError(f"{key}: duplicate event identity; combine reports in one milestone")
+        identities.add(identity)
         milestones[key] = milestone
     rows = list(milestones.values())
     coverage = review_omissions(rows, perspectives)

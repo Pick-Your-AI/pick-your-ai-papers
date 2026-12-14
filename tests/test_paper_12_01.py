@@ -223,6 +223,53 @@ class TimelineTests(unittest.TestCase):
         self.assertEqual(priority["disposition"], "unknown")
         self.assertIsNone(priority["first_invention"])
 
+    def test_competing_attributed_claims_are_disputed(self):
+        primary_path = self.fixture / "primary.json"
+        primary = json.loads(primary_path.read_text())
+        claim = dict(self.timeline["priority_claims"][0])
+        claim["subject"] = "pocket-paper"
+        claim["primary"] = "competing-claim"
+        assertion = dict(primary["observations"][self.timeline["priority_claims"][0]["primary"]]["assertion"])
+        assertion["target"] = {key: self.candidate("pocket-paper")[key] for key in ("work", "target", "kind", "actor")}
+        primary["observations"]["competing-claim"] = {"source": "Fictional survey", "locator": "page 1", "origin_group": "other-survey", "assertion": assertion}
+        written = json.dumps(primary).encode()
+        primary_path.write_bytes(written)
+        self.timeline["evidence_sha256"]["primary.json"] = sha256(written).hexdigest()
+        self.timeline["priority_claims"] = [self.timeline["priority_claims"][0], claim]
+        self.assertEqual(self.result()["priority"]["disposition"], "disputed")
+        claim["subject"] = self.timeline["priority_claims"][0]["subject"]
+        claim["primary"] = self.timeline["priority_claims"][0]["primary"]
+        self.assertEqual(self.result()["priority"]["disposition"], "unknown")
+
+    def test_duplicate_event_identity_is_rejected_across_perspectives(self):
+        original = self.candidate("pocket-paper")
+        self.timeline["milestones"].append({**original, "id": "alias", "perspective": "headland-diagrammatic"})
+        with self.assertRaisesRegex(ValueError, "duplicate event identity"):
+            self.result()
+
+    def test_top_level_collections_must_be_lists(self):
+        for field in ("milestones", "relations", "priority_claims"):
+            original = self.timeline[field]
+            self.timeline[field] = {}
+            with self.assertRaisesRegex(ValueError, "must be a list"):
+                self.result()
+            self.timeline[field] = original
+
+    def test_unreferenced_invalid_observation_is_rejected(self):
+        path = self.fixture / "primary.json"
+        primary = json.loads(path.read_text())
+        primary["observations"]["unused"] = None
+        raw = json.dumps(primary).encode()
+        path.write_bytes(raw)
+        self.timeline["evidence_sha256"]["primary.json"] = sha256(raw).hexdigest()
+        with self.assertRaisesRegex(ValueError, "invalid observation"):
+            self.result()
+
+    def test_wholly_outside_conflicting_reports_are_excluded(self):
+        from scripts.check_fictional_timeline import place_milestone, date_limits
+        reports = [{"date": d, "source": {}, "verification": "independent_match"} for d in ("1950-02", "1950-04")]
+        self.assertEqual(place_milestone(reports, date_limits(["1930-01-01", "1949-12-31"])), ("outside_scope", None))
+
     def test_changed_anchor_bytes_cause_cli_failure(self):
         path = self.fixture / "corroboration.json"
         path.write_bytes(path.read_bytes() + b" ")
