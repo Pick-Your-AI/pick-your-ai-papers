@@ -1,6 +1,6 @@
 # Fictional source capability and coverage fixture
 
-Draft for [PAPER-02.07](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/18), stacked on the unaccepted [subject-label proposal](../scope/domain-task-taxonomy.md) in PR #202 at `6d6fc470631b1d42aa2c457ffa6665ac5b99d967`. This is an invented exercise, not a survey, source recommendation, coverage finding, rights decision, or permission to acquire data. Neither the sources, places, records nor languages below identify real collections or regions. Retarget and reconcile this draft when the prerequisite is accepted.
+Draft for [PAPER-02.07](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/18), stacked on the unaccepted [subject-label proposal](../scope/domain-task-taxonomy.md) in PR #202 at `02f6bf133acd7790ce8a601de28a18cc0564df36`. This is an invented exercise, not a survey, source recommendation, coverage finding, rights decision, or permission to acquire data. Neither the sources, places, records nor languages below identify real collections or regions. Retarget and reconcile this draft when the prerequisite is accepted.
 
 ## Capability comparison exercise
 

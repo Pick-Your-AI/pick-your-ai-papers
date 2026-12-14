@@ -5,12 +5,12 @@
   "state": "draft_pending_independent_review",
   "dependency": {
     "pr": "https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/202",
-    "head": "6d6fc470631b1d42aa2c457ffa6665ac5b99d967",
+    "head": "02f6bf133acd7790ce8a601de28a18cc0564df36",
     "status": "proposed; acceptance pending"
   },
   "deliverable": {
     "path": "research/discovery/domain-regional-sources.md",
-    "sha256": "3ba681ad44e92cf420b5dcf2f71b412c2b8adadc72de6bf9a5588e768b6e7ad5"
+    "sha256": "bad5bd4bc5372841abe20e50b4a13889a86b0056631728e87ca66a6f99f63440"
   },
   "reviewer": null,
   "reviewed_commit": null,
