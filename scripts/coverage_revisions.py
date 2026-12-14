@@ -10,7 +10,7 @@ def compare(before, after):
     reports = [reconcile(item['scope'], item['fixture'], item['case']) for item in (before, after)]
     scopes = [item['scope'] for item in (before, after)]
     contents = [{k: v for k, v in scope.items() if k != 'version'} for scope in scopes]
-    changed = contents[0] != contents[1]
+    changed = scope_sha256(contents[0]) != scope_sha256(contents[1])
     require(not changed or scopes[0]['version'] != scopes[1]['version'],
             'changed scope requires a new version')
     require(changed or scopes[0]['version'] == scopes[1]['version'],
@@ -19,13 +19,21 @@ def compare(before, after):
     return {
         'synthetic': True,
         'scope_changed': changed,
-        'denominator_changed': rosters[0] != rosters[1],
+        'candidate_membership_changed': rosters[0] != rosters[1],
+        'denominator_changed': any(
+            scope_sha256(scopes[0][key]) != scope_sha256(scopes[1][key])
+            for key in ('boundary', 'expected_sources', 'candidate_roster')
+        ),
         'added_candidate_ids': sorted(rosters[1] - rosters[0]),
         'removed_candidate_ids': sorted(rosters[0] - rosters[1]),
         'revisions': [{'version': scope['version'], 'sha256': scope_sha256(scope),
                        'observed': report['coverage']['observed'],
                        'denominator': report['coverage']['denominator'],
-                       'global_denominator': None}
+                       'global_denominator': None,
+                       'source_coverage': report['source_coverage'],
+                       'sources': report['sources'],
+                       'unresolved': report['unresolved'],
+                       'claims': report['claims']}
                       for scope, report in zip(scopes, reports)],
     }
 

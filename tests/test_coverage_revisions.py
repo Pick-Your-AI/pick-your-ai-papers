@@ -41,7 +41,10 @@ class RevisionTests(unittest.TestCase):
         b['fixture']['scope_version'] = 'fictional-v2'
         b['fixture']['scope_sha256'] = scope_sha256(b['scope'])
         b['fixture']['captures']['capture']['records'][0]['work_id'] = 'fixture:b'
-        self.assertTrue(compare(a, b)['denominator_changed'])
+        result = compare(a, b)
+        self.assertTrue(result['denominator_changed'])
+        self.assertEqual(result['added_candidate_ids'], ['fixture:b'])
+        self.assertEqual(result['removed_candidate_ids'], ['fixture:a'])
 
     def test_reject_stale_and_reused_versions(self):
         a, b = load('v1.json'), load('v2.json')
@@ -57,7 +60,43 @@ class RevisionTests(unittest.TestCase):
         b['scope']['version'] = 'fictional-v2'; b['scope']['boundary']['languages'].append('fr')
         b['fixture']['scope_version'] = 'fictional-v2'; b['fixture']['scope_sha256'] = scope_sha256(b['scope'])
         result = compare(a, b)
-        self.assertTrue(result['scope_changed']); self.assertFalse(result['denominator_changed'])
+        self.assertTrue(result['scope_changed']); self.assertTrue(result['denominator_changed']); self.assertFalse(result['candidate_membership_changed'])
+
+
+    def test_empty_outage_missing_and_unresolved_remain_distinct(self):
+        baseline = load('v1.json')
+        variants = []
+        for kind in ('empty', 'outage', 'missing', 'unresolved'):
+            item = copy.deepcopy(baseline)
+            capture = item['fixture']['captures']['capture']
+            if kind == 'empty':
+                capture['records'] = []
+            elif kind == 'outage':
+                capture.update(status='unavailable', records=None, reason='fictional outage')
+            elif kind == 'missing':
+                item['fixture']['cases']['batch'] = []
+            else:
+                capture['records'] = [{'observation_id': 'row-unknown', 'work_id': None,
+                                       'unresolved_reason': 'classification pending'}]
+            variants.append(compare(baseline, item)['revisions'][1])
+        empty, outage, missing, unresolved = variants
+        self.assertEqual([r['observed'] for r in variants], [0, 0, 0, 0])
+        self.assertEqual([(r['sources']['fixture:source']['status'],
+                           r['sources']['fixture:source']['observed_rows']) for r in variants],
+                         [('available', 0), ('unavailable', None), ('missing', None), ('available', 1)])
+        self.assertEqual(unresolved['unresolved'][0]['reason'], 'classification pending')
+        self.assertEqual(unresolved['unresolved'][0]['observation_id'], 'row-unknown')
+        self.assertIn('unavailable_sources', outage['claims']['bounded-complete']['reasons'])
+        self.assertIn('missing_source_captures', missing['claims']['bounded-complete']['reasons'])
+        self.assertIn('unresolved_observations', unresolved['claims']['bounded-complete']['reasons'])
+        self.assertNotIn('unavailable_sources', empty['claims']['bounded-complete']['reasons'])
+
+    def test_unchanged_scope_requires_same_version(self):
+        a = load('v1.json'); b = copy.deepcopy(a)
+        b['scope']['version'] = 'fictional-v2'
+        b['fixture']['scope_version'] = 'fictional-v2'
+        b['fixture']['scope_sha256'] = scope_sha256(b['scope'])
+        with self.assertRaisesRegex(ValueError, 'retain its version'): compare(a, b)
 
 
 if __name__ == '__main__': unittest.main()
