@@ -343,3 +343,27 @@ class ObservationLedgerTests(unittest.TestCase):
         self.assertEqual("unresolved", ledger["qualification"]["claim_support"])
         self.assertEqual(2, len({o["statement"] for o in ledger["observations"]}))
         self.assertTrue(all(o["revision_id"] == ledger["revision_id"] and o["disposition"] == "disputed" for o in ledger["observations"]))
+
+    def test_schema_and_exact_source_reference(self):
+        import importlib.util
+        from copy import deepcopy
+        root = Path(__file__).resolve().parents[1]
+        spec = importlib.util.spec_from_file_location("research_validator", root / "scripts/validate_research.py")
+        validator = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(validator)
+        schema = json.loads((root / "schemas/claim-attribution-fixture.schema.json").read_text())
+        ledger = json.loads((FIXTURES / "observations.json").read_text())
+        self.assertEqual([], validator.schema_keywords(schema))
+        self.assertEqual([], validator.schema_errors(ledger, schema, "ledger"))
+        bad = deepcopy(ledger)
+        bad["qualification"]["claim_support"] = "corroborated"
+        self.assertTrue(validator.schema_errors(bad, schema, "ledger"))
+        pins = json.loads((FIXTURES / "pinned-revisions.json").read_text())
+        for observation in ledger["observations"]:
+            pin = pins["revisions"][observation["revision_id"]]
+            raw = (FIXTURES / pin["file"]).read_bytes()
+            self.assertEqual(pin["sha256"], observation["sha256"])
+            self.assertEqual(pin["sha256"], sha256(raw).hexdigest())
+            source = json.loads(raw)
+            block = source["pages"][observation["page"] - 1][observation["locator"]][ledger["claim_id"]]
+            self.assertEqual("claim_disputed", block["review_reason"])
