@@ -1,0 +1,11 @@
+# Fictional metric interpretation examples
+
+These examples are synthetic and do not describe a paper or establish scientific acceptance. They are a partial proposal for [#66](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/66), stacked on the fictional study-context proposal in #226. The [fixture](../../tests/fixtures/research/metric-examples/examples.json) and [tests](../../tests/test_metric_examples.py) check the arithmetic and distinctions below.
+
+Record each reported metric's definition, unit, favorable direction, aggregation, task, dataset version, evaluation split and denominator, together with its source and exact revision. Preserve custom formulas and weighting. A shared name and unit do not make different definitions comparable: the two fictional utility definitions count different things and must remain labeled separately. Missing context prevents establishing comparability; a matching label is not evidence that studies can be pooled.
+
+The fixture converts 0.80 to 80%, and the change from 80% to 82% is 2 percentage points or 2.5% relative to the baseline. A relative change from zero is undefined. For groups with 9/10 and 45/90 correct, macro accuracy is 70% and micro accuracy is 54%; they use different weighting and must not be combined under an unlabeled number.
+
+Retain reported seeds, sample size and sampling unit, variance, interval kind, target, level, endpoints, units and method, and any test and contrast. A confidence interval for a mean and a prediction interval for an individual can have the same endpoints while expressing different quantities. Neither alone establishes a causal conclusion or significance. Keep statistical, measurement and model uncertainty distinct and record unreported fields as unknown. A reported zero is a value, including seed 0 and zero variance; it is not an unreported value. Do not invent variance, tests, intervals or precision. Retain source digits and flag precision whose support is absent or insufficient.
+
+The example tests establish only fixture arithmetic and preservation of distinctions. Real-study interpretation requires accepted study design, source-linked evidence, rights, and independent review; benchmark comparability remains with the research project's existing methodology. The prerequisite #64 and scientific acceptance for #66 remain open.
