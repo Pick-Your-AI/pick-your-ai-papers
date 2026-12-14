@@ -42,6 +42,7 @@ class RepresentationFixtureTests(unittest.TestCase):
         self.assertIsNone(unknown['value'])
         comparison = data['area_comparison'][observed['value']]
         self.assertEqual(comparison['observed_count'], sum(r['sampling_area']['value'] == observed['value'] for r in records))
+        self.assertIn('prespecified target', comparison['benchmark_basis'])
         self.assertLess(comparison['observed_count'], comparison['comparison_count'])
         self.assertEqual(comparison['classification'], 'underrepresented')
 

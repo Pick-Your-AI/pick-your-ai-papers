@@ -3,8 +3,35 @@
   "cohort": "tests/fixtures/paper-18.01/v2.json",
   "organizations": "tests/fixtures/paper-04-03/organizations.json",
   "records": [
-    {"work_id":"fixture:a", "language":"en", "affiliation_org":"org:host-a", "affiliation_country":"AA", "sampling_area":{"state":"observed", "value":"fiction:area-low"}, "source":"fixture:source"},
-    {"work_id":"fixture:b", "language":"en", "affiliation_org":"org:consortium", "affiliation_country":null, "sampling_area":{"state":"unknown", "value":null}, "source":"fixture:source"}
+    {
+      "work_id": "fixture:a",
+      "language": "en",
+      "affiliation_org": "org:host-a",
+      "affiliation_country": "AA",
+      "sampling_area": {
+        "state": "observed",
+        "value": "fiction:area-low"
+      },
+      "source": "fixture:source"
+    },
+    {
+      "work_id": "fixture:b",
+      "language": "en",
+      "affiliation_org": "org:consortium",
+      "affiliation_country": null,
+      "sampling_area": {
+        "state": "unknown",
+        "value": null
+      },
+      "source": "fixture:source"
+    }
   ],
-  "area_comparison": {"fiction:area-low":{"observed_count":1, "comparison_count":3, "classification":"underrepresented"}}
+  "area_comparison": {
+    "fiction:area-low": {
+      "observed_count": 1,
+      "classification": "underrepresented",
+      "comparison_count": 3,
+      "benchmark_basis": "Fictional prespecified target of 3 records for this area within the same two-record cohort; illustrative target only"
+    }
+  }
 }
