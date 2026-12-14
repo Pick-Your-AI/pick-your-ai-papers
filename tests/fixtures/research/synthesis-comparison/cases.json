@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "sources": [
+    {"id": "fictional:source-a", "claim": "fictional:claim-a", "context": "fictional:protocol-a", "endpoint": "exact-match", "result": 0.8, "limitation": "Only one fictional dataset was specified."},
+    {"id": "fictional:source-b", "claim": "fictional:claim-b", "context": "fictional:protocol-b", "endpoint": "partial-match", "result": 0.9, "limitation": "The fictional evaluation procedure was not specified."}
+  ],
+  "pooling": null,
+  "ranking": null,
+  "reason": "Different protocol cohorts and endpoints; no common estimand is established."
+}
