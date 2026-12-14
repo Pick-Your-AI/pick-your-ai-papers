@@ -1,0 +1,27 @@
+{
+  "work_package": "PAPER-06.01",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/47",
+  "observed_utc": "2026-12-14T01:15:47.709315+00:00",
+  "state": "draft_pending_independent_review",
+  "dependencies": [
+    {
+      "pr": 198,
+      "head": "e1123b203e11e03d836092480ce85557fa9da6e0"
+    },
+    {
+      "pr": 201,
+      "head": "1cfb759a5512612d14a5283fc0cca105df14351a"
+    }
+  ],
+  "deliverable": {
+    "path": "research/methods/identity.md",
+    "sha256": "49aa3b0d9df3152fb67f3e994265d1d1554626ead03201fc8d4e5cc00c9a27c4"
+  },
+  "reviewer": null,
+  "reviewed_commit": null,
+  "evaluation": {
+    "method": "Preparer checks fictional assertions only.",
+    "observed": "Rename retains ID; shared name remains ambiguous; variant and artifact identities remain separate; missing evidence and invalid parent rejected.",
+    "remaining_failures": "Real-source evaluation, accepted prerequisites, rights decisions and independent exact-head review remain pending."
+  }
+}
