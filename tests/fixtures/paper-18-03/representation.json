@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "cohort": "tests/fixtures/paper-18.01/v2.json",
+  "organizations": "tests/fixtures/paper-04-03/organizations.json",
+  "records": [
+    {"work_id":"fixture:a", "language":"en", "affiliation_org":"org:host-a", "affiliation_country":"AA", "sampling_area":{"state":"observed", "value":"fiction:area-low"}, "source":"fixture:source"},
+    {"work_id":"fixture:b", "language":"en", "affiliation_org":"org:consortium", "affiliation_country":null, "sampling_area":{"state":"unknown", "value":null}, "source":"fixture:source"}
+  ],
+  "area_comparison": {"fiction:area-low":{"observed_count":1, "comparison_count":3, "classification":"underrepresented"}}
+}
