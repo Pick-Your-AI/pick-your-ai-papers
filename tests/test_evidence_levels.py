@@ -36,6 +36,13 @@ class FictionalEvidenceTests(unittest.TestCase):
             with self.subTest(missing=field):
                 self.assertEqual('unresolved', reproduction_state(**(case | {field: False})))
 
+    def test_unknown_independence_and_unverified_receipt_remain_unresolved(self):
+        # Both scenarios lack a required, established fact; neither is a new tier.
+        known = dict(executed=True, independent=True, exact_version=True,
+                     receipt=True, outcome='success')
+        self.assertEqual('unresolved', reproduction_state(**(known | {'independent': False})))
+        self.assertEqual('unresolved', reproduction_state(**(known | {'receipt': False})))
+
     def test_failure_and_unknown_do_not_corroborate(self):
         case = dict(executed=True, independent=True, exact_version=True, receipt=True)
         self.assertEqual('inspected', reproduction_state(**case, outcome='failure'))
