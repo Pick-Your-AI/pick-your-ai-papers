@@ -1,4 +1,5 @@
 """Checks for a fictional forecasting classification and temporal boundary."""
+import copy
 import json
 from pathlib import Path
 import unittest
@@ -25,6 +26,35 @@ class ScientificForecastingExampleTests(unittest.TestCase):
         self.assertTrue(example["uncertainty"]["classification"])
         self.assertTrue(example["uncertainty"]["evaluation"])
         self.assertEqual("unknown", example["unit"])
+
+    def assert_study_context(self, example):
+        self.assertIs(example["fictional"], True)
+        self.assertEqual("unknown", example["unit"])
+        self.assertEqual("simulation", example["evaluation"]["environment"])
+        self.assertEqual("chronological", example["evaluation"]["split"])
+        self.assertIsNone(example["classification"]["task"]["unknown"])
+        self.assertTrue(any(row["time"] > example["forecast_origin"] for row in example["observations"]))
+
+    def test_study_context_and_negative_cases(self):
+        self.assert_study_context(self.example)
+        mutations = (
+            ("fictional", False), ("unit", 0),
+            ("environment", "real_world"), ("split", "random"),
+            ("task_unknown", "unresolved"), ("future_row", None),
+        )
+        for field, value in mutations:
+            with self.subTest(field=field):
+                example = copy.deepcopy(self.example)
+                if field in ("environment", "split"):
+                    example["evaluation"][field] = value
+                elif field == "task_unknown":
+                    example["classification"]["task"]["unknown"] = value
+                elif field == "future_row":
+                    example["observations"] = [row for row in example["observations"] if row["time"] <= example["forecast_origin"]]
+                else:
+                    example[field] = value
+                with self.assertRaises(AssertionError):
+                    self.assert_study_context(example)
 
     def test_future_observations_are_blocked(self):
         example = self.example
