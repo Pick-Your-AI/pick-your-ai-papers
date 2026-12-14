@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "reference": {"version": "reference@1", "budget_trials": 10, "tuning": "grid@1", "data": "train@1", "factors": {"memory": true, "filter": true}},
+  "comparisons": [
+    {"id": "control-null", "role": "control", "version": "control@1", "budget_trials": 10, "tuning": "grid@1", "data": "train@1", "status": "reported", "outcome": "null", "equivalence_supported": false},
+    {"id": "ablation-negative", "role": "ablation", "version": "no-filter@1", "budget_trials": 10, "tuning": "grid@1", "data": "train@1", "status": "reported", "outcome": "negative", "reference_version": "reference@1", "factors": {"memory": true, "filter": false}, "changed_factors": ["filter"]},
+    {"id": "ablation-failed", "role": "ablation", "version": "no-memory@1", "budget_trials": 10, "tuning": "grid@1", "data": "train@1", "status": "failed", "outcome": null, "reference_version": "reference@1", "factors": {"memory": false, "filter": true}, "changed_factors": ["memory"]},
+    {"id": "unequal-budget", "role": "control", "version": "control@2", "budget_trials": 20, "tuning": "grid@1", "data": "train@1", "status": "reported", "outcome": "positive"},
+    {"id": "different-data", "role": "control", "version": "control@3", "budget_trials": 10, "tuning": "grid@1", "data": "train-plus@1", "status": "reported", "outcome": "positive"},
+    {"id": "omitted-control", "role": "control", "version": null, "status": "omitted", "outcome": null},
+    {"id": "unavailable-ablation", "role": "ablation", "version": null, "status": "unavailable", "outcome": null}
+  ]
+}
