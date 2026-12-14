@@ -1,0 +1,41 @@
+{
+  "work_package": "PAPER-02.07",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/18",
+  "observed_utc": "2026-12-14T00:58:28.915646+00:00",
+  "state": "draft_pending_independent_review",
+  "dependency": {
+    "pr": "https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/202",
+    "head": "02f6bf133acd7790ce8a601de28a18cc0564df36",
+    "status": "proposed; acceptance pending"
+  },
+  "deliverable": {
+    "path": "research/discovery/domain-regional-sources.md",
+    "sha256": "bad5bd4bc5372841abe20e50b4a13889a86b0056631728e87ca66a6f99f63440"
+  },
+  "reviewer": null,
+  "reviewed_commit": null,
+  "evaluation": {
+    "method": "Preparer exercised invented source retention cases; no actual source or corpus was evaluated.",
+    "cases": [
+      {
+        "id": "biomedical",
+        "observed": "Publication type identifiers retained and clinical claims unknown"
+      },
+      {
+        "id": "multilingual",
+        "observed": "Original title and attributed translation kept distinct"
+      },
+      {
+        "id": "cross-field",
+        "observed": "Source and type kept separate; subject axes unknown"
+      }
+    ],
+    "remaining_failures": "Real source coverage, semantic mappings, source-use decisions and independent acceptance remain unverified."
+  },
+  "unresolved": [
+    "Prerequisite acceptance and reconciliation",
+    "Actual source survey and coverage evidence",
+    "Metadata and full-text rights decisions",
+    "Independent exact-revision review and acceptance"
+  ]
+}

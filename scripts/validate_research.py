@@ -33,6 +33,7 @@ WORK_PACKAGE_RECEIPTS = {
     AUDIENCE_RECEIPT_PATH: (SCHEMA_FILES[AUDIENCE_RECEIPT_PATH], 'deliverable'),
     'evidence/work-packages/PAPER-01.05.json': ('work-package-01.05', 'deliverable'),
     'evidence/work-packages/PAPER-01.04.json': ('work-package-01.04', 'deliverable'),
+    'evidence/work-packages/PAPER-02.07.json': ('work-package-02.07', 'deliverable'),
     'evidence/work-packages/PAPER-01.03.json': ('work-package-01.03', 'deliverable'),
     'evidence/work-packages/PAPER-01.02.json': ('work-package-01.02', 'crosswalk'),
     'evidence/work-packages/PAPER-19.02.json': ('work-package-19.02', 'deliverable'),
