@@ -330,11 +330,6 @@ class ClaimAttributionFixtureTests(unittest.TestCase):
                 self.assertEqual(row["expected"], row["observed"])
 
 
-if __name__ == "__main__":
-    report = replay()
-    print(json.dumps(report, indent=2, sort_keys=True))
-    raise SystemExit(1 if report["unexpected_results"] else 0)
-
 class ObservationLedgerTests(unittest.TestCase):
     def test_competing_readings_retained_unresolved(self):
         ledger = json.loads((FIXTURES / "observations.json").read_text())
@@ -356,6 +351,9 @@ class ObservationLedgerTests(unittest.TestCase):
         self.assertEqual([], validator.schema_keywords(schema))
         self.assertEqual([], validator.schema_errors(ledger, schema, "ledger"))
         bad = deepcopy(ledger)
+        bad["observations"][0]["locater"] = bad["observations"][0]["locator"]
+        self.assertTrue(validator.schema_errors(bad, schema, "ledger"))
+        bad = deepcopy(ledger)
         bad["qualification"]["claim_support"] = "corroborated"
         self.assertTrue(validator.schema_errors(bad, schema, "ledger"))
         bad = deepcopy(ledger)
@@ -370,3 +368,9 @@ class ObservationLedgerTests(unittest.TestCase):
             source = json.loads(raw)
             block = source["pages"][observation["page"] - 1][observation["locator"]][ledger["claim_id"]]
             self.assertEqual("claim_disputed", block["review_reason"])
+
+
+if __name__ == "__main__":
+    report = replay()
+    print(json.dumps(report, indent=2, sort_keys=True))
+    raise SystemExit(1 if report["unexpected_results"] else 0)

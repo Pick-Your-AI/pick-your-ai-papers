@@ -39,6 +39,7 @@
       "minItems": 1,
       "items": {
         "type": "object",
+        "additionalProperties": false,
         "required": [
           "source_id",
           "revision_id",
