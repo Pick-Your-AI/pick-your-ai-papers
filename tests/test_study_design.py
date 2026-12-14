@@ -48,6 +48,12 @@ class StudyDesignTests(unittest.TestCase):
             with self.subTest(key=key):
                 self.assertEqual("unsupported", toy_transfer(scope, {**target, key: value}))
 
+    def test_unknown_transfer_dimensions_independently(self):
+        cases = json.loads((ROOT / "tests/fixtures/research/study-design/unknown-transfer-cases.json").read_text())
+        for case in cases:
+            with self.subTest(case=case["name"]):
+                self.assertEqual("unsupported", toy_transfer(case["observed"], case["target"]))
+
 
 if __name__ == "__main__":
     unittest.main()
