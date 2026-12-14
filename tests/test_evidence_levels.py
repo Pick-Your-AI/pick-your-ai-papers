@@ -5,12 +5,12 @@ import unittest
 def reproduction_state(*, executed=False, independent=False, exact_version=False,
                        receipt=False, outcome=None, citations=0, code_available=False):
     # Popularity and availability are intentionally irrelevant to the result.
-    if not (executed and independent and exact_version):
+    if not (executed and independent and exact_version and receipt):
         return 'unresolved'
     if outcome == 'success' and receipt:
         return 'corroborated'
     if outcome in ('success', 'failure', 'inconclusive'):
-        return 'inspected' if receipt or outcome != 'success' else 'unresolved'
+        return 'inspected'
     return 'unresolved'
 
 
@@ -47,4 +47,7 @@ class FictionalEvidenceTests(unittest.TestCase):
         case = dict(executed=True, independent=True, exact_version=True, receipt=True)
         self.assertEqual('inspected', reproduction_state(**case, outcome='failure'))
         self.assertEqual('inspected', reproduction_state(**case, outcome='inconclusive'))
+        for outcome in ('success', 'failure', 'inconclusive'):
+            with self.subTest(outcome=outcome):
+                self.assertEqual('unresolved', reproduction_state(**(case | {'receipt': False}), outcome=outcome))
         self.assertEqual('unresolved', reproduction_state(**case, outcome=None))
