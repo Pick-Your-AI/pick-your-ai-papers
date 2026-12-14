@@ -1,0 +1,27 @@
+{
+  "work_package": "PAPER-02.06",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/17",
+  "observed_utc": "2026-12-14T00:36:53.375917+00:00",
+  "state": "draft_pending_independent_review",
+  "dependency": {
+    "pr": "https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/197",
+    "head": "ad3a3dfec4ccac2b08b3509c4332d046a2a16738",
+    "status": "proposed; acceptance pending"
+  },
+  "deliverable": {
+    "path": "research/discovery/repositories-theses-reports.md",
+    "sha256": "8dc45f1c2558d1dbef7a7ebff799d97032d14f08efed90699071faf67528b6d0"
+  },
+  "reviewer": null,
+  "reviewed_commit": null,
+  "evaluation": {
+    "method": "Preparer applied proposed metadata handling to fictional fixtures only; no institutional sources or files were examined.",
+    "cases": [
+      "archived dissertation and later article",
+      "lab report without DOI and uncertain date",
+      "monograph metadata",
+      "author manuscript and publisher version"
+    ],
+    "remaining_failures": "Real-source provenance, rights and metadata terms, receiving acceptance, upstream acceptance, and independent exact-revision review remain pending."
+  }
+}
