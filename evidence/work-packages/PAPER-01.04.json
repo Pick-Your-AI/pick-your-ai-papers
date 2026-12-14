@@ -1,0 +1,48 @@
+{
+  "work_package": "PAPER-01.04",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/6",
+  "observed_utc": "2026-12-14T00:21:16.878606+00:00",
+  "state": "draft_pending_independent_review",
+  "dependency": {
+    "pr": "https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/197",
+    "head": "ad3a3dfec4ccac2b08b3509c4332d046a2a16738",
+    "status": "proposed; acceptance pending"
+  },
+  "deliverable": {
+    "path": "research/scope/object-types.md",
+    "sha256": "f01c1e37760b4f8476a69d24c15f221840e253b0680a74493083b3688d057f37"
+  },
+  "reviewer": null,
+  "reviewed_commit": null,
+  "evaluation": {
+    "method": "Preparer applied the draft vocabulary to fictional cases; no actual source or corpus was evaluated.",
+    "cases": [
+      {
+        "id": "dataset-paper",
+        "observed": "separate work and artifact"
+      },
+      {
+        "id": "editorial-correction",
+        "observed": "separate scoped notice"
+      },
+      {
+        "id": "replacement-article",
+        "observed": "preserve both releases"
+      },
+      {
+        "id": "preprint-journal",
+        "observed": "linked manifestations"
+      },
+      {
+        "id": "conference-extension",
+        "observed": "identity undecided"
+      }
+    ],
+    "remaining_failures": "Independent exact-revision review, policy and receiving decisions remain pending."
+  },
+  "unresolved": [
+    "Prerequisite acceptance",
+    "Policy and receiving decisions",
+    "Independent exact-revision review"
+  ]
+}
