@@ -1,0 +1,28 @@
+{
+  "work_package": "PAPER-02.01",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/12",
+  "observed_utc": "2026-12-14T00:36:18.658491+00:00",
+  "state": "draft_pending_independent_review",
+  "dependency": {
+    "pr": "https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/198",
+    "head": "e1123b203e11e03d836092480ce85557fa9da6e0",
+    "status": "proposed; acceptance pending"
+  },
+  "deliverable": {
+    "path": "research/discovery/arxiv-preprints.md",
+    "sha256": "7469d2676dc0c378b82a5d52b731bbf9ac1b8614748fe3707bc249fb30f3a129"
+  },
+  "fixture": {
+    "path": "tests/fixtures/preprint/provenance.py",
+    "sha256": "0236000080c54905fd4a07757cb54877a8d6c347b5575b877519a96bab7edf24",
+    "scope": "fictional offline comparison only"
+  },
+  "reviewer": null,
+  "reviewed_commit": null,
+  "unresolved": [
+    "Source contract and operational limits not inspected",
+    "Authorized bounded metadata-only sample not performed",
+    "Rights and receiving decisions pending",
+    "Prerequisite and independent exact-revision acceptance pending"
+  ]
+}
