@@ -1,0 +1,161 @@
+{
+  "synthetic": true,
+  "scope_version": "paper-01.07-synthetic-v1",
+  "scope_sha256": "6f265489f7c5c5d37d71d7da31b73050ce235f26c0242d75d56abfec72caac22",
+  "screening": {
+    "fixture:work-01": {
+      "disposition": "admitted",
+      "reason": "Fictional full-length track candidate with a positive identity and screening record."
+    },
+    "fixture:work-02": {
+      "disposition": "admitted",
+      "reason": "Fictional full-length track candidate with a positive screening record."
+    },
+    "fixture:work-03": {
+      "disposition": "excluded",
+      "reason": "Fictional tutorial found during discovery and excluded on screening."
+    },
+    "fixture:work-04": {
+      "disposition": "undecided",
+      "reason": "Fictional candidate lacks enough evidence to resolve its admission."
+    }
+  },
+  "published_fixture_work_ids": [
+    "fixture:work-01"
+  ],
+  "captures": {
+    "proceedings-run": {
+      "source_id": "fixture:source-proceedings",
+      "status": "available",
+      "reason": null,
+      "records": [
+        {
+          "observation_id": "proceedings-1",
+          "work_id": "fixture:work-01"
+        },
+        {
+          "observation_id": "proceedings-2",
+          "work_id": "fixture:work-02"
+        },
+        {
+          "observation_id": "proceedings-3",
+          "work_id": "fixture:work-03"
+        },
+        {
+          "observation_id": "proceedings-4",
+          "work_id": "fixture:work-04"
+        }
+      ]
+    },
+    "index-run": {
+      "source_id": "fixture:source-index",
+      "status": "available",
+      "reason": null,
+      "records": [
+        {
+          "observation_id": "index-2",
+          "work_id": "fixture:work-02"
+        },
+        {
+          "observation_id": "index-5",
+          "work_id": "fixture:work-05"
+        }
+      ]
+    },
+    "supplement-empty": {
+      "source_id": "fixture:source-supplement",
+      "status": "available",
+      "reason": null,
+      "records": []
+    },
+    "index-outage": {
+      "source_id": "fixture:source-index",
+      "status": "unavailable",
+      "reason": "Simulated source outage.",
+      "records": null
+    },
+    "index-omission": {
+      "source_id": "fixture:source-index",
+      "status": "available",
+      "reason": null,
+      "records": [
+        {
+          "observation_id": "index-2",
+          "work_id": "fixture:work-02"
+        }
+      ]
+    },
+    "index-empty": {
+      "source_id": "fixture:source-index",
+      "status": "available",
+      "reason": null,
+      "records": []
+    },
+    "index-unresolved": {
+      "source_id": "fixture:source-index",
+      "status": "available",
+      "reason": null,
+      "records": [
+        {
+          "observation_id": "index-2",
+          "work_id": "fixture:work-02"
+        },
+        {
+          "observation_id": "index-5",
+          "work_id": "fixture:work-05"
+        },
+        {
+          "observation_id": "index-unresolved-1",
+          "work_id": null,
+          "unresolved_reason": "Fictional source identity has no proven roster association."
+        }
+      ]
+    }
+  },
+  "cases": {
+    "all-available": [
+      "proceedings-run",
+      "index-run",
+      "supplement-empty"
+    ],
+    "source-outage": [
+      "proceedings-run",
+      "index-outage",
+      "supplement-empty"
+    ],
+    "duplicate-source": [
+      "proceedings-run",
+      "index-run",
+      "supplement-empty",
+      "index-run"
+    ],
+    "missing-source": [
+      "proceedings-run",
+      "supplement-empty"
+    ],
+    "available-empty-source": [
+      "proceedings-run",
+      "index-empty",
+      "supplement-empty"
+    ],
+    "available-source-omission": [
+      "proceedings-run",
+      "index-omission",
+      "supplement-empty"
+    ],
+    "unresolved-observation": [
+      "proceedings-run",
+      "index-unresolved",
+      "supplement-empty"
+    ],
+    "duplicate-with-missing-source": [
+      "proceedings-run",
+      "supplement-empty",
+      "proceedings-run"
+    ],
+    "missing-redundant-source": [
+      "proceedings-run",
+      "index-run"
+    ]
+  }
+}
