@@ -32,6 +32,7 @@ WORK_PACKAGE_RECEIPTS = {
     # SCHEMA_FILES requires the audience receipt. This entry binds its deliverable.
     AUDIENCE_RECEIPT_PATH: (SCHEMA_FILES[AUDIENCE_RECEIPT_PATH], 'deliverable'),
     'evidence/work-packages/PAPER-06.01.json': ('work-package-06.01', 'deliverable'),
+    'evidence/work-packages/PAPER-12.06.json': ('work-package-12.06', 'deliverable'),
     'evidence/work-packages/PAPER-03.01.json': ('work-package-03.01', 'deliverable'),
     'evidence/work-packages/PAPER-01.04.json': ('work-package-01.04', 'deliverable'),
     'evidence/work-packages/PAPER-01.03.json': ('work-package-01.03', 'deliverable'),
