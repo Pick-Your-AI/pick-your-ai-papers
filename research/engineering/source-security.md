@@ -59,7 +59,19 @@ Eight anonymous fixtures were created only in disposable directories. They conta
 
 For all nine executions, monitored `socket.getaddrinfo`, `socket.create_connection`, `socket.socket.connect`, `subprocess.Popen`, `os.system`, `builtins.eval` and `builtins.exec` calls were zero. Input and schema bytes were identical before/after. Guards were installed after importing the trusted validator; fixture setup and trusted Python execution are not claims of executing source text. These monitored APIs are **not** a system-call sandbox or a proof over all inputs. No private credential store was tested.
 
-The initial empty-catalog control correctly failed the existing readiness guard; it was recorded as such rather than populated with invented scholarly records to manufacture a pass. Local probe receipts remain outside public intake. No duplicate or adversarial test suite is added by this note.
+The initial empty-catalog control correctly failed the existing readiness guard; it was recorded as such rather than populated with invented scholarly records to manufacture a pass. Local probe receipts remain outside public intake.
+
+## Adversarial regression tests (`PAPER-19.03.T3`)
+
+Offline adversarial regression coverage now lives in [`tests/test_paper_19_03_source_security.py`](../../tests/test_paper_19_03_source_security.py), exercising `scripts/validate_research.py` and `scripts/validate_plan.py` in disposable temporary copies with network/subprocess/eval hooks (`socket.create_connection`, `socket.getaddrinfo`, `socket.socket.connect`, `urllib.request.urlopen`, `subprocess.Popen`, `os.system`, `builtins.eval`, `builtins.exec`) trapped to fail immediately if called:
+
+| Adversarial class | Verified offline result |
+| --- | --- |
+| Clean baseline CLI (`validate_research.main`) | Passes (`status: passed`, exit `0`) with zero network, DNS, HTTP, subprocess, shell, `eval`, or `exec` calls. |
+| Credential-bearing & non-public URLs (`user:pass@`, empty `@`, `?token=`, `?x-amz-credential=`, `http://`, `file://`, loopback/link-local/hex IPs) | Rejected by `public_url` / `schema_errors` / `material_errors` with field-level diagnostics and zero network calls. |
+| Secret token patterns in `research/` Markdown (`ghp_...`) | Rejected by `material_errors` (`credential-like material is forbidden`) without echoing the token value. |
+| Path traversal (`../`, `/etc/passwd`), forbidden path components (`private/`), disallowed raw/binary files (`.pdf`), symlinks, and planning deliverable traversal | Rejected by `validate_research.py` (`unsafe upstream repository path`, `private/raw material path is forbidden`, `raw/binary/unregistered material format is forbidden`, `symlinks are forbidden`) and `validate_plan.validate_backlog`. |
+| Unexpected instruction keys, forbidden keys (`credentials`), unregistered JSON artifacts, duplicate JSON keys, remote `$ref` schema assertions, and prompt-injection text inside allowed free text | Schema/registry rejections fail closed; prompt-injection text inside `work.title` executes zero trapped calls and leaves `eligible_records=0` / `published_records=0` under `publication=True`. |
 
 ## Safe handling and remaining acceptance
 
@@ -67,4 +79,4 @@ Continue using reviewed local code/schemas, permitted metadata/links, field-leve
 
 Focus further review on `scripts/validate_research.py` (file reads, finite parser and diagnostics), `schemas/` (trusted assertion vocabulary), `SECURITY.md` (permitted material/private reporting), and the actual future consumer/workflow (if any). Questions still open include future ingestion exposure, resource limits, filesystem isolation and which consumers will read external text; none is assumed deployed.
 
-The broader #153 adversarial-testing criterion is **not performed or satisfied** by these benign checks. Direct ordinary validators/document checks run for this contribution; the prior 139-test pass from #182 is retained only as historical evidence for byte-identical code/tests/schemas, not claimed as a new local full-suite execution. CI remains unchanged. Current hosted checks, native assignment/owner disposition, broader empirical work and a genuine independent reviewer receipt at the exact revision remain separate gates. No reviewer agent, acceptance JSON, registry exception, Project update, scholarly promotion or operating-service claim is introduced.
+This update leaves `Partial evidence; acceptance pending` intact and keeps `evidence/work-packages/PAPER-19.03.json` absent pending a genuine independent acceptance receipt and a separately reviewed validation contract (`WORK_PACKAGE_RECEIPTS` unchanged). Current hosted checks, native assignment/owner disposition, broader empirical work and an independent reviewer receipt at the exact revision remain separate gates. No reviewer agent, acceptance JSON, registry exception, Project update, scholarly promotion or operating-service claim is introduced.
