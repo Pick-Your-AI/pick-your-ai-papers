@@ -1,4 +1,8 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pick-your-ai:papers:0.1.0:work-package-audience-review",
+  "title": "PAPER-01.01 audience charter evidence",
+  "description": "Draft-only receipt for the audience charter. Structural validity does not authenticate observations, reviews or acceptance.",
   "type": "object",
   "properties": {
     "work_package": {
@@ -71,7 +75,8 @@
         ],
         "additionalProperties": false
       },
-      "minItems": 1
+      "minItems": 1,
+      "uniqueItems": true
     },
     "evaluation": {
       "type": "object",
@@ -239,6 +244,5 @@
     "unresolved",
     "disagreements"
   ],
-  "additionalProperties": false,
-  "title": "PAPER-01.01 audience charter evidence"
+  "additionalProperties": false
 }

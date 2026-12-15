@@ -471,10 +471,18 @@ def validate(root: Path, publication=False):
     cases = walkthrough['cases']
     case_ids = {case['id'] for case in cases}
     if len(case_ids) != len(cases) or {case['reader'] for case in cases} != {'novice', 'specialist'}:
-        errors.append(AUDIENCE_RECEIPT_PATH + ': requires distinct novice and specialist cases')
+        errors.append(AUDIENCE_RECEIPT_PATH + ': requires distinct case IDs and both novice and specialist readers')
     if (walkthrough['prepared_walkthrough_attempted'] != len(cases)
             or walkthrough['prepared_walkthrough_passed'] != sum(case['boundary_checks_passed'] for case in cases)):
         errors.append(AUDIENCE_RECEIPT_PATH + ': walkthrough counts differ from recorded cases')
+    all_passed = walkthrough['prepared_walkthrough_passed'] == walkthrough['prepared_walkthrough_attempted']
+    if all_passed != (walkthrough['failure_reason'] is None):
+        errors.append(AUDIENCE_RECEIPT_PATH + ': failure_reason must be null exactly when every walkthrough passed')
+    audience = documents[AUDIENCE_RECEIPT_PATH]
+    try:
+        datetime.fromisoformat(audience['observed_utc'].replace('Z', '+00:00'))
+    except ValueError:
+        errors.append(AUDIENCE_RECEIPT_PATH + ': observed_utc is not a real calendar timestamp')
 
     traceability = walkthrough['traceability']
     traceability_cases = traceability['cases']
