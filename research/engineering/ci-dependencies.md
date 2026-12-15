@@ -2,7 +2,7 @@
 
 **PAPER-19.05 · 2026-12-15 · Partial evidence; acceptance pending**
 
-This note advances [#155](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/155) for the repository validation workflow and offline dependency setup at main `47a584bfb06dee66ebd2be8d73da2a4c5bbb0cde`. It documents inspected local controls, workflow configuration boundaries, and offline regression tests. The required `evidence/work-packages/PAPER-19.05.json` remains absent pending a genuine independent acceptance receipt and separately reviewed validation contract; `scripts/validate_research.py` (`WORK_PACKAGE_RECEIPTS`) is unchanged.
+This note advances [#155](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/155) for the repository validation workflow and offline dependency setup at main `b26aeac6ff2a93f0b573d11a00e8148e908f21e1`. It documents inspected local controls, workflow configuration boundaries, and offline regression tests. The required `evidence/work-packages/PAPER-19.05.json` remains absent pending a genuine independent acceptance receipt and separately reviewed validation contract; `scripts/validate_research.py` (`WORK_PACKAGE_RECEIPTS`) is unchanged.
 
 ## Scope and assumptions
 
@@ -26,14 +26,14 @@ Local execution requires no network access and zero secrets (`GITHUB_TOKEN` or m
 
 Workflows separate read-only contributor validation from privileged repository automation:
 
-| Workflow | Trigger | Permissions & Secret Boundary | Action Pinning Status at `47a584bfb` |
+| Workflow | Trigger | Permissions & Secret Boundary | Action Pinning Status at `b26aeac6f` |
 | --- | --- | --- | --- |
 | [ci.yml](../../.github/workflows/ci.yml) | `pull_request`, `push` (`main`), `workflow_dispatch` | Top-level `permissions: contents: read`; `persist-credentials: false`; no `secrets.*` referenced | `actions/checkout@11d5960a326750d5838078e36cf38b85af677262` and `actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065` pinned to 40-hex SHAs on `ubuntu-24.04` with Python `3.12` |
 | [reconcile-native-relations.yml](../../.github/workflows/reconcile-native-relations.yml) | Restricted `push` (`contrib/papers-bootstrap/foundation`, `planning/issue-map.json`) | Top-level `permissions: {}`; job `issues: write` gated by exact repo ID, non-fork, non-forced push, and named actor conditions; `persist-credentials: false` | `actions/checkout@11d5960a326750d5838078e36cf38b85af677262` pinned to 40-hex SHA |
-| [brand-check.yml](../../.github/workflows/brand-check.yml) | `pull_request`, `push` (`main`) | Top-level `permissions: contents: read` | Calls `Pick-Your-AI/pick-your-ai-brand-kit/.github/workflows/brand-check.yml@v1` (tag reference; not SHA-pinned at `47a584bfb`) |
-| [pullfrog.yml](../../.github/workflows/pullfrog.yml) | `workflow_dispatch` only | Top-level `contents: read`; job `id-token: write`; `persist-credentials: false`; provider keys isolated from contributor CI | `pullfrog/pullfrog@5925b5b60b78ecc44c906da3128ba015806694a8` SHA-pinned; `actions/checkout@v6` uses tag reference at `47a584bfb` |
+| [brand-check.yml](../../.github/workflows/brand-check.yml) | `pull_request`, `push` (`main`) | Top-level `permissions: contents: read` | Calls `Pick-Your-AI/pick-your-ai-brand-kit/.github/workflows/brand-check.yml@v1` (the remaining floating tag reference at `b26aeac6f`) |
+| [pullfrog.yml](../../.github/workflows/pullfrog.yml) | `workflow_dispatch` only | Top-level `contents: read`; job `id-token: write`; `persist-credentials: false`; provider keys isolated from contributor CI | Both `actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803` (pinned in `#257`) and `pullfrog/pullfrog@5925b5b60b78ecc44c906da3128ba015806694a8` are 40-hex SHA-pinned at `b26aeac6f` |
 
-Contributor validation in [ci.yml](../../.github/workflows/ci.yml) remains strictly separated from privileged issue writes and provider credentials. Any floating tag references in auxiliary workflows (`brand-check.yml`, `pullfrog.yml`) are left unchanged here and recorded accurately as open maintenance observations rather than edited outside scope.
+Contributor validation in [ci.yml](../../.github/workflows/ci.yml) remains strictly separated from privileged issue writes and provider credentials. The remaining floating tag reference in [brand-check.yml](../../.github/workflows/brand-check.yml) (`@v1`) is left unchanged here and recorded accurately as an open maintenance observation rather than edited outside scope.
 
 ### Scope of static workflow and offline checks in `tests/test_paper_19_05_ci_dependencies.py`
 
