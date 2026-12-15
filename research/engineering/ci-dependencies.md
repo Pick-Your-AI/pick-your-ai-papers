@@ -35,6 +35,11 @@ Workflows separate read-only contributor validation from privileged repository a
 
 Contributor validation in [ci.yml](../../.github/workflows/ci.yml) remains strictly separated from privileged issue writes and provider credentials. Any floating tag references in auxiliary workflows (`brand-check.yml`, `pullfrog.yml`) are left unchanged here and recorded accurately as open maintenance observations rather than edited outside scope.
 
+### Scope of static workflow and offline checks in `tests/test_paper_19_05_ci_dependencies.py`
+
+- **Stdlib-only static YAML pattern checks (not a full YAML parser or hosted GitHub Actions policy evaluator):** `extract_permission_entries` and `check_read_only_ci_workflow` inspect top-level and job-level `permissions:` scalars (`read-all`, `write-all`, `{}`), inline flow mappings (`{ contents: read, ... }`), and multi-line indented block mappings (`<scope>: <access>`), requiring top-level `contents: read` or `{}` and rejecting any top-level or job-level `write-all` or `*: write` escalation. `extract_uses_specs` inspects both `uses:` and list-item `- uses:` step lines (ignoring `#` comment lines, stripping trailing inline comments and surrounding quotes) so floating tags, `docker://`, local `./` refs, and unapproved actions are rejected alongside `secrets.` references.
+- **Selected Python-API network patching (not OS-level isolation):** `test_repo_has_no_third_party_manifests_and_validators_run_offline` patches `socket.create_connection`, `socket.getaddrinfo`, `socket.socket.connect`, and `urllib.request.urlopen` during `validate_research.validate` and `validate_plan.validate`; this checks Python-level network calls in those entry points rather than proving OS or subprocess confinement.
+
 ## Honest hosted-execution reporting (`PAPER-19.05.T3`)
 
 1. A local pass (`validate_plan.py`, `validate_research.py`, `render_docs.py --check`, `build_project_spec.py --check`, `unittest`) verifies local checkout integrity only and **must never be reported as a hosted CI pass** without an observed GitHub Actions run receipt for the exact submitted commit SHA.
