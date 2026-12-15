@@ -22,8 +22,8 @@ Source map for `Pick-Your-AI/pick-your-ai-papers` (`Refs #176`), grounded in the
 
 | Path | What it defines / holds |
 | --- | --- |
-| [`schemas/scholarly-record.schema.json`](schemas/scholarly-record.schema.json) | Proposed `0.1.0` scholarly record contract: `work`, `manifestation`, `revision`, `authors[]` (`identity_status`), `research_method`, `citation_verification`, `scientific_validity`, `evidence_confidence`, `reproducibility_status`, `integrity_status`, `editorial_status`, `rights_status`, `publication_status`, and `summary`. |
-| [`schemas/graph-edge.schema.json`](schemas/graph-edge.schema.json) | Typed scholarly graph `nodes[]` (`kind` across 15 entity kinds, `external_ref`) and `edges[]` (`predicate`, `evidence_status`, `claim_origin`). |
+| [`schemas/scholarly-record.schema.json`](schemas/scholarly-record.schema.json) | Proposed `0.1.0` scholarly record contract: `work`, `manifestation`, `revision`, `authors[]` (`identity_status`), `claims[]` (`origin`), `research_method`, `citation_verification`, `scientific_validity`, `evidence_confidence`, `reproducibility_status`, `integrity_status`, `editorial_status`, `rights_status`, `publication_status`, and `summary`. |
+| [`schemas/graph-edge.schema.json`](schemas/graph-edge.schema.json) | Typed scholarly graph `nodes[]` (`kind` across 15 entity kinds, `external_ref`) and `edges[]` (`id`, `subject`, `predicate`, `object`, `source_refs`, `locator`, `assertion_level`, `check_ids`, `review_ids`). |
 | [`schemas/research-evidence.schema.json`](schemas/research-evidence.schema.json) | Content-bound `source_checks[]` (`observed_fields_sha256`), `reviews[]` (`target_sha256`), `experiments[]`, and `publication_receipts[]`. |
 | [`schemas/research-source.schema.json`](schemas/research-source.schema.json) | Source identity and observation fields (`source_role`, `retrieval_method`, `accessed_on`, `content_sha256`, `rights_decision_ids`, `limitations`). |
 | [`schemas/source-rights.schema.json`](schemas/source-rights.schema.json) | Scoped source-rights decisions (`artifact_scope`, `permissions[]` with `field`, `operation`, `decision`, `evidence_refs`, `review_id`). |
@@ -90,6 +90,8 @@ Source map for `Pick-Your-AI/pick-your-ai-papers` (`Refs #176`), grounded in the
 | [`scripts/reconcile_native_relations.py`](scripts/reconcile_native_relations.py) | Native parent/blocker reconciliation script used by `.github/workflows/reconcile-native-relations.yml`. |
 | [`scripts/github_support.py`](scripts/github_support.py) | Shared GitHub CLI/API helpers for planning and verification scripts. |
 | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Required `validate` CI job running `validate_plan.py`, `validate_research.py`, `render_docs.py --check`, `build_project_spec.py --check`, and `unittest`. |
+| [`.github/workflows/reconcile-native-relations.yml`](.github/workflows/reconcile-native-relations.yml) | Native parent/blocker issue reconciliation workflow calling `scripts/reconcile_native_relations.py`. |
+| [`.github/workflows/brand-check.yml`](.github/workflows/brand-check.yml) | Repository brand-kit verification workflow. |
 | [`.github/workflows/pullfrog.yml`](.github/workflows/pullfrog.yml) | Manually dispatched Pullfrog agent workflow (`workflow_dispatch`). |
 | [`.github/ISSUE_TEMPLATE/research-finding.yml`](.github/ISSUE_TEMPLATE/research-finding.yml) | Issue form for recording a source-linked literature candidate or finding. |
 | [`.github/ISSUE_TEMPLATE/correction.yml`](.github/ISSUE_TEMPLATE/correction.yml) | Issue form for reporting citation, identity, rights, or status corrections. |
@@ -100,4 +102,4 @@ Source map for `Pick-Your-AI/pick-your-ai-papers` (`Refs #176`), grounded in the
 
 - [Knowledge-Base dictionary (pinned commit `74c1f2b`)](https://github.com/Pick-Your-AI/Knowledge-Base/tree/74c1f2ba70c69e483e4c109fb196c3db67f55d1d/dictionary): canonical `upper.*` classes (`upper.json`) and shared `term.*` definitions (`terms.json`).
 - [Pick-Your-AI/pick-your-ai-research](https://github.com/Pick-Your-AI/pick-your-ai-research): upstream technical schemas, evaluation methodology, compatibility rules, and frozen builder contract `v1`.
-- [Pick-Your-AI/pick-your-ai-datasets](https://github.com/Pick-Your-AI/pick-your-ai-datasets): upstream dataset and benchmark entity definitions (`term.dataset.dataset`, `term.benchmark.suite`).
+- [Pick-Your-AI/pick-your-ai-datasets](https://github.com/Pick-Your-AI/pick-your-ai-datasets): upstream dataset and benchmark entity definitions; `term.dataset.dataset` and `term.benchmark.suite` live in the Datasets draft hand-back ([`Knowledge-Base@74c1f2b:vocab/pick-your-ai-datasets.yaml`](https://github.com/Pick-Your-AI/Knowledge-Base/blob/74c1f2ba70c69e483e4c109fb196c3db67f55d1d/vocab/pick-your-ai-datasets.yaml)), not in `dictionary/terms.json@74c1f2b`.
