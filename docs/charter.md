@@ -1,5 +1,7 @@
 # Charter
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/charters-and-governance/papers-charter)
+
 ## Mission and audience
 
 Build the research and delivery foundation for a maintainable, source-linked directory of AI scholarly work. Readers should be able to discover a work, identify the exact version behind an assertion, understand the limits of that assertion, trace its related artifacts, and see later corrections and independent scrutiny.
