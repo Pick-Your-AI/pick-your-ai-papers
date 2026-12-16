@@ -7,7 +7,7 @@ import copy
 import hashlib
 import importlib.util
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import shutil
 import socket
 import subprocess
@@ -56,7 +56,7 @@ class ResearchValidationTests(unittest.TestCase):
     def refresh_synthetic_review_bindings(self):
         """Test-only generation of explicitly synthetic receipt digests."""
         paths = list(validator.SCHEMA_FILES)
-        paths += [str(p.relative_to(self.root)) for p in (self.root / 'catalog/proposals').glob('*.json')]
+        paths += [p.relative_to(self.root).as_posix() for p in (self.root / 'catalog/proposals').glob('*.json')]
         documents = {path: self.read(path) for path in paths}
         evidence = documents['evidence/research-evidence.json']
         for review in evidence['reviews']:
@@ -468,10 +468,28 @@ class ResearchValidationTests(unittest.TestCase):
         self.assert_rejected('exact-byte publication receipt')
 
     def test_output_is_deterministic_and_does_not_mutate_data(self):
-        before = {str(p.relative_to(self.root)): p.read_bytes() for p in self.root.rglob('*.json')}
+        before = {p.relative_to(self.root).as_posix(): p.read_bytes() for p in self.root.rglob('*.json')}
         first = validator.validate(self.root)
         self.assertEqual(first, validator.validate(self.root))
-        self.assertEqual(before, {str(p.relative_to(self.root)): p.read_bytes() for p in self.root.rglob('*.json')})
+        self.assertEqual(before, {p.relative_to(self.root).as_posix(): p.read_bytes() for p in self.root.rglob('*.json')})
+
+    def test_windows_relative_paths_are_normalized_to_posix(self):
+        orig_relative_to = Path.relative_to
+
+        def windows_relative_to(path_self, *other, **kwargs):
+            return PureWindowsPath(*orig_relative_to(path_self, *other, **kwargs).parts)
+
+        with patch.object(Path, 'relative_to', windows_relative_to):
+            errors, stats = validator.validate(self.root)
+            self.assertEqual(errors, [])
+            self.assertGreater(stats['records'], 0)
+            self.make_one_synthetically_eligible()
+            self.write('research/extra.json', {'synthetic': True})
+            (self.root / 'research/bad.txt').write_text('synthetic\n', encoding='utf-8')
+            errors = self.errors()
+            self.assertIn('research/extra.json: unregistered JSON artifact; define its validation contract', errors)
+            self.assertIn('research/bad.txt: raw/binary/unregistered material format is forbidden', errors)
+            self.assertFalse(any('\\' in error for error in errors), '\n'.join(errors))
 
 
 if __name__ == '__main__':
