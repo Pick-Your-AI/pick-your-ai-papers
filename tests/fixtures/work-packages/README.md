@@ -1,6 +1,6 @@
 # Synthetic work-package receipts
 
-These fixtures use fictional observations, dates, hashes and identities to exercise the work-package receipt formats. Fixed package, issue and deliverable keys exercise receipt routing. Tests stage synthetic deliverables in temporary directories. Keep these files in the fixture tree.
+These fixtures use fictional observations, dates, hashes and identities to exercise the work-package receipt formats. Fixed package, issue and deliverable keys exercise receipt routing. Tests stage synthetic deliverables in temporary directories. No reviewer, signature verification, successful run, scientific result or acceptance is asserted; the `accepted` disposition in the PAPER-19.01 packet is a synthetic test value. These files are outside material intake and must never be promoted to `evidence/`.
 
 ## PAPER-19.01 repository foundation
 
