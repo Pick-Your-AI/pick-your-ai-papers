@@ -1,0 +1,225 @@
+{
+  "mode": "fictional",
+  "observations": {
+    "pocket": {
+      "source": "Harbor Essays issue register",
+      "locator": "issue 1, circulation-month column",
+      "origin_group": "harbor-press",
+      "assertion": {
+        "work": "Pocket Slate",
+        "target": "Pocket Slate v1 / Harbor Essays issue 1",
+        "kind": "publication",
+        "actor": "Harbor Essays Press",
+        "date": "1930-08"
+      }
+    },
+    "slate": {
+      "source": "Harbor Essays issue register",
+      "locator": "issue 4, publication-year column",
+      "origin_group": "harbor-press",
+      "assertion": {
+        "work": "Folded Slate",
+        "target": "Folded Slate v1 / Harbor Essays issue 4",
+        "kind": "publication",
+        "actor": "Harbor Essays Press",
+        "date": "1931"
+      }
+    },
+    "river": {
+      "source": "Lintel Notes publisher ledger",
+      "locator": "volume 2, release-month field for issue publication",
+      "origin_group": "lintel-press",
+      "assertion": {
+        "work": "River Tables",
+        "target": "River Tables v1 / Lintel Notes volume 2",
+        "kind": "publication",
+        "actor": "Lintel Notes Press",
+        "date": "1931-06"
+      }
+    },
+    "release": {
+      "source": "Merewick Guild issue ledger",
+      "locator": "plates kit r1, availability date",
+      "origin_group": "merewick-guild",
+      "assertion": {
+        "work": "Folded Slate",
+        "target": "Folded Slate plates kit r1",
+        "kind": "release",
+        "actor": "Merewick Drafting Guild",
+        "date": "1932-04-01"
+      }
+    },
+    "adoption": {
+      "source": "Basin Cooperative operating minutes",
+      "locator": "plates kit r1, interval of first documented operation at the cooperative",
+      "origin_group": "basin-cooperative",
+      "assertion": {
+        "work": "Folded Slate",
+        "target": "Folded Slate plates kit r1",
+        "kind": "adoption",
+        "actor": "Basin Survey Cooperative",
+        "date": [
+          "1935-02-05",
+          "1935-04-20"
+        ]
+      }
+    },
+    "recognition": {
+      "source": "Merewick Archive Society program",
+      "locator": "retrospective acknowledgements, Folded Slate v1 item",
+      "origin_group": "merewick-society",
+      "assertion": {
+        "work": "Folded Slate",
+        "target": "Folded Slate v1 / Harbor Essays issue 4",
+        "kind": "retrospective_recognition",
+        "actor": "Merewick Archive Society",
+        "date": "1946-11"
+      }
+    },
+    "gorge": {
+      "source": "Kestfell Circular printer ledger",
+      "locator": "circular 8, issue month",
+      "origin_group": "kestfell-press",
+      "assertion": {
+        "work": "Gorge Rules",
+        "target": "Gorge Rules v1 / Kestfell Circular 8",
+        "kind": "publication",
+        "actor": "Kestfell Circular Press",
+        "date": "1930-01"
+      }
+    },
+    "grove-a": {
+      "source": "Lintel Studio release tally",
+      "locator": "kit r2, stock and availability line",
+      "origin_group": "lintel-studio",
+      "assertion": {
+        "work": "Grove Tables",
+        "target": "Grove Tables kit r2",
+        "kind": "release",
+        "actor": "Lintel Tables Studio",
+        "date": "1934-09"
+      }
+    },
+    "grove-b": {
+      "source": "Lintel Studio release announcement",
+      "locator": "kit r2, date shown as general availability",
+      "origin_group": "lintel-studio",
+      "assertion": {
+        "work": "Grove Tables",
+        "target": "Grove Tables kit r2",
+        "kind": "release",
+        "actor": "Lintel Tables Studio",
+        "date": "1935-01"
+      }
+    },
+    "silt": {
+      "source": "Silt Desk handbill catalog",
+      "locator": "handbill v1, date field blank",
+      "origin_group": "silt-desk",
+      "assertion": {
+        "work": "Silt Ledger",
+        "target": "Silt Ledger v1 / undated Lintel handbill",
+        "kind": "publication",
+        "actor": "Silt Desk",
+        "date": null
+      }
+    },
+    "ridge": {
+      "source": "Kestfell Circular printer ledger",
+      "locator": "winter issue, dispatch interval",
+      "origin_group": "kestfell-press",
+      "assertion": {
+        "work": "Ridge Sheets",
+        "target": "Ridge Sheets v1 / winter Kestfell Circular",
+        "kind": "publication",
+        "actor": "Kestfell Circular Press",
+        "date": [
+          "1929-12-29",
+          "1930-01-06"
+        ]
+      }
+    },
+    "late": {
+      "source": "Sable Works local usage minutes",
+      "locator": "plates kit r1, adoption entry",
+      "origin_group": "sable-works",
+      "assertion": {
+        "work": "Headland Plates",
+        "target": "Headland Plates kit r1",
+        "kind": "adoption",
+        "actor": "Sable Headlands Works",
+        "date": "1950-02"
+      }
+    },
+    "predecessor": {
+      "source": "Folded Slate editorial introduction",
+      "locator": "v1, prior diagrammatic approach identified",
+      "origin_group": "slate-editors",
+      "assertion": {
+        "relation": "predecessor",
+        "from": {
+          "work": "Pocket Slate",
+          "target": "Pocket Slate v1 / Harbor Essays issue 1",
+          "kind": "publication",
+          "actor": "Harbor Essays Press"
+        },
+        "to": {
+          "work": "Folded Slate",
+          "target": "Folded Slate v1 / Harbor Essays issue 4",
+          "kind": "publication",
+          "actor": "Harbor Essays Press"
+        }
+      }
+    },
+    "parallel": {
+      "source": "Regional Methods survey",
+      "locator": "comparative appendix, independently developed tabular and diagrammatic approaches",
+      "origin_group": "regional-survey",
+      "assertion": {
+        "relation": "parallel",
+        "from": {
+          "work": "River Tables",
+          "target": "River Tables v1 / Lintel Notes volume 2",
+          "kind": "publication",
+          "actor": "Lintel Notes Press"
+        },
+        "to": {
+          "work": "Folded Slate",
+          "target": "Folded Slate v1 / Harbor Essays issue 4",
+          "kind": "publication",
+          "actor": "Harbor Essays Press"
+        }
+      }
+    },
+    "priority-assertion": {
+      "source": "Folded Slate editorial introduction",
+      "locator": "v1, author’s priority assertion",
+      "origin_group": "slate-editors",
+      "assertion": {
+        "priority_stance": "claims_priority",
+        "target": {
+          "work": "Folded Slate",
+          "target": "Folded Slate v1 / Harbor Essays issue 4",
+          "kind": "publication",
+          "actor": "Harbor Essays Press"
+        },
+        "question": "How do the surviving fictional records date the public appearance and later use of slate-routing work?"
+      }
+    },
+    "priority-dispute": {
+      "source": "Regional Methods survey",
+      "locator": "chronology note, potential earlier missing accounts and open priority dispute",
+      "origin_group": "regional-survey",
+      "assertion": {
+        "priority_stance": "disputes_priority",
+        "target": {
+          "work": "Folded Slate",
+          "target": "Folded Slate v1 / Harbor Essays issue 4",
+          "kind": "publication",
+          "actor": "Harbor Essays Press"
+        },
+        "question": "How do the surviving fictional records date the public appearance and later use of slate-routing work?"
+      }
+    }
+  }
+}
