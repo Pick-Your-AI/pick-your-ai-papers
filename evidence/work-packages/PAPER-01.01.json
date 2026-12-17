@@ -6,11 +6,11 @@
   "source_main": "12a9948799ed73e6efe468418e9d339dc5a1ff14",
   "deliverable": {
     "path": "research/scope/audiences.md",
-    "sha256": "02a3fe5a5b31bf33553b8e10ef0f2b84ec4ae78173a48d4beae4e30be1e64cab"
+    "sha256": "ef460b9c800f5311e7ba7b90e57b02b701598ad00c6516a24695db8a804c4e06"
   },
   "reviewer": null,
   "reviewed_commit": null,
-  "authority_status": "GitHub records CompleteDotTech as the sole native assignee by self-assignment in event 38018447867. Receiving acceptance is pending.",
+  "authority_status": "As observed on 2026-12-02, GitHub recorded CompleteDotTech as the sole native assignee by self-assignment in event 38018447867. A read-back on 2026-12-17 shows AIalliAI added as a second assignee by self-assignment in event 39492519316 on 2026-12-15. Receiving acceptance is pending.",
   "references": [
     {
       "path": "docs/charter.md",

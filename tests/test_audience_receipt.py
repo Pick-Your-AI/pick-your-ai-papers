@@ -32,6 +32,11 @@ class AudienceReceiptTests(unittest.TestCase):
     def test_committed_receipt_passes(self):
         self.assertEqual(self.errors_after(lambda r: None), [])
 
+    def test_changed_deliverable_bytes_are_rejected(self):
+        charter = self.root / self.receipt['deliverable']['path']
+        charter.write_bytes(charter.read_bytes() + b'\n')
+        self.rejected(lambda r: None, 'deliverable SHA256 mismatch')
+
     def test_committed_references_exist(self):
         for reference in self.receipt['references']:
             self.assertTrue((ROOT / reference['path']).is_file(), reference['path'])
