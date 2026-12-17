@@ -358,7 +358,7 @@ def material_errors(root):
             errors.append(dirname + ': symlinks are forbidden in research material')
             continue
         for path in sorted(directory.rglob('*')):
-            label = str(path.relative_to(root))
+            label = path.relative_to(root).as_posix()
             if path.is_symlink():
                 errors.append(label + ': symlinks are forbidden in research material')
                 continue
@@ -408,11 +408,12 @@ def validate(root: Path, publication=False):
         if (root / path).exists():
             paths[path] = schema_name
     for path in sorted((root / 'catalog/proposals').glob('*.json')):
-        paths[str(path.relative_to(root))] = 'scholarly-record'
+        paths[path.relative_to(root).as_posix()] = 'scholarly-record'
     for dirname in MATERIAL_ROOTS:
         for path in sorted((root / dirname).rglob('*.json')):
-            if str(path.relative_to(root)) not in paths:
-                errors.append(str(path.relative_to(root)) + ': unregistered JSON artifact; define its validation contract')
+            rel = path.relative_to(root).as_posix()
+            if rel not in paths:
+                errors.append(rel + ': unregistered JSON artifact; define its validation contract')
     schemas, documents = {}, {}
     shape_errors = []
     for name in sorted(set(paths.values())):

@@ -1,10 +1,32 @@
 # Repository foundation readback
 
-**PAPER-19.01 · 2026-12-08 · Partial delivery; acceptance pending**
+**PAPER-19.01 · 2026-12-12 · Partial delivery · Acceptance pending**
 
-This is the canonical bounded note for [#151](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/151). It adapts Timothy Wayne Gregg's unpublished donor note at `ae2e66f0244797ea97974d9497592b5c4db2bfec` (2026-12-02), preserving its dated observations below, and adds fresh read-only API observations. The donor branch and its receipt are unchanged. This contribution contains **only this note**: `evidence/work-packages/PAPER-19.01.json` remains pending a genuine independent acceptance receipt and its separately reviewed validation contract. No placeholder receipt, registry exemption, Project change, operational-owner claim or work-package completion is made.
+This is the canonical note for PAPER-19.01. It preserves the dated observations adapted from Timothy Wayne Gregg's December 2 donor note at `ae2e66f0244797ea97974d9497592b5c4db2bfec` and the December 8 API readback. The December 12 section preserves the reported comparison of the repository metadata with the exact default-branch tree. [Work package #151](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/151)
 
-## Current readback — 2026-12-08 UTC
+## Verify remote resources — 2026-12-12 UTC
+
+The repository metadata snapshot fetched at 00:52:01 UTC identifies the repository as public and records `main` at `ee46ebf0ee11bef73a4eb12e5817d39cd0504cea`. The Git tree at that revision contains nonempty `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `SECURITY.md`, and `LICENSE`, along with the earlier revision of this note. The acceptance receipt at `evidence/work-packages/PAPER-19.01.json` is still pending. [Exact source tree](https://github.com/Pick-Your-AI/pick-your-ai-papers/tree/ee46ebf0ee11bef73a4eb12e5817d39cd0504cea)
+
+The issue-metadata rows below record the December 12 comparison as reported. The original issue response is unavailable for independent replay.
+
+| Check | Reported snapshot result | Source |
+| --- | --- | --- |
+| Stable issue identities and scopes | The report lists 170 open issues. Each of the 165 planned records had a unique stable marker, matched the committed issue map by node ID, issue number and URL, and passed the scope digest and canonical issue-body checks. The five unmarked issues fell outside the planned baseline. | [Pinned backlog](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/ee46ebf0ee11bef73a4eb12e5817d39cd0504cea/planning/project-backlog.json), [pinned issue map](https://github.com/Pick-Your-AI/pick-your-ai-papers/blob/ee46ebf0ee11bef73a4eb12e5817d39cd0504cea/planning/issue-map.json), [repository issues](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues) |
+| Native relationships | The December 12 report records 164 matching internal parent pointers and a matching external parent pointer for the program. It reports that the complete incoming blocker lists for all 165 planned records matched all 270 declared edges, with zero missing or additional edges. It lists #150 as #151's parent and zero incoming blockers for #151. | [Work package #151](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/151), [external parent Research #509](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/509) |
+| Project configuration and access | The snapshot covers repository and issue metadata. Current Project #9 fields, saved views, membership and access roles, repository team grants, effective rules, and hosted check results for this revision still need readback. The December 8 read found a Project title that differed from the specification, confirmed the expected field definitions, and could not read the saved views. | [Dated Project receipt](../../planning/project-ui-readback.json), [dated repository receipt](../../planning/repository-readback.json) |
+
+To check a retained issue snapshot against the planning baseline, use `github_support.issue_index` on the snapshot's issues and `github_support.records` on the pinned backlog. For each record, compare the issue-map identity, `github_support.digest`, and `verify_github.issue_body_problems`. Compare the parent URL with the issue map or the external program parent. Confirm that each `blockedBy` connection has no next page, then compare its URLs to the declared prerequisites resolved through the issue map. [Comparison helpers](../../scripts/github_support.py), [body verifier](../../scripts/verify_github.py)
+
+The two offline boundary cases below passed again with the December 12 source tree. Even with both planning readbacks and a synthetic local receipt present, the audit rejected establishment when the repository response was unavailable and when the Project response was missing. Current Project configuration requires its own remote readback. [Audit entry point](../../scripts/verify_github.py)
+
+The acceptance packet still needs current access and Project evidence, a reviewed validation contract for the receipt, and an identified independent reviewer’s dated disposition at the exact revision. The receipt records checked criteria, failures and limitations. Obtain the native assignee’s disposition and any applicable rights and receiving-owner decisions before changing issue or Project state. [Receipt contracts](../../evidence/README.md#pending-work-package-observation-receipts), [contribution rules](../../CONTRIBUTING.md#acceptance-and-closure)
+
+## Native dependency verification — 2026-12-13 UTC
+
+The repository issue snapshot fetched at `2026-12-13T17:30:25.354243Z` lists #156 in #151's outgoing `blocking` connection and #151 in #156's incoming `blockedBy` connection. Both lists were read in full. #151's incoming blocker list was also complete and empty. [Work package #151](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/151), [dependent #156](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/156)
+
+## Direct API readback — 2026-12-08 UTC
 
 These responses were collected separately, not as an atomic transaction; comparison completed at 14:18:17 UTC. Private rosters, collaborator roles, extra field names and item-level field values are not published here. Current scope is repository/governance presence, the baseline issue identity/parent graph, and the accessible Project metadata/field definitions.
 
@@ -23,7 +45,7 @@ For the issue comparison, the GraphQL query selected `repository.issues(first:10
 
 The README and setup receipts contain setup-era claims about pending merge, empty assignees and blocked configuration. Those dated statements cannot substitute for the fresh results above. Neither a current field-definition match nor local files establish the inaccessible views/access state. No canonical planning, generated docs, assignments, Project fields or settings were changed.
 
-## Current delivery and acceptance limits
+## Delivery and acceptance limits — 2026-12-08 UTC
 
 Related open work stays separate: #170 concerns planning tests; #171 concerns the audience outcome; #172/#173 concern other work-package notes/receipts; #181 registers only their two pending receipt paths. None supplies a PAPER-19.01 acceptance receipt. No acceptance comment or such receipt was observed for #151 on this readback. Existing strict JSON registration is preserved.
 
