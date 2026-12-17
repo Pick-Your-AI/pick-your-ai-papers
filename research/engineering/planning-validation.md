@@ -4,7 +4,7 @@
 
 This note records offline validation of the repository planning baseline at signed `12a9948799ed73e6efe468418e9d339dc5a1ff14`. The run used Python 3.12.3 from a clean checkout on 2026-12-02 UTC. The dated [work-package receipt](../../evidence/work-packages/PAPER-19.02.json) records the exact commands, observed diagnostics, artifact hashes, and review disposition. [Signed source commit](https://github.com/Pick-Your-AI/pick-your-ai-papers/commit/12a9948799ed73e6efe468418e9d339dc5a1ff14)
 
-The canonical package belongs to `PAPER-19` and is required for Foundation. The live issue is #152 under #150, with CompleteDotTech as sole assignee from event `38022211904`. Canonical planning and native issue ownership are separate records. [Issue #152](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/152) · [Native parent #150](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/150) · [Assignment event](https://api.github.com/repos/Pick-Your-AI/pick-your-ai-papers/issues/events/38022211904)
+The canonical package belongs to `PAPER-19` and is required for Foundation. On 2026-12-02 UTC, #152 (under #150) had CompleteDotTech as sole assignee from event `38022211904`; live ownership is read separately from the issue. Canonical planning and native issue ownership are separate records. [Issue #152](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/152) · [Native parent #150](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/150) · [Assignment event](https://api.github.com/repos/Pick-Your-AI/pick-your-ai-papers/issues/events/38022211904)
 
 ## What the checks establish
 

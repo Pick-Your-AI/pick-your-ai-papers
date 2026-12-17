@@ -36,7 +36,7 @@
   },
   "deliverable": {
     "path": "research/engineering/planning-validation.md",
-    "sha256": "8d72c154d7d6d62839e312793b388e0aca84b1b9eccc511724f28de0708b2abe"
+    "sha256": "c85ad3fb969520027ecf2f68540bb68267da41902144d64d88ed4f851f214bc7"
   },
   "execution": {
     "python": "Python 3.12.3",
