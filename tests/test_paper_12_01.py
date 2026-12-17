@@ -15,7 +15,7 @@ SCRIPT = ROOT / "scripts" / "check_fictional_timeline.py"
 FIXTURE = ROOT / "tests" / "fixtures" / "paper_12_01"
 sys.path.insert(0, str(SCRIPT.parent))
 
-from check_fictional_timeline import date_limits, evaluate
+from check_fictional_timeline import date_limits, evaluate, place_milestone
 
 
 class TimelineTests(unittest.TestCase):
@@ -266,7 +266,6 @@ class TimelineTests(unittest.TestCase):
             self.result()
 
     def test_wholly_outside_conflicting_reports_are_excluded(self):
-        from scripts.check_fictional_timeline import place_milestone, date_limits
         reports = [{"date": d, "source": {}, "verification": "independent_match"} for d in ("1950-02", "1950-04")]
         self.assertEqual(place_milestone(reports, date_limits(["1930-01-01", "1949-12-31"])), ("outside_scope", None))
 
