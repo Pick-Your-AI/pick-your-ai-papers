@@ -1,0 +1,9 @@
+# Showcase overrides (content only; colours and fonts come from the skill's brand data).
+for: Pick-Your-AI/pick-your-ai-papers
+icon: assets/icon.png
+chips:
+  key:
+    - Scholarly index
+  attrs:
+    - Python
+    - MIT
