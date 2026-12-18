@@ -3,7 +3,7 @@
  "evidence": {
   "config_sha256": "300b5450ece5975a6c6b35a7550fd3e8921fad5cd5d31a727fdd69af2f4db4e1",
   "inputs": {
-   "description": "Source-linked AI literature, methods, authors, labs, scholarly evidence and reproducibility planning for Pick Your AI.",
+   "description": "Track source-linked AI literature, methods, authors, labs, scholarly evidence and reproducibility for Pick Your AI.",
    "icon_sha256": "522a1e70e9df7b3fde1d190b00adfd95b931cfcfba600991a43439166accc6d1",
    "language": "Python",
    "license": "MIT",
@@ -14,19 +14,17 @@
     "ai",
     "knowledge-graph",
     "papers",
+    "pick-your-ai",
+    "python",
     "reproducibility",
     "research",
-    "scholarly-metadata"
+    "scholarly-metadata",
+    "workspace"
    ],
    "type": "workspace",
    "visibility": "public"
   },
-  "missing": [
-   "generation:docs/images/banner.png",
-   "generation:docs/images/card.svg",
-   "staged:docs/images/banner.png",
-   "staged:docs/images/card.svg"
-  ],
+  "missing": [],
   "outputs": {
    "README.md": {
     "sha256": "9bfbaf30d9eb5dce59b3afc41408828d8132eabf840a8dea43eb66339c0afc0d"
@@ -42,9 +40,9 @@
   "scope": "recorded-outputs",
   "version": 1
  },
- "fingerprint": "9f0bbafd80dda8c135db73fa1f33b038b0f1eb72e56636162c8274a1c33fcd83",
+ "fingerprint": "4b0a44279452bcf3a1d5cfe7b7313a1fd737980fa20928f8b36e3fe7bb4bd047",
  "inputs": {
-  "description": "Source-linked AI literature, methods, authors, labs, scholarly evidence and reproducibility planning for Pick Your AI.",
+  "description": "Track source-linked AI literature, methods, authors, labs, scholarly evidence and reproducibility for Pick Your AI.",
   "icon_sha256": "522a1e70e9df7b3fde1d190b00adfd95b931cfcfba600991a43439166accc6d1",
   "language": "Python",
   "license": "MIT",
@@ -55,9 +53,12 @@
    "ai",
    "knowledge-graph",
    "papers",
+   "pick-your-ai",
+   "python",
    "reproducibility",
    "research",
-   "scholarly-metadata"
+   "scholarly-metadata",
+   "workspace"
   ],
   "type": "workspace",
   "visibility": "public"
@@ -100,7 +101,7 @@
      "text": "MIT"
     }
    ],
-   "fingerprint": "834a19dd4da4ff0ff2dcaa60cdf7cc9da1d2982ac9299c20378f71ad61a32022",
+   "fingerprint": "4b0a44279452bcf3a1d5cfe7b7313a1fd737980fa20928f8b36e3fe7bb4bd047",
    "icon_source": "override",
    "px": [
     2560,
@@ -108,32 +109,22 @@
    ],
    "repository_id": 1430404173,
    "scale": 2,
-   "sha256": "44c0415481cbb7cab0704fdb490bba9e32b402824ee7c988e753edfebdaa4ade",
-   "staged_description": {
-    "live_description_sha256": "2ee08b5f331987004ede71a9a609e30a84472c01787053b0c855f8c8d3b70bf3",
-    "sha256": "438d064d256e3344de0777ebb8c01905fb89ab517243144f897b99247055e0b7",
-    "text": "Track source-linked AI literature, methods, authors, labs, scholarly evidence and reproducibility for Pick Your AI."
-   }
+   "sha256": "44c0415481cbb7cab0704fdb490bba9e32b402824ee7c988e753edfebdaa4ade"
   },
   "card.svg": {
    "bytes": 26887,
-   "fingerprint": "834a19dd4da4ff0ff2dcaa60cdf7cc9da1d2982ac9299c20378f71ad61a32022",
+   "fingerprint": "4b0a44279452bcf3a1d5cfe7b7313a1fd737980fa20928f8b36e3fe7bb4bd047",
    "repository_id": 1430404173,
-   "sha256": "17b14e6c3cebdadbc1029257d53c66ebf430e55fdb6b4e550169ccc180ef94b8",
-   "staged_description": {
-    "live_description_sha256": "2ee08b5f331987004ede71a9a609e30a84472c01787053b0c855f8c8d3b70bf3",
-    "sha256": "438d064d256e3344de0777ebb8c01905fb89ab517243144f897b99247055e0b7",
-    "text": "Track source-linked AI literature, methods, authors, labs, scholarly evidence and reproducibility for Pick Your AI."
-   }
+   "sha256": "17b14e6c3cebdadbc1029257d53c66ebf430e55fdb6b4e550169ccc180ef94b8"
   }
  },
  "provenance": {
-  "fingerprint": "9f0bbafd80dda8c135db73fa1f33b038b0f1eb72e56636162c8274a1c33fcd83",
+  "fingerprint": "4b0a44279452bcf3a1d5cfe7b7313a1fd737980fa20928f8b36e3fe7bb4bd047",
   "first_run_at": "2026-12-18T02:06:52Z",
-  "last_changed_at": "2026-12-18T02:08:50Z",
-  "last_run_at": "2026-12-18T02:08:50Z",
+  "last_changed_at": "2026-12-18T20:19:58Z",
+  "last_run_at": "2026-12-18T20:19:58Z",
   "publisher": "CompleteTech LLC",
-  "run_count": 2,
+  "run_count": 3,
   "skill": "github-showcase-skill",
   "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
   "skill_version": "1.0.0",
