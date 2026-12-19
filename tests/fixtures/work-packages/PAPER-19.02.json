@@ -1,0 +1,376 @@
+{
+  "schema_version": 1,
+  "work_package": "PAPER-19.02",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/152",
+  "native_parent": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/150",
+  "recorded_utc_date": "2000-01-01",
+  "receipt_status": "validation_recorded_candidate_blocked_acceptance_pending",
+  "source": {
+    "commit": "1111111111111111111111111111111111111111",
+    "commit_url": "https://example.org/synthetic",
+    "tree": "1111111111111111111111111111111111111111",
+    "github_signature": {
+      "verified": false,
+      "reason": "SYNTHETIC TEST ONLY"
+    },
+    "git_blob_ids": {
+      ".github/workflows/ci.yml": "1111111111111111111111111111111111111111",
+      "scripts/validate_plan.py": "1111111111111111111111111111111111111111",
+      "scripts/validate_research.py": "1111111111111111111111111111111111111111",
+      "scripts/render_docs.py": "1111111111111111111111111111111111111111",
+      "scripts/build_project_spec.py": "1111111111111111111111111111111111111111",
+      "tests/test_plan.py": "1111111111111111111111111111111111111111",
+      "planning/project-backlog.json": "1111111111111111111111111111111111111111",
+      "planning/coverage-matrix.json": "1111111111111111111111111111111111111111",
+      "planning/decision-register.json": "1111111111111111111111111111111111111111",
+      "planning/release-manifest.json": "1111111111111111111111111111111111111111",
+      "planning/github-receipt.json": "1111111111111111111111111111111111111111"
+    }
+  },
+  "native_ownership_observation": {
+    "issue_state": "SYNTHETIC TEST ONLY",
+    "sole_assignee": "SYNTHETIC TEST ONLY",
+    "assignment_event": 0,
+    "assignment_utc": "2000-01-01T00:00:00Z",
+    "assignment_url": "https://example.org/synthetic"
+  },
+  "deliverable": {
+    "path": "research/engineering/planning-validation.md",
+    "sha256": "cef79b587d9d1840883d4ff17499ee3198f091d41f953f6565105c6c151918fd"
+  },
+  "execution": {
+    "python": "SYNTHETIC TEST ONLY",
+    "working_directory": "SYNTHETIC TEST ONLY",
+    "synthetic_fixtures": {
+      "isolation": "SYNTHETIC TEST ONLY",
+      "cases": {
+        "missing-package": {
+          "change": "SYNTHETIC TEST ONLY",
+          "expected_exit_code": 0,
+          "command": "SYNTHETIC TEST ONLY",
+          "started_utc": "2000-01-01T00:00:00Z",
+          "finished_utc": "2000-01-01T00:00:00Z",
+          "exit_code": 0,
+          "observed": [
+            "SYNTHETIC TEST ONLY"
+          ]
+        },
+        "invalid-options": {
+          "change": "SYNTHETIC TEST ONLY",
+          "expected_exit_code": 0,
+          "command": "SYNTHETIC TEST ONLY",
+          "started_utc": "2000-01-01T00:00:00Z",
+          "finished_utc": "2000-01-01T00:00:00Z",
+          "exit_code": 0,
+          "observed": [
+            "SYNTHETIC TEST ONLY"
+          ]
+        },
+        "stale-count": {
+          "change": "SYNTHETIC TEST ONLY",
+          "expected_exit_code": 0,
+          "command": "SYNTHETIC TEST ONLY",
+          "started_utc": "2000-01-01T00:00:00Z",
+          "finished_utc": "2000-01-01T00:00:00Z",
+          "exit_code": 0,
+          "observed": [
+            "SYNTHETIC TEST ONLY"
+          ]
+        },
+        "stale-mapping": {
+          "change": "SYNTHETIC TEST ONLY",
+          "expected_exit_code": 0,
+          "command": "SYNTHETIC TEST ONLY",
+          "started_utc": "2000-01-01T00:00:00Z",
+          "finished_utc": "2000-01-01T00:00:00Z",
+          "exit_code": 0,
+          "observed": [
+            "SYNTHETIC TEST ONLY"
+          ]
+        },
+        "stale-docs": {
+          "change": "SYNTHETIC TEST ONLY",
+          "structural_check": {
+            "command": "SYNTHETIC TEST ONLY",
+            "started_utc": "2000-01-01T00:00:00Z",
+            "finished_utc": "2000-01-01T00:00:00Z",
+            "exit_code": 0,
+            "observed": [
+              "SYNTHETIC TEST ONLY"
+            ]
+          },
+          "stale_check": {
+            "command": "SYNTHETIC TEST ONLY",
+            "started_utc": "2000-01-01T00:00:00Z",
+            "finished_utc": "2000-01-01T00:00:00Z",
+            "exit_code": 0,
+            "observed": [
+              "SYNTHETIC TEST ONLY"
+            ]
+          },
+          "first_render": {
+            "command": "SYNTHETIC TEST ONLY",
+            "started_utc": "2000-01-01T00:00:00Z",
+            "finished_utc": "2000-01-01T00:00:00Z",
+            "exit_code": 0,
+            "observed": [
+              "SYNTHETIC TEST ONLY"
+            ]
+          },
+          "generated_docs_sha256": {
+            "docs/DELIVERY_PLAN.md": "1111111111111111111111111111111111111111111111111111111111111111",
+            "docs/BACKLOG.md": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "second_render": {
+            "command": "SYNTHETIC TEST ONLY",
+            "started_utc": "2000-01-01T00:00:00Z",
+            "finished_utc": "2000-01-01T00:00:00Z",
+            "exit_code": 0,
+            "observed": [
+              "SYNTHETIC TEST ONLY"
+            ]
+          },
+          "repeated_render_identical": false,
+          "recovery_check": {
+            "command": "SYNTHETIC TEST ONLY",
+            "started_utc": "2000-01-01T00:00:00Z",
+            "finished_utc": "2000-01-01T00:00:00Z",
+            "exit_code": 0,
+            "observed": [
+              "SYNTHETIC TEST ONLY"
+            ]
+          },
+          "expected_exit_codes": {
+            "structural_check": 0,
+            "stale_check": 0,
+            "first_render": 0,
+            "second_render": 0,
+            "recovery_check": 0
+          }
+        }
+      }
+    },
+    "signed_generated_docs_sha256": {
+      "docs/DELIVERY_PLAN.md": "1111111111111111111111111111111111111111111111111111111111111111",
+      "docs/BACKLOG.md": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "unexpected_failures": [
+      "SYNTHETIC TEST ONLY"
+    ],
+    "signed_base_suite": {
+      "validate_plan": {
+        "command": "SYNTHETIC TEST ONLY",
+        "started_utc": "2000-01-01T00:00:00Z",
+        "finished_utc": "2000-01-01T00:00:00Z",
+        "exit_code": 0,
+        "observed": [
+          "SYNTHETIC TEST ONLY"
+        ]
+      },
+      "validate_research": {
+        "command": "SYNTHETIC TEST ONLY",
+        "started_utc": "2000-01-01T00:00:00Z",
+        "finished_utc": "2000-01-01T00:00:00Z",
+        "exit_code": 0,
+        "observed": {
+          "status": "SYNTHETIC TEST ONLY",
+          "mode": "SYNTHETIC TEST ONLY",
+          "counts": {
+            "records": 0,
+            "sources": 0,
+            "edges": 0,
+            "checks": 0,
+            "experiments": 0,
+            "eligible_records": 0,
+            "published_records": 0
+          },
+          "errors": []
+        }
+      },
+      "check_generated_docs": {
+        "command": "SYNTHETIC TEST ONLY",
+        "started_utc": "2000-01-01T00:00:00Z",
+        "finished_utc": "2000-01-01T00:00:00Z",
+        "exit_code": 0,
+        "observed": [
+          "SYNTHETIC TEST ONLY"
+        ]
+      },
+      "check_project_spec": {
+        "command": "SYNTHETIC TEST ONLY",
+        "started_utc": "2000-01-01T00:00:00Z",
+        "finished_utc": "2000-01-01T00:00:00Z",
+        "exit_code": 0,
+        "observed": [
+          "SYNTHETIC TEST ONLY"
+        ]
+      },
+      "run_unittests": {
+        "command": "SYNTHETIC TEST ONLY",
+        "started_utc": "2000-01-01T00:00:00Z",
+        "finished_utc": "2000-01-01T00:00:00Z",
+        "exit_code": 0,
+        "observed": [
+          "SYNTHETIC TEST ONLY"
+        ],
+        "test_count": 0
+      },
+      "publication_guard": {
+        "command": "SYNTHETIC TEST ONLY",
+        "started_utc": "2000-01-01T00:00:00Z",
+        "finished_utc": "2000-01-01T00:00:00Z",
+        "exit_code": 0,
+        "observed": {
+          "status": "SYNTHETIC TEST ONLY",
+          "counts": {
+            "records": 0,
+            "sources": 0,
+            "edges": 0,
+            "checks": 0,
+            "experiments": 0,
+            "eligible_records": 0,
+            "published_records": 0
+          },
+          "unmet_checks": 0
+        },
+        "expected_exit_code": 0
+      }
+    },
+    "candidate_with_deliverables": {
+      "plan": {
+        "command": "SYNTHETIC TEST ONLY",
+        "started_utc": "2000-01-01T00:00:00Z",
+        "finished_utc": "2000-01-01T00:00:00Z",
+        "exit_code": 0,
+        "observed": [
+          "SYNTHETIC TEST ONLY"
+        ]
+      },
+      "research": {
+        "command": "SYNTHETIC TEST ONLY",
+        "started_utc": "2000-01-01T00:00:00Z",
+        "finished_utc": "2000-01-01T00:00:00Z",
+        "exit_code": 0,
+        "observed": {
+          "status": "SYNTHETIC TEST ONLY",
+          "counts": {
+            "records": 0,
+            "sources": 0,
+            "edges": 0,
+            "checks": 0,
+            "experiments": 0,
+            "eligible_records": 0,
+            "published_records": 0
+          },
+          "error_count": 0,
+          "unregistered_json_errors": [
+            "SYNTHETIC TEST ONLY"
+          ]
+        }
+      },
+      "render": {
+        "command": "SYNTHETIC TEST ONLY",
+        "started_utc": "2000-01-01T00:00:00Z",
+        "finished_utc": "2000-01-01T00:00:00Z",
+        "exit_code": 0,
+        "observed": [
+          "SYNTHETIC TEST ONLY"
+        ]
+      },
+      "project_spec": {
+        "command": "SYNTHETIC TEST ONLY",
+        "started_utc": "2000-01-01T00:00:00Z",
+        "finished_utc": "2000-01-01T00:00:00Z",
+        "exit_code": 0,
+        "observed": [
+          "SYNTHETIC TEST ONLY"
+        ]
+      },
+      "unit": {
+        "command": "SYNTHETIC TEST ONLY",
+        "started_utc": "2000-01-01T00:00:00Z",
+        "finished_utc": "2000-01-01T00:00:00Z",
+        "exit_code": 0,
+        "test_count": 0,
+        "observed": [
+          "SYNTHETIC TEST ONLY"
+        ],
+        "failures": 0,
+        "failure_traces_with_registration_diagnostic": 0
+      },
+      "publication": {
+        "command": "SYNTHETIC TEST ONLY",
+        "started_utc": "2000-01-01T00:00:00Z",
+        "finished_utc": "2000-01-01T00:00:00Z",
+        "exit_code": 0,
+        "observed": {
+          "status": "SYNTHETIC TEST ONLY",
+          "counts": {
+            "records": 0,
+            "sources": 0,
+            "edges": 0,
+            "checks": 0,
+            "experiments": 0,
+            "eligible_records": 0,
+            "published_records": 0
+          },
+          "error_count": 0,
+          "unregistered_json_errors": [
+            "SYNTHETIC TEST ONLY"
+          ]
+        }
+      },
+      "path_isolation_control": {
+        "command": "SYNTHETIC TEST ONLY",
+        "markdown_only_exit_code": 0,
+        "after_adding_empty_json_object_exit_code": 0,
+        "after_adding_empty_json_object_errors": [
+          "SYNTHETIC TEST ONLY"
+        ]
+      }
+    }
+  },
+  "planning_observations": {
+    "coverage": {
+      "entries": 0,
+      "dimensions": 0,
+      "mapped_work_packages": 0,
+      "global_literature_denominator": null,
+      "package_mapping": "SYNTHETIC TEST ONLY"
+    },
+    "decision_count": 0,
+    "decision_for_package": "SYNTHETIC TEST ONLY",
+    "release_phase_requiring_package": "SYNTHETIC TEST ONLY",
+    "accepted_release": null,
+    "recorded_global_issue_readback_verified": false,
+    "renderer_output_for_package_id": "SYNTHETIC TEST ONLY"
+  },
+  "criteria": [
+    {
+      "criterion": "SYNTHETIC TEST ONLY",
+      "disposition": "SYNTHETIC TEST ONLY",
+      "evidence": [
+        "SYNTHETIC TEST ONLY"
+      ]
+    }
+  ],
+  "independent_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_commit": null,
+    "reviewed_utc": null,
+    "scope": null,
+    "checked_criteria": [],
+    "disposition": null,
+    "review_url": null,
+    "required_review_scope": [
+      "SYNTHETIC TEST ONLY"
+    ]
+  },
+  "remaining_gates": [
+    "SYNTHETIC TEST ONLY"
+  ],
+  "limitations": [
+    "SYNTHETIC TEST ONLY"
+  ]
+}
