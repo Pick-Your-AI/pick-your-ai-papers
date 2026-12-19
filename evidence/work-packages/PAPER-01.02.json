@@ -10,7 +10,7 @@
   },
   "crosswalk": {
     "path": "research/scope/ownership-crosswalk.md",
-    "sha256": "ba67e091b5b6a0d9dead61bbc99cafa8a01acc508fad8ce3bd0f66a989d39549"
+    "sha256": "7a1f8a251d858c00cb0be7a565c061604bda40c0085256a0a81b7f98e05b27d4"
   },
   "synthetic_test": {
     "procedure": "Resolve each explicitly associated alias to one work and its exact revision and manifestation. Compare local-ID-only and path-free deduplication with full repository, commit, path and source ID tuples. Check decision and directory ownership independently. Apply each named negative control in isolation to the recorded input.",
@@ -241,6 +241,7 @@
   "limitations": [
     "The receipt binds the proposed crosswalk bytes. Independent acceptance still requires an eligible reviewer and the exact immutable revision.",
     "Fixture assertions cover the fictional identities and decision references only. They do not establish scientific support, reproduction, rights, publication eligibility or receiving-owner acceptance.",
-    "The existing research validator rejects the mandated receipt path as unregistered. This diagnostic is unresolved within the approved two-file scope."
+    "The disposition and checks fields preserve the 2026-12-02 candidate observations at 7ac405b6cb83ebbd7c54eba7a8adf254d3810b82 against signed base 12a9948799ed73e6efe468418e9d339dc5a1ff14. PR #181 (af0ca30cb35627dc1436ec6f954fccad8024ee26) registered this exact pending receipt format on 2026-12-08 under schemas/work-package-01.02.schema.json.",
+    "This observation receipt remains outside the scholarly checks, reviews, experiments, and publication registries."
   ]
 }
