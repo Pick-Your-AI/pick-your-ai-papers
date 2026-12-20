@@ -513,10 +513,16 @@ def validate(root: Path, publication=False):
     index(graph['edges'], 'graph edges')
     records = {path: data for path, data in documents.items() if path.startswith('catalog/proposals/')}
     by_id = {}
+    identity_paths = {}
     for path, record in records.items():
         if record['record_id'] in by_id:
             errors.append(path + ': duplicate scholarly record id')
         by_id[record['record_id']] = record
+        for kind in ('work', 'revision', 'manifestation'):
+            identity = record[kind]['id']
+            first_path = identity_paths.setdefault(identity, path)
+            if first_path != path:
+                errors.append(f'{path}: duplicate {kind} identity {identity} also used by {first_path}')
     by_revision = {r['revision']['id']: r for r in records.values()}
     stats.update(records=len(records), sources=len(sources), edges=len(graph['edges']),
                  checks=len(checks), experiments=len(experiments),
@@ -524,8 +530,6 @@ def validate(root: Path, publication=False):
                  published_records=sum(r['publication_status'] == 'published' for r in records.values()))
     if not records:
         errors.append('catalog/proposals: no scholarly records; empty validation cannot establish readiness')
-    if len({r['work']['id'] for r in records.values()}) != len(records):
-        errors.append('catalog/proposals: duplicate work identity')
     all_ids = [*sources, *rights, *checks, *reviews, *experiments, *receipts, *events]
     if len(all_ids) != len(set(all_ids)):
         errors.append('registries: identifiers collide across evidence registries')
