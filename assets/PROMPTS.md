@@ -27,6 +27,8 @@ inks, without a tile or glow. Do not render the repository name in the image.
 SURFACE RULES (strict): the background is ONE flat solid #F0FDFA, perfectly uniform edge to edge: no vignette, texture, gradient, shadow, glow or noise. Draw the glyph with flat, uniform-width strokes in #0F766E only, no fills except exactly one small filled spark in #B45309. Use no other colours. One single glyph, centred, nothing near the edges. No text, letters, numbers, logos or marks.
 ```
 
-## docs/images/card.svg
+## Deterministic showcase surfaces (`docs/images/banner.png`, `docs/images/card.svg`, `assets/social-preview.png`)
 
-Made by the showcase tool; see `docs/images/.showcase.json`. One edit by hand: the language dot was changed from `#3572A5` (GitHub's colour for Python) to the brand kit's teal 300, `#5EEAD4`. Regenerating the card restores the old colour, so make the same change again.
+- Date (UTC): 2026-12-18
+- Tool: `github-showcase-skill` `showcase.py 1.0.0` (`ct-std-v1`) using the single-amber Pick Your AI brand configuration (`config_sha256: 300b5450ece5975a6c6b35a7550fd3e8921fad5cd5d31a727fdd69af2f4db4e1`) and `assets/icon.png` above.
+- `docs/images/card.svg` now uses the brand kit's teal 300 (`#5EEAD4`) language dot natively from the operator brand configuration with zero hand edits, preserving `brand-check` compliance. Exact digests and layout metadata are recorded in `docs/images/.showcase.json`.
