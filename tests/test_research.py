@@ -159,6 +159,32 @@ class ResearchValidationTests(unittest.TestCase):
         self.write(self.proposal, record)
         self.assert_rejected('identity mismatch')
 
+    def test_two_works_cannot_share_revision_or_manifestation_nodes(self):
+        record = self.read(self.proposal)
+        other_path = 'catalog/proposals/arxiv-2104.08663.json'
+        other = self.read(other_path)
+        graph = self.read('research/graph.json')
+        evidence = self.read('evidence/research-evidence.json')
+        # Keep the synthetic mutation unresolved, without borrowing either work's checks.
+        evidence['checks'] = [c for c in evidence['checks'] if c['id'] not in record['citation_check_ids']]
+        record.update(citation_verification='unresolved', citation_check_ids=[])
+        for entry in record['field_evidence']:
+            entry['check_id'] = None
+        for kind in ('revision', 'manifestation'):
+            old = record[kind]['id']
+            record[kind]['id'] = other[kind]['id']
+            graph['nodes'] = [node for node in graph['nodes'] if node['id'] != old]
+            for edge in graph['edges']:
+                if edge['object'] == old:
+                    edge.update(object=other[kind]['id'], assertion_level='source_asserted', check_ids=[])
+        self.write(self.proposal, record)
+        self.write('research/graph.json', graph)
+        self.write('evidence/research-evidence.json', evidence)
+        errors = self.errors()
+        for kind in ('revision', 'manifestation'):
+            message = f'duplicate {kind} identity {other[kind]["id"]}'
+            self.assertTrue(any(message in e and self.proposal in e and other_path in e for e in errors), errors)
+
     def test_false_author_resolution_is_rejected(self):
         record = self.read(self.proposal)
         record['authors'][0]['entity_id'] = 'person.invented'
