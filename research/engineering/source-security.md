@@ -2,7 +2,7 @@
 
 **PAPER-19.03 · 2026-12-08 · Partial evidence; acceptance pending**
 
-This note advances [#153](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/153) for the ordinary local scholarly metadata validator at main `67a50c68b94cfbac24d6cbc8f500a2c9a26aa820`. It documents inspected controls and benign observations, not a completed adversarial assessment. No matching canonical note, receipt or donor was found in the checked local branches/live PRs. The required `evidence/work-packages/PAPER-19.03.json` remains absent pending a genuine independent acceptance receipt and separately reviewed validation contract; the strict registry is unchanged.
+This note advances [#153](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/153) for the ordinary local scholarly metadata validator at main `67a50c68b94cfbac24d6cbc8f500a2c9a26aa820` (with offline adversarial tests and pending receipt registration updated through `eebfd88bc39a6dde02ad159cb4769c933fdcc6c0`). It documents inspected controls, benign observations, and offline adversarial regression results; independent human acceptance remains pending at `evidence/work-packages/PAPER-19.03.json` under `schemas/work-package-19.03.schema.json`.
 
 ## Scope and assumptions
 
@@ -79,7 +79,7 @@ Continue using reviewed local code/schemas, permitted metadata/links, field-leve
 
 Focus further review on `scripts/validate_research.py` (file reads, finite parser and diagnostics), `schemas/` (trusted assertion vocabulary), `SECURITY.md` (permitted material/private reporting), and the actual future consumer/workflow (if any). Questions still open include future ingestion exposure, resource limits, filesystem isolation and which consumers will read external text; none is assumed deployed.
 
-This update leaves `Partial evidence; acceptance pending` intact and keeps `evidence/work-packages/PAPER-19.03.json` absent pending a genuine independent acceptance receipt and a separately reviewed validation contract (`WORK_PACKAGE_RECEIPTS` unchanged). Current hosted checks, native assignment/owner disposition, broader empirical work and an independent reviewer receipt at the exact revision remain separate gates. No reviewer agent, acceptance JSON, registry exception, Project update, scholarly promotion or operating-service claim is introduced.
+This update leaves `Partial evidence; acceptance pending` intact and records observed offline validation and adversarial test results in `evidence/work-packages/PAPER-19.03.json` under the pending-review contract `schemas/work-package-19.03.schema.json` (where `independent_review.status` remains `"pending"` and `reviewer` remains `null`). Current hosted checks, native assignment/owner disposition, broader empirical work and an independent reviewer receipt at the exact revision remain separate gates. No reviewer acceptance, Project update, scholarly promotion or operating-service claim is introduced.
 
 ### Acceptance handoff for PAPER-19.03 (2026-12-12)
 
@@ -90,11 +90,11 @@ The later [adversarial regression tests](#adversarial-regression-tests-paper-190
 (#260) guard selected Python APIs only; they are not a fixture receipt and do
 not change the open items below.
 
-- **Static inspection.** At `ee46ebf0ee11bef73a4eb12e5817d39cd0504cea`,
-  the validator loads registered local JSON and schemas and checks source
-  locators as data. `evidence/work-packages/PAPER-19.03.json` is absent. The
-  receipt registry has no entry for that path, so a receipt placed there would
-  fail validation under the current contract. See the
+- **Pending observation receipt.** `evidence/work-packages/PAPER-19.03.json`
+  records the dated offline validation and adversarial regression results
+  bound to this deliverable's SHA256 under `schemas/work-package-19.03.schema.json`,
+  with `independent_review.status` fixed to `"pending"` until an independent
+  reviewer records their disposition. See the
   [work-package receipt rules](../../evidence/README.md#pending-work-package-observation-receipts).
 - **Offline checks.** At the same revision, Python 3.12.3 passed
   `scripts/validate_plan.py`, `scripts/validate_research.py`,
