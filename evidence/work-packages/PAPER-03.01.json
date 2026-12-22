@@ -1,7 +1,7 @@
 {
   "work_package": "PAPER-03.01",
   "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/23",
-  "observed_utc": "2026-12-14T00:31:32.715502+00:00",
+  "observed_utc": "2026-12-22T21:10:57Z",
   "state": "draft_pending_independent_review",
   "dependency": {
     "pr": "https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/198",
@@ -10,7 +10,7 @@
   },
   "deliverable": {
     "path": "research/identity/work-manifestation.md",
-    "sha256": "a17fb260324f0e5093bfac1a4b4b1d74562b67716dac299e4790df13a5d16a08"
+    "sha256": "f514a11b2a5b6efda3e9cc3cfc56a553bfbdbb85d2d6bd0e43f0aaf9065c7ae3"
   },
   "reviewer": null,
   "reviewed_commit": null,
@@ -19,11 +19,11 @@
     "cases": [
       {
         "id": "preprint-journal",
-        "observed": "one asserted work, two manifestations"
+        "observed": "one asserted work, three revisions, three manifestations, and two attached artifacts retained"
       },
       {
         "id": "journal-revisions",
-        "observed": "distinct editions retained"
+        "observed": "distinct revision, manifestation, and edition IDs retained for journal v1 and v2; cross-revision manifestation reuse rejected"
       },
       {
         "id": "alias-retarget",
