@@ -10,6 +10,7 @@
 - [Research method](docs/RESEARCH_METHOD.md): intake and claim-evidence distinctions.
 - [Publication rights](docs/PUBLICATION_RIGHTS.md): source-material and operation-specific rights boundaries.
 - [Security](SECURITY.md): untrusted-source and workflow security rules.
+- [External text readers](docs/EXTERNAL_TEXT_READERS.md): reader inventory and evaluation candidates.
 - [Validation](docs/VALIDATION.md): local checks and their limits.
 
 ## Contracts and dictionary
