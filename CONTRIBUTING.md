@@ -33,7 +33,7 @@ Repository access comes through teams. These files do not grant a collaborator o
 
 Native GitHub Assignees are the source of truth. Planning role descriptions describe the expertise required, not an assignment or permission. Preserve live assignees and delegation.
 
-Every PR to `main` needs an approval from someone other than the author, including approval of the latest push. Follow required checks and current branch protections. A local automated review or another agent's review does not create that GitHub approval. Include the exact commit, review scope and unresolved gaps in any acceptance receipt.
+Every PR to `main` needs approvals from two different reviewers other than the author, including approval of the latest push. Follow required checks and current branch protections. A local automated review or another agent's review does not satisfy these GitHub review requirements. Include the exact commit, review scope and unresolved gaps in any acceptance receipt.
 
 ## Validation
 
