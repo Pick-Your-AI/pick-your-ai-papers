@@ -14,7 +14,7 @@ This index points to the files that define or constrain terminology in Pick Your
 | `schemas/planning-backlog.schema.json`, `schemas/planning-decisions.schema.json`, `schemas/planning-coverage.schema.json`, `schemas/planning-release.schema.json` | Planning identifiers, decisions, declared coverage and release state. |
 | `schemas/work-package-*.schema.json` | Work-package-specific planning fields; see `tests/fixtures/work-packages/` for synthetic examples. |
 | `docs/IDENTITY_AND_CITATIONS.md` | Identity levels, scholarly identifiers and citation evidence. |
-| `research/graph.json`, `evidence/research-evidence.json`, `evidence/research-events.json`, `evidence/upstream-inspection.json` | Instances of graph edges, evidence checks, review events and upstream inspection observations. |
+| `research/graph.json`, `evidence/research-evidence.json`, `evidence/research-events.json`, `evidence/upstream-inspection.json` | Instances of graph edges (`edges[]`), evidence checks, review events and upstream inspection observations. |
 | `planning/release-manifest.json`, `docs/DELIVERY_PLAN.md` | Canonical phase gates and their generated description. |
 | `docs/RESEARCH_METHOD.md` | Intake stages, source checking, evidence grades and claim interpretation. |
 | `docs/PUBLICATION_RIGHTS.md`, `sources/rights.json` | Source/material/field/use rights boundaries and current scoped observations. |
