@@ -25,7 +25,7 @@ Three optional paths have narrowly scoped contracts:
 | `work-packages/PAPER-19.03.json` | `schemas/work-package-19.03.schema.json` | `research/engineering/source-security.md` |
 
 These contracts describe the historical and pending observation formats proposed in PRs #173,
-#172, and #153. They are not a general receipt format or an exemption for the directory.
+#172, and #268 (advancing issue #153). They are not a general receipt format or an exemption for the directory.
 Every other JSON path still needs its own registered contract. These receipts are
 optional; when present, the normal `validate_research.py` entry point validates
 them, including with `--root`. Unknown fields and missing structure fail closed.

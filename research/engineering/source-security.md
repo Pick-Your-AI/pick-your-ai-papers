@@ -2,7 +2,7 @@
 
 **PAPER-19.03 · 2026-12-08 · Partial evidence; acceptance pending**
 
-This note advances [#153](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/153) for the ordinary local scholarly metadata validator at main `67a50c68b94cfbac24d6cbc8f500a2c9a26aa820` (with offline adversarial tests and pending receipt registration updated through `eebfd88bc39a6dde02ad159cb4769c933fdcc6c0`). It documents inspected controls, benign observations, and offline adversarial regression results; independent human acceptance remains pending at `evidence/work-packages/PAPER-19.03.json` under `schemas/work-package-19.03.schema.json`.
+This note advances [#153](https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/153) for the ordinary local scholarly metadata validator at main `67a50c68b94cfbac24d6cbc8f500a2c9a26aa820` (with offline adversarial tests observed through `eebfd88bc39a6dde02ad159cb4769c933fdcc6c0`, and `PAPER-19.03` receipt registration and schema added in PR [#268](https://github.com/Pick-Your-AI/pick-your-ai-papers/pull/268)). It documents inspected controls, benign observations, and offline adversarial regression results; independent human acceptance remains pending at `evidence/work-packages/PAPER-19.03.json` under `schemas/work-package-19.03.schema.json`.
 
 ## Scope and assumptions
 
@@ -96,7 +96,7 @@ not change the open items below.
   with `independent_review.status` fixed to `"pending"` until an independent
   reviewer records their disposition. See the
   [work-package receipt rules](../../evidence/README.md#pending-work-package-observation-receipts).
-- **Offline checks.** At the same revision, Python 3.12.3 passed
+- **Offline checks.** At `ee46ebf0ee11bef73a4eb12e5817d39cd0504cea`, Python 3.12.3 passed
   `scripts/validate_plan.py`, `scripts/validate_research.py`,
   `scripts/render_docs.py --check`, and `scripts/build_project_spec.py --check`.
   The research run checked four existing records. Its

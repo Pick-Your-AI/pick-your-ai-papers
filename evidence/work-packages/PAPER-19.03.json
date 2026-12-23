@@ -24,7 +24,7 @@
   },
   "deliverable": {
     "path": "research/engineering/source-security.md",
-    "sha256": "e430997ae0f5c82b8b6123a3424c3dd2cb52548b5676b51125f22af207a88282"
+    "sha256": "166d0ac4e151ba4c2c301e83c22e56a66513fdabbdedbe69bfc29525888ac0fb"
   },
   "execution": {
     "python": "Python 3.15.2",
