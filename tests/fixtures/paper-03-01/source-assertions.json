@@ -1,0 +1,79 @@
+{
+  "fixture_edition": "PAPER-03.01-d29-v2",
+  "fictional": true,
+  "source_snapshots": [
+    {
+      "snapshot_id": "fictional-archive-snapshot-1",
+      "issuer": "fictional-archive",
+      "work_assertion": {"relation": "same_work", "work_id": "work:fictional-23"},
+      "revision": {"id": "revision:preprint-v1", "version": "v1"},
+      "manifestation": {
+        "id": "manifestation:preprint-v1",
+        "revision_id": "revision:preprint-v1",
+        "kind": "preprint",
+        "title": "Index of Imaginary Issue Markers"
+      },
+      "edition": {"id": "edition:preprint-v1", "issue": null, "version": "v1"},
+      "artifacts": [
+        {
+          "id": "artifact:preprint-v1-dataset",
+          "revision_id": "revision:preprint-v1",
+          "kind": "dataset",
+          "version": "1.0"
+        }
+      ],
+      "aliases": [
+        {"value": "Record-023", "target": "manifestation:preprint-v1"},
+        {"value": "Archive.Work-023", "target": "work:fictional-23"},
+        {"value": "Archive.Rev-023.v1", "target": "revision:preprint-v1"},
+        {"value": "Record-023.v1", "target": "edition:preprint-v1"},
+        {"value": "Archive.Data-023.v1", "target": "artifact:preprint-v1-dataset"}
+      ]
+    },
+    {
+      "snapshot_id": "fictional-journal-snapshot-1",
+      "issuer": "fictional-journal",
+      "work_assertion": {"relation": "same_work", "work_id": "work:fictional-23"},
+      "revision": {"id": "revision:journal-v1", "version": "v1"},
+      "manifestation": {
+        "id": "manifestation:journal-v1",
+        "revision_id": "revision:journal-v1",
+        "kind": "journal-issue",
+        "title": "Index of Imaginary Issue Markers"
+      },
+      "edition": {"id": "edition:issue-v1", "issue": "Fictional-Issue-01", "version": "v1"},
+      "artifacts": [],
+      "aliases": [
+        {"value": "Record-023", "target": "manifestation:journal-v1"},
+        {"value": "Journal.Legacy.V1", "target": "edition:issue-v1"}
+      ]
+    },
+    {
+      "snapshot_id": "fictional-journal-snapshot-2",
+      "issuer": "fictional-journal",
+      "work_assertion": {"relation": "same_work", "work_id": "work:fictional-23"},
+      "revision": {"id": "revision:journal-v2", "version": "v2"},
+      "manifestation": {
+        "id": "manifestation:journal-v2",
+        "revision_id": "revision:journal-v2",
+        "kind": "journal-issue",
+        "title": "Index of Imaginary Issue Markers"
+      },
+      "edition": {"id": "edition:issue-v2", "issue": "Fictional-Issue-01", "version": "v2"},
+      "artifacts": [
+        {
+          "id": "artifact:journal-v2-supplement",
+          "revision_id": "revision:journal-v2",
+          "kind": "supplement",
+          "version": "2.0"
+        }
+      ],
+      "aliases": [
+        {"value": "IssueEntry-023", "target": "manifestation:journal-v2"},
+        {"value": "Journal.IssueEntry.V2", "target": "edition:issue-v2"},
+        {"value": "Journal.Rev.V2", "target": "revision:journal-v2"},
+        {"value": "Journal.Supp.V2", "target": "artifact:journal-v2-supplement"}
+      ]
+    }
+  ]
+}
