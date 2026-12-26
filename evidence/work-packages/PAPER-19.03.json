@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "work_package": "PAPER-19.03",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/153",
+  "native_parent": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/150",
+  "recorded_utc_date": "2026-12-22",
+  "receipt_status": "validation_recorded_acceptance_pending",
+  "source": {
+    "commit": "eebfd88bc39a6dde02ad159cb4769c933fdcc6c0",
+    "commit_url": "https://github.com/Pick-Your-AI/pick-your-ai-papers/commit/eebfd88bc39a6dde02ad159cb4769c933fdcc6c0",
+    "tree": "da37e6577a56472c6206edda80eae71e171071d0",
+    "git_blob_ids": {
+      ".github/workflows/ci.yml": "ce3b1865f26f7d65f3afa55927932b01ec0efcb5",
+      "SECURITY.md": "edfe4914706ba7f42f3506726d7557a04722f11c",
+      "scripts/validate_plan.py": "3217961692d27a07e123ef90ccdc7904d3fa5f7a",
+      "scripts/validate_research.py": "65a5b5f2c2673193b1873c208daf6fea9f56a0d7",
+      "tests/test_paper_19_03_source_security.py": "609710be7c2d1a7878084f62afd0daf0135e68fe"
+    }
+  },
+  "native_ownership_observation": {
+    "issue_state": "OPEN",
+    "assignee": "AIalliAI",
+    "observed_utc": "2026-12-22T14:10:00Z"
+  },
+  "deliverable": {
+    "path": "research/engineering/source-security.md",
+    "sha256": "166d0ac4e151ba4c2c301e83c22e56a66513fdabbdedbe69bfc29525888ac0fb"
+  },
+  "execution": {
+    "python": "Python 3.15.2",
+    "working_directory": "clean temporary worktree branched from origin/main",
+    "adversarial_tests": {
+      "command": "python3 -m unittest tests/test_paper_19_03_source_security.py -v",
+      "exit_code": 0,
+      "test_count": 7,
+      "trapped_selected_apis": [
+        "socket.create_connection",
+        "socket.getaddrinfo",
+        "socket.socket.connect",
+        "urllib.request.urlopen",
+        "subprocess.Popen",
+        "os.system",
+        "builtins.eval",
+        "builtins.exec"
+      ],
+      "observed_trapped_api_calls": 0,
+      "verified_cases": [
+        "test_baseline_cli_and_validator_make_zero_network_or_exec_calls",
+        "test_credential_bearing_and_private_urls_are_rejected",
+        "test_secret_tokens_in_material_files_are_rejected_without_echoing_secret",
+        "test_path_traversal_symlinks_and_disallowed_material_are_rejected",
+        "test_symlink_inside_material_root_reports_rejection_diagnostic",
+        "test_malicious_metadata_fields_and_instructions_cannot_execute_or_grant_publication",
+        "test_duplicate_json_keys_and_unsupported_schema_keywords_fail_closed"
+      ],
+      "boundary_case_result": "Offline validator rejects credential URLs, secret token patterns, traversal paths, symlinks, unexpected instruction keys, duplicate JSON keys, and remote $ref schemas, and treats prompt-injection text in work.title strictly as data without executing instructions or granting publication, with 0 trapped Python network/subprocess/eval/exec calls."
+    },
+    "base_suite": {
+      "validate_plan": {
+        "command": "python3 scripts/validate_plan.py",
+        "exit_code": 0
+      },
+      "validate_research": {
+        "command": "python3 scripts/validate_research.py",
+        "exit_code": 0
+      },
+      "render_docs": {
+        "command": "python3 scripts/render_docs.py --check",
+        "exit_code": 0
+      },
+      "build_project_spec": {
+        "command": "python3 scripts/build_project_spec.py --check",
+        "exit_code": 0
+      },
+      "unittests": {
+        "command": "python3 -m unittest discover -s tests -v",
+        "exit_code": 0,
+        "test_count": 226
+      },
+      "publication_guard": {
+        "command": "python3 scripts/validate_research.py --publication",
+        "exit_code": 1,
+        "expected_exit_code": 1,
+        "unmet_checks": 80
+      }
+    }
+  },
+  "criteria": [
+    {
+      "criterion": "Threat model and safe handling rules for externally supplied scholarly data",
+      "disposition": "documented_pending_independent_review",
+      "evidence": [
+        "research/engineering/source-security.md"
+      ]
+    },
+    {
+      "criterion": "Reading a source record cannot execute its embedded instructions or access private credentials",
+      "disposition": "offline_regression_passed_within_python_api_guard_scope",
+      "evidence": [
+        "tests/test_paper_19_03_source_security.py",
+        "#/execution/adversarial_tests/boundary_case_result"
+      ]
+    },
+    {
+      "criterion": "Verification procedure 'Test adversarial inputs' records actual observed results and remaining failures",
+      "disposition": "observed_results_recorded",
+      "evidence": [
+        "#/execution/adversarial_tests",
+        "#/limitations"
+      ]
+    },
+    {
+      "criterion": "Independent reviewer records exact reviewed revision, scope and disposition",
+      "disposition": "pending_independent_review",
+      "evidence": []
+    }
+  ],
+  "independent_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_commit": null,
+    "reviewed_utc": null,
+    "scope": null,
+    "checked_criteria": [],
+    "disposition": null,
+    "review_url": null,
+    "required_review_scope": [
+      "research/engineering/source-security.md",
+      "evidence/work-packages/PAPER-19.03.json",
+      "schemas/work-package-19.03.schema.json",
+      "tests/test_paper_19_03_source_security.py"
+    ]
+  },
+  "remaining_gates": [
+    "Record independent substantive disposition and exact reviewed commit in independent_review.",
+    "Verify hosted CI validate check and different-account GitHub PR approval on the candidate revision."
+  ],
+  "limitations": [
+    "selected_api_guards monkeypatches eight Python call sites during validation calls; it does not monitor C extensions or establish OS-level network, filesystem, or process isolation.",
+    "The offline validator is not a general JSON Schema engine, PDF/archive parser, or semantic detector of AI-targeted prompt instructions in future consumers.",
+    "Structural validation of this receipt does not establish independent human acceptance or live GitHub state."
+  ]
+}

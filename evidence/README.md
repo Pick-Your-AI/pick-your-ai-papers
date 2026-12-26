@@ -16,16 +16,17 @@ These are consistency controls, not cryptographic signatures or proof of a human
 
 ## Pending work-package observation receipts
 
-Two optional paths have narrowly scoped contracts:
+Three optional paths have narrowly scoped contracts:
 
 | Receipt | Schema | Bound deliverable |
 | --- | --- | --- |
 | `work-packages/PAPER-01.02.json` | `schemas/work-package-01.02.schema.json` | `research/scope/ownership-crosswalk.md` |
 | `work-packages/PAPER-19.02.json` | `schemas/work-package-19.02.schema.json` | `research/engineering/planning-validation.md` |
+| `work-packages/PAPER-19.03.json` | `schemas/work-package-19.03.schema.json` | `research/engineering/source-security.md` |
 
-These contracts describe the historical pending formats proposed in PRs #173 and
-#172. They are not a general receipt format or an exemption for the directory.
-Every other JSON path still needs its own registered contract. Both receipts are
+These contracts describe the historical and pending observation formats proposed in PRs #173,
+#172, and #268 (advancing issue #153). They are not a general receipt format or an exemption for the directory.
+Every other JSON path still needs its own registered contract. These receipts are
 optional; when present, the normal `validate_research.py` entry point validates
 them, including with `--root`. Unknown fields and missing structure fail closed.
 Named fixture maps and check-result variants are bounded to these formats; changing

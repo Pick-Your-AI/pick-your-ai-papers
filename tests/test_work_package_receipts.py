@@ -18,7 +18,7 @@ class WorkPackageReceiptTests(unittest.TestCase):
         for name in (*validator.MATERIAL_ROOTS, 'schemas'):
             shutil.copytree(ROOT / name, self.root / name)
         self.paths = []
-        for package, binding in [('01.02', 'crosswalk'), ('19.02', 'deliverable')]:
+        for package, binding in [('01.02', 'crosswalk'), ('19.02', 'deliverable'), ('19.03', 'deliverable')]:
             path = f'evidence/work-packages/PAPER-{package}.json'
             receipt = json.loads((ROOT / 'tests/fixtures/work-packages' / Path(path).name).read_text())
             target = self.root / receipt[binding]['path']
@@ -122,10 +122,15 @@ class WorkPackageReceiptTests(unittest.TestCase):
         self.rejected('review/disposition: wrong constant')
 
     def test_reviewer_in_pending_receipt_is_rejected(self):
-        data = self.read(self.paths[1])
-        data['independent_review']['reviewer'] = 'synthetic:reviewer'
-        self.write(self.paths[1], data)
-        self.rejected('reviewer: expected null')
+        for path in (self.paths[1], self.paths[2]):
+            with self.subTest(receipt=path):
+                data = self.read(path)
+                data['independent_review']['reviewer'] = 'synthetic:reviewer'
+                self.write(path, data)
+                self.rejected('reviewer: expected null')
+                data = self.read(path)
+                data['independent_review']['reviewer'] = None
+                self.write(path, data)
 
     def test_unsafe_deliverable_path_is_rejected(self):
         data = self.read(self.paths[0])

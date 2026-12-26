@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pick-your-ai:papers:0.1.0:work-package-19.03",
+  "title": "PAPER-19.03 pending observation receipt",
+  "description": "Closed pending observation receipt format for source-security controls. Structural validity does not establish independent acceptance or OS-level isolation.",
+  "type": "object",
+  "properties": {
+    "schema_version": {"const": 1},
+    "work_package": {"const": "PAPER-19.03"},
+    "issue": {"const": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/153"},
+    "native_parent": {"const": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/150"},
+    "recorded_utc_date": {"type": "string", "minLength": 1, "format": "date"},
+    "receipt_status": {"const": "validation_recorded_acceptance_pending"},
+    "source": {
+      "type": "object",
+      "properties": {
+        "commit": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
+        "commit_url": {"type": "string", "minLength": 1, "format": "uri"},
+        "tree": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
+        "git_blob_ids": {
+          "type": "object",
+          "properties": {
+            ".github/workflows/ci.yml": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
+            "SECURITY.md": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
+            "scripts/validate_plan.py": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
+            "scripts/validate_research.py": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"},
+            "tests/test_paper_19_03_source_security.py": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[0-9a-f]{40}$"}
+          },
+          "required": [
+            ".github/workflows/ci.yml",
+            "SECURITY.md",
+            "scripts/validate_plan.py",
+            "scripts/validate_research.py",
+            "tests/test_paper_19_03_source_security.py"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": ["commit", "commit_url", "tree", "git_blob_ids"],
+      "additionalProperties": false
+    },
+    "native_ownership_observation": {
+      "type": "object",
+      "properties": {
+        "issue_state": {"type": "string", "minLength": 1},
+        "assignee": {"type": "string", "minLength": 1},
+        "observed_utc": {"type": "string", "minLength": 1, "format": "date-time"}
+      },
+      "required": ["issue_state", "assignee", "observed_utc"],
+      "additionalProperties": false
+    },
+    "deliverable": {
+      "type": "object",
+      "properties": {
+        "path": {"const": "research/engineering/source-security.md"},
+        "sha256": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"}
+      },
+      "required": ["path", "sha256"],
+      "additionalProperties": false
+    },
+    "execution": {
+      "type": "object",
+      "properties": {
+        "python": {"type": "string", "minLength": 1},
+        "working_directory": {"type": "string", "minLength": 1},
+        "adversarial_tests": {
+          "type": "object",
+          "properties": {
+            "command": {"type": "string", "minLength": 1},
+            "exit_code": {"type": "integer", "minimum": 0},
+            "test_count": {"type": "integer", "minimum": 1},
+            "trapped_selected_apis": {
+              "type": "array",
+              "minItems": 1,
+              "items": {"type": "string", "minLength": 1}
+            },
+            "observed_trapped_api_calls": {"const": 0},
+            "verified_cases": {
+              "type": "array",
+              "minItems": 1,
+              "items": {"type": "string", "minLength": 1}
+            },
+            "boundary_case_result": {"type": "string", "minLength": 1}
+          },
+          "required": [
+            "command",
+            "exit_code",
+            "test_count",
+            "trapped_selected_apis",
+            "observed_trapped_api_calls",
+            "verified_cases",
+            "boundary_case_result"
+          ],
+          "additionalProperties": false
+        },
+        "base_suite": {
+          "type": "object",
+          "properties": {
+            "validate_plan": {
+              "type": "object",
+              "properties": {
+                "command": {"type": "string", "minLength": 1},
+                "exit_code": {"type": "integer", "minimum": 0}
+              },
+              "required": ["command", "exit_code"],
+              "additionalProperties": false
+            },
+            "validate_research": {
+              "type": "object",
+              "properties": {
+                "command": {"type": "string", "minLength": 1},
+                "exit_code": {"type": "integer", "minimum": 0}
+              },
+              "required": ["command", "exit_code"],
+              "additionalProperties": false
+            },
+            "render_docs": {
+              "type": "object",
+              "properties": {
+                "command": {"type": "string", "minLength": 1},
+                "exit_code": {"type": "integer", "minimum": 0}
+              },
+              "required": ["command", "exit_code"],
+              "additionalProperties": false
+            },
+            "build_project_spec": {
+              "type": "object",
+              "properties": {
+                "command": {"type": "string", "minLength": 1},
+                "exit_code": {"type": "integer", "minimum": 0}
+              },
+              "required": ["command", "exit_code"],
+              "additionalProperties": false
+            },
+            "unittests": {
+              "type": "object",
+              "properties": {
+                "command": {"type": "string", "minLength": 1},
+                "exit_code": {"type": "integer", "minimum": 0},
+                "test_count": {"type": "integer", "minimum": 1}
+              },
+              "required": ["command", "exit_code", "test_count"],
+              "additionalProperties": false
+            },
+            "publication_guard": {
+              "type": "object",
+              "properties": {
+                "command": {"type": "string", "minLength": 1},
+                "exit_code": {"type": "integer", "minimum": 0},
+                "expected_exit_code": {"type": "integer", "minimum": 0},
+                "unmet_checks": {"type": "integer", "minimum": 0}
+              },
+              "required": ["command", "exit_code", "expected_exit_code", "unmet_checks"],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "validate_plan",
+            "validate_research",
+            "render_docs",
+            "build_project_spec",
+            "unittests",
+            "publication_guard"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": ["python", "working_directory", "adversarial_tests", "base_suite"],
+      "additionalProperties": false
+    },
+    "criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "criterion": {"type": "string", "minLength": 1},
+              "disposition": {"type": "string", "minLength": 1},
+              "evidence": {
+                "type": "array",
+                "minItems": 1,
+                "items": {"type": "string", "minLength": 1}
+              }
+            },
+            "required": ["criterion", "disposition", "evidence"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "criterion": {"type": "string", "minLength": 1},
+              "disposition": {"type": "string", "minLength": 1},
+              "evidence": {"const": []}
+            },
+            "required": ["criterion", "disposition", "evidence"],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "independent_review": {
+      "type": "object",
+      "properties": {
+        "status": {"const": "pending"},
+        "reviewer": {"type": "null"},
+        "reviewed_commit": {"type": "null"},
+        "reviewed_utc": {"type": "null"},
+        "scope": {"type": "null"},
+        "checked_criteria": {"const": []},
+        "disposition": {"type": "null"},
+        "review_url": {"type": "null"},
+        "required_review_scope": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "required": [
+        "status",
+        "reviewer",
+        "reviewed_commit",
+        "reviewed_utc",
+        "scope",
+        "checked_criteria",
+        "disposition",
+        "review_url",
+        "required_review_scope"
+      ],
+      "additionalProperties": false
+    },
+    "remaining_gates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "required": [
+    "schema_version",
+    "work_package",
+    "issue",
+    "native_parent",
+    "recorded_utc_date",
+    "receipt_status",
+    "source",
+    "native_ownership_observation",
+    "deliverable",
+    "execution",
+    "criteria",
+    "independent_review",
+    "remaining_gates",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

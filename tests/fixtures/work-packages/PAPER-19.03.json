@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "work_package": "PAPER-19.03",
+  "issue": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/153",
+  "native_parent": "https://github.com/Pick-Your-AI/pick-your-ai-papers/issues/150",
+  "recorded_utc_date": "2026-12-22",
+  "receipt_status": "validation_recorded_acceptance_pending",
+  "source": {
+    "commit": "1111111111111111111111111111111111111111",
+    "commit_url": "https://example.invalid/commit/1111111111111111111111111111111111111111",
+    "tree": "2222222222222222222222222222222222222222",
+    "git_blob_ids": {
+      ".github/workflows/ci.yml": "3333333333333333333333333333333333333333",
+      "SECURITY.md": "4444444444444444444444444444444444444444",
+      "scripts/validate_plan.py": "5555555555555555555555555555555555555555",
+      "scripts/validate_research.py": "6666666666666666666666666666666666666666",
+      "tests/test_paper_19_03_source_security.py": "7777777777777777777777777777777777777777"
+    }
+  },
+  "native_ownership_observation": {
+    "issue_state": "OPEN",
+    "assignee": "synthetic:assignee",
+    "observed_utc": "2026-12-22T00:00:00Z"
+  },
+  "deliverable": {
+    "path": "research/engineering/source-security.md",
+    "sha256": "cef79b587d9d1840883d4ff17499ee3198f091d41f953f6565105c6c151918fd"
+  },
+  "execution": {
+    "python": "Python 3.12.0",
+    "working_directory": "synthetic temporary directory",
+    "adversarial_tests": {
+      "command": "python3 -m unittest tests/test_paper_19_03_source_security.py -v",
+      "exit_code": 0,
+      "test_count": 7,
+      "trapped_selected_apis": [
+        "socket.create_connection"
+      ],
+      "observed_trapped_api_calls": 0,
+      "verified_cases": [
+        "synthetic_case"
+      ],
+      "boundary_case_result": "SYNTHETIC TEST ONLY"
+    },
+    "base_suite": {
+      "validate_plan": {
+        "command": "python3 scripts/validate_plan.py",
+        "exit_code": 0
+      },
+      "validate_research": {
+        "command": "python3 scripts/validate_research.py",
+        "exit_code": 0
+      },
+      "render_docs": {
+        "command": "python3 scripts/render_docs.py --check",
+        "exit_code": 0
+      },
+      "build_project_spec": {
+        "command": "python3 scripts/build_project_spec.py --check",
+        "exit_code": 0
+      },
+      "unittests": {
+        "command": "python3 -m unittest discover -s tests -v",
+        "exit_code": 0,
+        "test_count": 1
+      },
+      "publication_guard": {
+        "command": "python3 scripts/validate_research.py --publication",
+        "exit_code": 1,
+        "expected_exit_code": 1,
+        "unmet_checks": 1
+      }
+    }
+  },
+  "criteria": [
+    {
+      "criterion": "Synthetic criterion",
+      "disposition": "pending_independent_review",
+      "evidence": []
+    }
+  ],
+  "independent_review": {
+    "status": "pending",
+    "reviewer": null,
+    "reviewed_commit": null,
+    "reviewed_utc": null,
+    "scope": null,
+    "checked_criteria": [],
+    "disposition": null,
+    "review_url": null,
+    "required_review_scope": [
+      "research/engineering/source-security.md",
+      "evidence/work-packages/PAPER-19.03.json"
+    ]
+  },
+  "remaining_gates": [
+    "SYNTHETIC GATE"
+  ],
+  "limitations": [
+    "SYNTHETIC LIMITATION"
+  ]
+}

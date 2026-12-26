@@ -33,6 +33,7 @@ WORK_PACKAGE_RECEIPTS = {
     AUDIENCE_RECEIPT_PATH: (SCHEMA_FILES[AUDIENCE_RECEIPT_PATH], 'deliverable'),
     'evidence/work-packages/PAPER-01.02.json': ('work-package-01.02', 'crosswalk'),
     'evidence/work-packages/PAPER-19.02.json': ('work-package-19.02', 'deliverable'),
+    'evidence/work-packages/PAPER-19.03.json': ('work-package-19.03', 'deliverable'),
 }
 SCHEMA_KEYWORDS = {
     '$schema', '$id', 'title', 'description', 'type', 'const', 'enum', 'anyOf',
