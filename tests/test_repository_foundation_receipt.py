@@ -29,6 +29,9 @@ class RepositoryFoundationReceiptTests(unittest.TestCase):
         if errors:
             return errors
 
+        if receipt['review']['reviewed_commit'] != receipt['deliverable']['commit']:
+            errors.append('receipt/review/reviewed_commit: does not match deliverable commit')
+
         if sha256(self.deliverable.read_bytes()).hexdigest() != receipt['deliverable']['sha256']:
             errors.append('receipt/deliverable: SHA-256 mismatch')
 
@@ -54,6 +57,23 @@ class RepositoryFoundationReceiptTests(unittest.TestCase):
 
     def test_complete_fictional_packet_passes(self):
         self.assertEqual(self.receipt_errors(), [])
+
+    def test_missing_reviewed_commit_fails(self):
+        del self.packet['receipt']['review']['reviewed_commit']
+        self.assertEqual(self.receipt_errors(), [
+            'receipt/review: missing required field reviewed_commit',
+        ])
+
+    def test_malformed_reviewed_commit_fails(self):
+        self.packet['receipt']['review']['reviewed_commit'] = 'not-a-git-object-id'
+        self.assertTrue(self.receipt_errors())
+        self.assertTrue(any('reviewed_commit' in error for error in self.receipt_errors()))
+
+    def test_mismatched_reviewed_commit_fails_with_valid_digests(self):
+        self.packet['receipt']['review']['reviewed_commit'] = '3' * 40
+        self.assertEqual(self.receipt_errors(), [
+            'receipt/review/reviewed_commit: does not match deliverable commit',
+        ])
 
     def test_missing_project_readback_fails_with_local_note_present(self):
         del self.packet['readback']['project']
