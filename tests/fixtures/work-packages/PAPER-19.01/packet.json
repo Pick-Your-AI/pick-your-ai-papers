@@ -54,7 +54,8 @@
       "reviewer": "fictional-independent-reviewer",
       "reviewed_at": "2000-01-01T01:00:00Z",
       "scope": "Fictional repository foundation readback and offline boundary case.",
-      "disposition": "accepted"
+      "disposition": "accepted",
+      "reviewed_commit": "2222222222222222222222222222222222222222"
     },
     "failures": [],
     "limitations": ["Synthetic evidence and review for offline tests."]
